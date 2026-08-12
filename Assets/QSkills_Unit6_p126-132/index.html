@@ -88,6 +88,13 @@ audio{width:100%;max-width:520px;display:block;margin:8px 0 12px;}
 .revealbtn.ts{background:#7a5c1e;}
 .revealbtn.locked{background:#8a8a8a;}
 .revealbtn.locked::after{content:" \1F512";}
+.revealbtn.script{background:#3a6ea5;}
+.audiorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px;}
+.audiorow audio{margin:0;flex:1;min-width:220px;}
+.script-box{display:none;background:var(--cream);border:1px solid var(--creamborder);border-left:5px solid #3a6ea5;border-radius:0 6px 6px 0;padding:12px 16px;margin:0 0 14px;font-size:13px;line-height:1.65;max-height:360px;overflow-y:auto;}
+.script-box.shown{display:block;}
+.script-box p{margin:0 0 8px;}
+.script-box .sp{font-weight:800;color:var(--green-dark);}
 
 /* ===== Answer-lock modal ===== */
 #lockModal .modal-box{max-width:420px;}
@@ -282,7 +289,25 @@ mark.user-highlight{background:#fff176;padding:0 1px;}
 
 <div class="exblock" id="slide3">
 <h3 class="exline"><span class="exlabel">B.</span> Listen to <i>The Q Classroom</i> online. Then answer these questions.</h3>
+<div class="audiorow">
 <audio controls id="audio-p127" src="media/Q3e_LS3_U06_01_QClassroom.mp3"></audio>
+<button class="revealbtn script" data-group="p127" onclick="toggleScript(this,'script-p127','p127')">Show Script</button>
+</div>
+<div class="script-box" id="script-p127">
+<p><span class="sp">Teacher:</span> The Unit Question for Unit 6 is, &ldquo;Will artificial intelligence ever be as smart as humans?&rdquo; What do we mean by artificial intelligence, or &ldquo;AI&rdquo; for short? Marcus?</p>
+<p><span class="sp">Marcus:</span> It&rsquo;s technology that can process complex information really well, like our brains do.</p>
+<p><span class="sp">Sophy:</span> People used to ask, &ldquo;Will computers be that smart?&rdquo; But AI devices don&rsquo;t really look like computers anymore.</p>
+<p><span class="sp">Teacher:</span> They sure don&rsquo;t. What are some examples of what they do look like? Yuna?</p>
+<p><span class="sp">Yuna:</span> Well, like almost anything. Refrigerators, door openers, little round speakers that you can talk to.</p>
+<p><span class="sp">Teacher:</span> Yeah. It&rsquo;s pretty amazing.</p>
+<p><span class="sp">Yuna:</span> I actually assume now that almost any electronic thing I buy has AI in it.</p>
+<p><span class="sp">Teacher:</span> Do you all assume that too?</p>
+<p><span class="sp">Marcus:</span> Yeah, I guess, mostly, unless it&rsquo;s something like a five-dollar flashlight.</p>
+<p><span class="sp">Teacher:</span> I know exactly what you mean.</p>
+<p><span class="sp">Felix:</span> But isn&rsquo;t it getting a little crazy? I mean I&rsquo;m not sure I can justify putting AI into a . . . a rice cooker or something, just so I can turn it on with my phone. I&rsquo;m wondering whether we depend too much on this. Phones die. Storms knock down cell phone towers. I&rsquo;m OK with just plugging something in and flipping a switch.</p>
+<p><span class="sp">Sophy:</span> Especially if having AI costs a lot more. I&rsquo;d rather just have simple things.</p>
+<p><span class="sp">Teacher:</span> But it&rsquo;s all very complicated. Of course, the real issues about AI don&rsquo;t involve little household appliances. They are about machines that seem to think like humans. Some of them almost look like humans too.</p>
+</div>
 <div id="ex3" class="exwrap">
 <ol class="qlist">
 <li>What does Yuna <span class="wterm" onclick="openWordModal('assume')">assume</span> when she buys an electronic device? Do you ever do the same?<br><span class="model-ans">Sample answer: Yuna assumes that almost every electronic thing that she buys has some form of AI in it.</span></li>
@@ -332,6 +357,13 @@ mark.user-highlight{background:#fff176;padding:0 1px;}
 <div><span class="wterm" onclick="openWordModal('go-out-on-a-limb')">go out on a limb</span> <span class="pos">(v. phr.)</span></div>
 <div><span class="wterm" onclick="openWordModal('gazillions')">gazillions</span> <span class="pos">(n.)</span></div>
 <div><span class="wterm" onclick="openWordModal('point-taken')">point taken</span> <span class="pos">(n. phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('routine')">routine</span> <span class="pos">(adj.)</span></div>
+<div><span class="wterm" onclick="openWordModal('robot')">robot</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('hacker')">hacker</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('bias')">bias</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('it-comes-down-to')">it comes down to</span> <span class="pos">(phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('specialize-in')">specialize in</span> <span class="pos">(v. phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('justify')">justify</span> <span class="pos">(v.)</span></div>
 </div>
 </div>
 
@@ -340,7 +372,34 @@ mark.user-highlight{background:#fff176;padding:0 1px;}
 <div class="exblock" id="slide7">
 <div class="barhead dark">Work with the Listening</div>
 <h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Listen and Take Notes</span> Listen to the radio interview. As you listen, complete the notes.</h3>
+<div class="audiorow">
 <audio controls id="audio-p129" src="media/Q3e_LS3_U06_02_Listening1_ActivitiesA_C.mp3"></audio>
+<button class="revealbtn script" data-group="p129" onclick="toggleScript(this,'script-p129','p129')">Show Script</button>
+</div>
+<div class="script-box" id="script-p129">
+<p><span class="sp">Bob Chesney:</span> Welcome to <i>The Bob Chesney Show</i>. I&rsquo;m Bob Chesney, and today we have two amazing guests who follow the fast-changing world of artificial intelligence. Dr. Anna VanDyke is executive director of the Center for Machine&ndash;Mind Studies in Brussels, Belgium. Dr. VanDyke, welcome.</p>
+<p><span class="sp">Dr. Anna VanDyke:</span> Thanks, Bob. Glad to be here.</p>
+<p><span class="sp">Chesney:</span> And Dr. Joseph Ngoma is senior research fellow in cybernetics at Craymount University in Canada. Dr. Ngoma?</p>
+<p><span class="sp">Dr. Joseph Ngoma:</span> Hello, Bob. Nice to be back.</p>
+<p><span class="sp">Chesney:</span> Let me start with you, Anna. So, are machines now as smart as we are?</p>
+<p><span class="sp">Dr. VanDyke:</span> That&rsquo;s not fair, Bob! A tough question right at the start. But I&rsquo;m going to go out on a limb and say . . . yes, in some ways, but no in other ways. It all depends on what we mean by &ldquo;smart,&rdquo; doesn&rsquo;t it?</p>
+<p><span class="sp">Dr. Ngoma:</span> It certainly does. In the old days, non-scientists used to be amazed that machines could figure out moon landings and store gazillions of phone numbers. But that doesn&rsquo;t seem like being smart anymore.</p>
+<p><span class="sp">Bob Chesney:</span> Why not? I can&rsquo;t do it.</p>
+<p><span class="sp">Dr. Ngoma:</span> Neither can I. But is a gym locker smart? Is a calculator? You and I can choose how to use those equations or phone numbers wisely. We can reject any inappropriate uses of such things. Machines aren&rsquo;t wise.</p>
+<p><span class="sp">Chesney:</span> Point taken, but let me bring up some survey findings that surprised me. Apparently, a survey asked experts in AI to predict how soon machines could do certain jobs better and more cheaply than humans. Here are some examples. Driving a truck&mdash;10 years. So these people think truck driving will be taken over by machines really soon. Writing a best-selling novel, 30 years. Performing surgery, 40 years. Really? Risky medical procedures done by machines?</p>
+<p><span class="sp">Dr. VanDyke:</span> My team in Brussels is very familiar with those predictions, Bob. But let&rsquo;s remember who the predictions came from. They were experts in AI who were at conferences with other experts in AI. There was probably a lot of bias in favor of AI in that crowd. But it is pretty obvious that AI will take over a lot of jobs. Most jobs are largely routine. You have a certain set of tasks and certain procedures for performing them.</p>
+<p><span class="sp">Chesney:</span> But writing a novel? Surgery?</p>
+<p><span class="sp">Dr. VanDyke:</span> You&rsquo;d be surprised at how routine even those tasks can be. Remember that most laser eye surgery now is automated. When those surgeries first appeared 30 years ago, people thought, &ldquo;What? Risk my eyes in automated surgery? No way.&rdquo; Well, here we are. Of course, very powerful machines with enough information can do things that even seem creative to us. Those automated novels of the future may not be just boring, predictable junk. Still, I know what you mean about surgeries. Some are full of surprises and a human will probably have to be standing by. It can be high-risk, of course.</p>
+<p><span class="sp">Chesney:</span> Well, what about having highways full of automated trucks? Talk about risk.</p>
+<p><span class="sp">Dr. Ngoma:</span> I have to tell you, Bob, I am a very careful person. But I think AI is completely smart enough for driving trucks&mdash;or it soon will be. Ninety percent of truck driving is on long, predictable highways. It&rsquo;s the first mile and the last one that are the problems. Humans still have to do those bits.</p>
+<p><span class="sp">Chesney:</span> Why? Aren&rsquo;t the AI systems clever enough for the first and last mile?</p>
+<p><span class="sp">Dr. Ngoma:</span> Well, not yet anyway. Too many unpredictable things happen on city streets.</p>
+<p><span class="sp">Chesney:</span> Anna, I thought AI learned really fast. Why can&rsquo;t it learn to drive a truck for one or two difficult miles, as Joseph brought up?</p>
+<p><span class="sp">Dr. VanDyke:</span> Well, let&rsquo;s remember how a robot like an AI truck knows where to go. It uses two main layers of information. The first layer comes from a GPS system&mdash;a set of stored maps and a signal that locates the vehicle on those maps. The second layer comes from a set of sensors&mdash;little devices kind of like cameras that &ldquo;read&rdquo; the details of its environment. Problems mostly involve the sensors. They pick up too many unfamiliar things in their environment. They can get confused by weird lighting and shadows, coatings of ice, blowing dust, or people or animals behaving in unexpected ways&mdash;countless other things. Humans are still way better at responding to messy surroundings.</p>
+<p><span class="sp">Chesney:</span> Switching topics a bit, I think a lot of people are afraid that hackers can take over AI systems. And not just that someone might take over a truck&rsquo;s controls. Think of everything else that is under AI control&mdash;our electric power system, the city water systems, the banking system, air traffic&mdash;wow!</p>
+<p><span class="sp">Dr. Ngoma:</span> I won&rsquo;t say those worries are silly, Bob. If bad guys did take over one of those systems, we could have serious trouble. But the good news is that many very smart AI experts specialize in security, and they are dedicated professionals.</p>
+<p><span class="sp">Chesney:</span> Again, it comes down to having smart humans, doesn&rsquo;t it?</p>
+</div>
 <div id="ex7" class="exwrap">
 <div class="notesbox">
 <b class="notes-title">Concerns about using robots</b>
@@ -410,7 +469,34 @@ mark.user-highlight{background:#fff176;padding:0 1px;}
 
 <div class="exblock" id="slide9">
 <h3 class="exline"><span class="exlabel">C. Identify</span> Read the sentences. Then listen again. Circle the answer that best completes each statement.</h3>
+<div class="audiorow">
 <audio controls id="audio-p130" src="media/Q3e_LS3_U06_02_Listening1_ActivitiesA_C.mp3"></audio>
+<button class="revealbtn script" data-group="p130" onclick="toggleScript(this,'script-p130','p130')">Show Script</button>
+</div>
+<div class="script-box" id="script-p130">
+<p><span class="sp">Bob Chesney:</span> Welcome to <i>The Bob Chesney Show</i>. I&rsquo;m Bob Chesney, and today we have two amazing guests who follow the fast-changing world of artificial intelligence. Dr. Anna VanDyke is executive director of the Center for Machine&ndash;Mind Studies in Brussels, Belgium. Dr. VanDyke, welcome.</p>
+<p><span class="sp">Dr. Anna VanDyke:</span> Thanks, Bob. Glad to be here.</p>
+<p><span class="sp">Chesney:</span> And Dr. Joseph Ngoma is senior research fellow in cybernetics at Craymount University in Canada. Dr. Ngoma?</p>
+<p><span class="sp">Dr. Joseph Ngoma:</span> Hello, Bob. Nice to be back.</p>
+<p><span class="sp">Chesney:</span> Let me start with you, Anna. So, are machines now as smart as we are?</p>
+<p><span class="sp">Dr. VanDyke:</span> That&rsquo;s not fair, Bob! A tough question right at the start. But I&rsquo;m going to go out on a limb and say . . . yes, in some ways, but no in other ways. It all depends on what we mean by &ldquo;smart,&rdquo; doesn&rsquo;t it?</p>
+<p><span class="sp">Dr. Ngoma:</span> It certainly does. In the old days, non-scientists used to be amazed that machines could figure out moon landings and store gazillions of phone numbers. But that doesn&rsquo;t seem like being smart anymore.</p>
+<p><span class="sp">Bob Chesney:</span> Why not? I can&rsquo;t do it.</p>
+<p><span class="sp">Dr. Ngoma:</span> Neither can I. But is a gym locker smart? Is a calculator? You and I can choose how to use those equations or phone numbers wisely. We can reject any inappropriate uses of such things. Machines aren&rsquo;t wise.</p>
+<p><span class="sp">Chesney:</span> Point taken, but let me bring up some survey findings that surprised me. Apparently, a survey asked experts in AI to predict how soon machines could do certain jobs better and more cheaply than humans. Here are some examples. Driving a truck&mdash;10 years. So these people think truck driving will be taken over by machines really soon. Writing a best-selling novel, 30 years. Performing surgery, 40 years. Really? Risky medical procedures done by machines?</p>
+<p><span class="sp">Dr. VanDyke:</span> My team in Brussels is very familiar with those predictions, Bob. But let&rsquo;s remember who the predictions came from. They were experts in AI who were at conferences with other experts in AI. There was probably a lot of bias in favor of AI in that crowd. But it is pretty obvious that AI will take over a lot of jobs. Most jobs are largely routine. You have a certain set of tasks and certain procedures for performing them.</p>
+<p><span class="sp">Chesney:</span> But writing a novel? Surgery?</p>
+<p><span class="sp">Dr. VanDyke:</span> You&rsquo;d be surprised at how routine even those tasks can be. Remember that most laser eye surgery now is automated. When those surgeries first appeared 30 years ago, people thought, &ldquo;What? Risk my eyes in automated surgery? No way.&rdquo; Well, here we are. Of course, very powerful machines with enough information can do things that even seem creative to us. Those automated novels of the future may not be just boring, predictable junk. Still, I know what you mean about surgeries. Some are full of surprises and a human will probably have to be standing by. It can be high-risk, of course.</p>
+<p><span class="sp">Chesney:</span> Well, what about having highways full of automated trucks? Talk about risk.</p>
+<p><span class="sp">Dr. Ngoma:</span> I have to tell you, Bob, I am a very careful person. But I think AI is completely smart enough for driving trucks&mdash;or it soon will be. Ninety percent of truck driving is on long, predictable highways. It&rsquo;s the first mile and the last one that are the problems. Humans still have to do those bits.</p>
+<p><span class="sp">Chesney:</span> Why? Aren&rsquo;t the AI systems clever enough for the first and last mile?</p>
+<p><span class="sp">Dr. Ngoma:</span> Well, not yet anyway. Too many unpredictable things happen on city streets.</p>
+<p><span class="sp">Chesney:</span> Anna, I thought AI learned really fast. Why can&rsquo;t it learn to drive a truck for one or two difficult miles, as Joseph brought up?</p>
+<p><span class="sp">Dr. VanDyke:</span> Well, let&rsquo;s remember how a robot like an AI truck knows where to go. It uses two main layers of information. The first layer comes from a GPS system&mdash;a set of stored maps and a signal that locates the vehicle on those maps. The second layer comes from a set of sensors&mdash;little devices kind of like cameras that &ldquo;read&rdquo; the details of its environment. Problems mostly involve the sensors. They pick up too many unfamiliar things in their environment. They can get confused by weird lighting and shadows, coatings of ice, blowing dust, or people or animals behaving in unexpected ways&mdash;countless other things. Humans are still way better at responding to messy surroundings.</p>
+<p><span class="sp">Chesney:</span> Switching topics a bit, I think a lot of people are afraid that hackers can take over AI systems. And not just that someone might take over a truck&rsquo;s controls. Think of everything else that is under AI control&mdash;our electric power system, the city water systems, the banking system, air traffic&mdash;wow!</p>
+<p><span class="sp">Dr. Ngoma:</span> I won&rsquo;t say those worries are silly, Bob. If bad guys did take over one of those systems, we could have serious trouble. But the good news is that many very smart AI experts specialize in security, and they are dedicated professionals.</p>
+<p><span class="sp">Chesney:</span> Again, it comes down to having smart humans, doesn&rsquo;t it?</p>
+</div>
 <div id="ex9" class="exwrap">
 <ol class="qlist">
 <li data-correct="a">Dr. Ngoma says that most people no longer consider ___ a <span class="wterm" onclick="openWordModal('sign')">sign</span> that AI is smart.<br>
@@ -564,6 +650,34 @@ const WORD_DEFS = {
  "“We can't please everyone.” “Point taken.”",
  "Point taken — I'll try to be more careful next time.",
  "From the listening: &ldquo;<b>Point taken</b>, but let me bring up some survey findings that surprised me.&rdquo;"]},
+"routine":{group:"Useful Chunks from the Listening",ipa:"/ruˈtin/",pos:"(adj.)",def:"Made up of actions that are done over and over in a regular way.",simple:"Done the same way every time; not unusual.",examples:[
+ "Filling out this form is just a routine procedure.",
+ "The doctor said it was a routine checkup, nothing serious.",
+ "From the listening: &ldquo;Most jobs are largely <b>routine</b>. You have a certain set of tasks and certain procedures for performing them.&rdquo;"]},
+"robot":{group:"Useful Chunks from the Listening",ipa:"/ˈroʊbɑt/",pos:"(n.)",def:"A machine that can do some of the tasks humans usually do.",simple:"A machine that can do jobs like a person.",examples:[
+ "The factory uses robots to build cars.",
+ "She built a small robot for her science project.",
+ "From the listening: &ldquo;Let&rsquo;s remember how a <b>robot</b> like an AI truck knows where to go.&rdquo;"]},
+"hacker":{group:"Useful Chunks from the Listening",ipa:"/ˈhækər/",pos:"(n.)",def:"A person who uses a computer to look at and/or change information on another computer without permission.",simple:"Someone who breaks into computers without permission.",examples:[
+ "The company's website was attacked by hackers.",
+ "Hackers stole thousands of passwords last year.",
+ "From the listening: &ldquo;A lot of people are afraid that <b>hackers</b> can take over AI systems.&rdquo;"]},
+"bias":{group:"Useful Chunks from the Listening",ipa:"/ˈbaɪəs/",pos:"(n.)",def:"A tendency to prefer one person, group, or idea over another, often in an unfair way.",simple:"Unfairly favoring one side.",examples:[
+ "The judge was accused of bias toward one team.",
+ "Good research tries to avoid bias.",
+ "From the listening: &ldquo;There was probably a lot of <b>bias</b> in favor of AI in that crowd.&rdquo;"]},
+"it-comes-down-to":{group:"Useful Chunks from the Listening",ipa:"/ɪt kʌmz daʊn tu/",pos:"(phr.)",def:"Used to say what the most important point or basic fact of a situation really is.",simple:"This is the main point.",examples:[
+ "In the end, it comes down to how much time we have.",
+ "It comes down to trust.",
+ "From the listening: &ldquo;Again, <b>it comes down to</b> having smart humans, doesn&rsquo;t it?&rdquo;"]},
+"specialize-in":{group:"Useful Chunks from the Listening",ipa:"/ˈspɛʃəˌlaɪz ɪn/",pos:"(v. phr.)",def:"If you specialize in a particular subject or skill, you focus your work or study mainly on it.",simple:"To focus your work on one particular thing.",examples:[
+ "She specializes in children's medicine.",
+ "The restaurant specializes in seafood.",
+ "From the listening: &ldquo;Many very smart AI experts <b>specialize in</b> security.&rdquo;"]},
+"justify":{group:"Useful Chunks from the Listening",ipa:"/ˈdʒʌstɪˌfaɪ/",pos:"(v.)",def:"If you justify an action or decision, you give good reasons to show that it is reasonable or necessary.",simple:"To give a good reason for doing something.",examples:[
+ "He couldn't justify the extra cost.",
+ "Can you justify missing the meeting?",
+ "From the listening: &ldquo;I&rsquo;m not sure I can <b>justify</b> putting AI into a . . . a rice cooker or something.&rdquo;"]},
 
 "neurology":{group:"Additional Vocabulary",ipa:"/nʊˈrɑlədʒi/",pos:"(n.)",def:"Neurology is the scientific study of the nervous system, including the brain, and the diseases that affect it.",simple:"The science of the brain and nerves.",examples:[
  "She's studying neurology because she wants to become a brain surgeon.",
@@ -839,6 +953,20 @@ function toggleTimestamps(btn, wrapId){
   const wrap = document.getElementById(wrapId);
   const on = wrap.classList.toggle('ts-visible');
   btn.textContent = on ? 'Hide Timestamps' : 'Show Timestamps';
+}
+
+/* =====================================================================
+   Script reveal — shows the full audio transcript. Gated behind the
+   same page passcode as the answers, since the script gives them away.
+   ===================================================================== */
+function toggleScript(btn, boxId, page){
+  if(page && !isUnlocked(page)){
+    openLockModal(page, ()=> toggleScript(btn, boxId, page));
+    return;
+  }
+  const box = document.getElementById(boxId);
+  const on = box.classList.toggle('shown');
+  btn.textContent = on ? 'Hide Script' : 'Show Script';
 }
 function jumpTo(el){
   const t = parseFloat(el.dataset.t);
