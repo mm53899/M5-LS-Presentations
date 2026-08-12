@@ -178,8 +178,10 @@ ol.qlist li,ul.qlist li{margin-bottom:6px;}
 .modal-box .mpos{color:#777;font-style:italic;font-size:19px;}
 .modal-box .mipa{color:#888;font-size:18px;font-family:'Segoe UI',Arial,sans-serif;}
 .modal-box .mdef{font-size:21px;line-height:1.5;margin:0 4px 10px;}
-.simplifybtn{background:var(--lav);color:var(--green-dark);border:1px solid #cfe3b3;padding:6px 14px;border-radius:16px;font-size:12.5px;font-weight:700;cursor:pointer;margin:0 4px 16px;display:inline-block;}
+.simplifybtn{position:absolute;top:12px;right:46px;background:var(--lav);color:var(--green-dark);border:1px solid #cfe3b3;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
 .simplifybtn:hover{background:#dcefc4;}
+.cambridgelink{color:var(--green-dark);font-size:13.5px;font-weight:700;text-decoration:none;border-bottom:1px dotted var(--green-dark);}
+.cambridgelink:hover{color:var(--modelblue);border-bottom-color:var(--modelblue);}
 .modal-box .mex{font-size:19px;line-height:1.6;margin:0 4px 10px;padding-left:18px;border-left:3px solid var(--lav);color:var(--modelblue);}
 #vocabListModal .modal-box{max-width:620px;}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;margin-bottom:14px;}
@@ -558,14 +560,15 @@ mark.user-highlight{background:#fff176;padding:0 1px;}
 <div class="modal-backdrop" id="wordModal">
   <div class="modal-box">
     <button class="close" onclick="closeModal('wordModal')">&times;</button>
+    <button class="simplifybtn" id="wm-simplify-btn" onclick="toggleSimple()">Show simplified definition</button>
     <h3 id="wm-word"></h3>
     <div class="mpos-row">
       <span class="mpos" id="wm-pos"></span>
       <span class="mipa" id="wm-ipa"></span>
     </div>
     <div class="mdef" id="wm-def"></div>
-    <button class="simplifybtn" id="wm-simplify-btn" onclick="toggleSimple()">Show simplified definition</button>
     <div id="wm-examples"></div>
+    <div style="margin:14px 4px 0;"><a id="wm-cambridge" class="cambridgelink" href="#" target="_blank" rel="noopener">Look up on Cambridge Dictionary &#8599;</a></div>
   </div>
 </div>
 
@@ -787,6 +790,7 @@ function renderWordModal(){
   document.getElementById('wm-def').textContent = showingSimple ? d.simple : d.def;
   document.getElementById('wm-simplify-btn').textContent = showingSimple ? 'Show standard definition' : 'Show simplified definition';
   document.getElementById('wm-examples').innerHTML = d.examples.map(e=>'<div class="mex">'+e+'</div>').join('');
+  document.getElementById('wm-cambridge').href = 'https://dictionary.cambridge.org/search/english/direct/?q=' + encodeURIComponent(currentWordKey.replace(/-/g,' '));
 }
 function openWordModal(key){
   if(!WORD_DEFS[key]) return;
