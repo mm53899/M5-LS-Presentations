@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q: Skills for Success 3 &mdash; Unit 6 (pp. 133&ndash;137)</title>
+<style>
+:root{
+  --green:#78BE21;
+  --green-dark:#5C8A1E;
+  --lime:#A7CB47;
+  --ink:#0B0F14;
+  --lav:#EEF6E0;
+  --cream:#F4F6EF;
+  --creamborder:#d9e3c8;
+  --red:#c0392b;
+  --modelblue:#1d6f91;
+  --line:#c9ccd6;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{
+  margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#222;background:#dfe3ea;
+  padding:46px 24px 90px;
+}
+
+/* ===== Top page controls: one icon per page ===== */
+#pagenav{
+  position:fixed;top:0;left:0;right:0;z-index:199;
+  background:var(--ink);padding:6px 16px;display:flex;flex-wrap:wrap;
+  gap:6px;align-items:center;box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+#pagenav span.lbl{font-size:11px;font-weight:700;color:var(--lime);margin-right:4px;}
+#pagenav a{
+  color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;
+  border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:3px 9px;
+  background:rgba(255,255,255,.12);
+}
+#pagenav a:hover{background:rgba(255,255,255,.28);}
+#pagenav a.active{background:var(--green);color:var(--ink);border-color:var(--green);}
+
+/* ===== Right-edge control panel ===== */
+#rightctrl{
+  position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:198;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:12px 8px;box-shadow:0 3px 12px rgba(0,0,0,.22);
+}
+#rightctrl button.round{width:42px;height:42px;border-radius:50%;border:2px solid var(--green);background:var(--ink);color:#fff;font-size:15px;cursor:pointer;}
+#rightctrl button.round:hover{background:var(--green-dark);}
+#zoomlabel{color:#444;font-size:11px;margin:0 0 2px;}
+.toolsep{width:30px;height:1px;background:var(--line);margin:2px 0;}
+#rightctrl button.tool{width:42px;height:42px;border-radius:50%;border:2px solid #b8c0cc;background:#eef1f5;color:var(--ink);font-size:17px;cursor:pointer;}
+#rightctrl button.tool.on{background:var(--green);border-color:var(--green-dark);color:#fff;}
+#rightctrl button.tool#eraseBtn.on{background:#888;border-color:#888;color:#fff;}
+
+/* ===== Continuous content column ===== */
+#content{
+  max-width:980px;margin:0 auto;background:#fff;border-radius:8px;
+  box-shadow:0 2px 14px rgba(0,0,0,.2);padding:30px 40px 50px;
+  transform-origin:top center;font-size:15px;line-height:1.55;
+}
+#doctitle{
+  color:var(--ink);text-align:center;font-weight:800;font-size:22px;
+  line-height:1.4;margin:0 0 28px;padding-bottom:18px;border-bottom:3px solid var(--green);
+}
+.page-anchor{position:relative;top:-56px;visibility:hidden;height:0;}
+.exblock{clear:both;margin:0 0 22px;overflow:auto;}
+.page-divider{border:none;border-top:2px dashed var(--line);margin:34px 0 26px;position:relative;clear:both;}
+.page-divider span{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fff;padding:0 16px;font-family:Arial,sans-serif;font-size:11.5px;color:var(--green-dark);font-weight:800;letter-spacing:.5px;}
+
+h2.stitle{color:var(--green-dark);font-size:22px;margin:0 0 4px;font-weight:800;clear:both;}
+h3.exline{font-size:15px;margin:14px 0 8px;}
+.exlabel{color:var(--green-dark);font-weight:800;text-transform:uppercase;}
+.barhead{background:var(--green);color:var(--ink);font-weight:800;padding:7px 14px;border-radius:5px 5px 0 0;font-size:13px;letter-spacing:.3px;text-transform:uppercase;}
+.barhead span.sub{font-weight:400;text-transform:none;margin-left:8px;color:#2c3a17;}
+.barhead.dark{background:var(--ink);color:#fff;}
+.barhead.dark span.sub{color:#cfd6c8;}
+.tipbox{background:var(--cream);border:1px solid var(--creamborder);border-left:5px solid var(--green);padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:14px;font-size:13.5px;}
+.tipbox ul{margin:6px 0;padding-left:20px;}
+img.fig{max-width:100%;border-radius:4px;display:block;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+img.fig.center{float:none;display:block;margin:16px auto;}
+img.fig.big{max-width:460px;}
+.clearfix{clear:both;}
+audio{width:100%;max-width:520px;display:block;margin:8px 0 12px;}
+.btnrow{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.revealbtn{background:var(--green-dark);color:#fff;border:none;padding:7px 16px;border-radius:16px;font-size:12.5px;font-weight:700;cursor:pointer;}
+.revealbtn.model{background:var(--modelblue);}
+.revealbtn.ts{background:#7a5c1e;}
+.revealbtn.locked{background:#8a8a8a;}
+.revealbtn.locked::after{content:" \1F512";}
+.revealbtn.script{background:#3a6ea5;}
+.revealbtn.extra{background:#8e44ad;}
+
+/* ===== Extra Option: Speaking Test (page 136, Exercise C) ===== */
+.extra-panel{display:none;background:#faf5ff;border:1px solid #e0d0f0;border-left:5px solid #8e44ad;border-radius:0 6px 6px 0;padding:14px 18px;margin:4px 0 16px;font-size:13.5px;}
+.extra-panel.shown{display:block;}
+.extra-title{font-size:15px;color:#5e2d75;font-weight:800;}
+.extra-badge{display:inline-block;background:#8e44ad;color:#fff;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 9px;border-radius:10px;margin-left:8px;vertical-align:middle;}
+.claimlist{margin:12px 0 6px;padding-left:22px;}
+.claimlist li{margin-bottom:5px;}
+.extra-note{font-size:11.5px;color:#888;font-style:italic;margin:4px 0 0;}
+table.rubrictable{margin-top:14px;}
+table.rubrictable td:last-child, table.rubrictable th:last-child{text-align:center;}
+.audiorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px;}
+.audiorow audio{margin:0;flex:1;min-width:220px;}
+.script-box{display:none;background:var(--cream);border:1px solid var(--creamborder);border-left:5px solid #3a6ea5;border-radius:0 6px 6px 0;padding:12px 16px;margin:0 0 14px;font-size:13px;line-height:1.65;max-height:360px;overflow-y:auto;}
+.script-box.shown{display:block;}
+.script-box p{margin:0 0 8px;}
+.script-box .sp{font-weight:800;color:var(--green-dark);}
+
+/* ===== Answer-lock modal ===== */
+#lockModal .modal-box{max-width:420px;}
+#lockModal h3{font-size:20px;display:block;}
+#lockModal p.lock-sub{font-size:13px;color:#666;margin:0 0 12px;}
+#lockRow{display:flex;gap:8px;align-items:center;}
+#lockInput{font-family:'Segoe UI',Arial,sans-serif;font-size:15px;padding:8px 12px;flex:1;border:1px solid #bbb;border-radius:8px;}
+#lockGo{background:var(--green-dark);color:#fff;border:none;padding:9px 18px;border-radius:16px;font-size:13.5px;cursor:pointer;font-weight:700;}
+#lockGo:hover{background:var(--green);color:var(--ink);}
+#lockMsg{color:var(--red);font-size:12.5px;min-height:1.2em;margin:8px 0 0;}
+
+/* answers = red, model/sample answers = blue (revealed one item per click) */
+.ans-ph{display:none;color:var(--red);font-weight:700;}
+.ans-ph.shown{display:inline;}
+.model-ans{display:none;color:var(--modelblue);font-weight:600;}
+.model-ans.shown{display:inline;}
+.blank-ph{display:inline-block;min-width:110px;border-bottom:2px solid #999;transition:min-width .15s, border-color .15s;}
+.blank-ph.shown{min-width:0;border-bottom-color:transparent;}
+
+table.simple{border-collapse:collapse;margin:10px 0;font-size:13.5px;}
+table.simple td,table.simple th{border:1px solid var(--line);padding:5px 10px;}
+table.simple th{background:var(--lav);color:var(--ink);}
+ol.qlist,ul.qlist{padding-left:22px;margin:6px 0;}
+ol.qlist li,ul.qlist li{margin-bottom:6px;}
+.chart{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px;}
+.chart th{background:var(--ink);color:#fff;padding:6px 10px;text-align:left;}
+.chart td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;}
+.vocabgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 20px;margin:10px 0;font-size:14px;}
+.wterm{color:var(--green-dark);font-weight:700;cursor:pointer;border-bottom:1px dotted var(--green-dark);}
+.wterm:hover{background:#eef6e0;}
+.pos{font-style:italic;color:#666;font-weight:400;font-size:12px;}
+.vocab-subhead{font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;letter-spacing:.4px;margin:14px 0 4px;}
+.vocab-subnote{font-size:12px;color:#777;margin:0 0 6px;}
+
+/* multiple-choice circled answers */
+.mcopt{display:inline-block;margin:2px 10px 2px 0;padding:2px 4px;border-radius:14px;border:2px solid transparent;}
+.mcopt.circled{border-color:var(--red);color:var(--red);font-weight:700;}
+
+/* notes box — nested list, tight spacing */
+.notesbox{background:#fdfdf8;border:1px solid var(--creamborder);border-radius:6px;padding:14px 18px;font-size:13.5px;line-height:1.5;color:#1d3557;}
+.notesbox b.notes-title{display:block;color:var(--ink);font-size:14.5px;margin-bottom:8px;}
+.notesbox p{margin:8px 0 4px;}
+.notes-list{margin:2px 0 8px;padding-left:22px;}
+.notes-list li{margin-bottom:4px;}
+.notes-sublist{margin:4px 0 4px;padding-left:20px;list-style:circle;}
+.notes-sublist li{margin-bottom:3px;}
+.ts-chip{display:none;background:var(--lav);color:var(--green-dark);border:1px solid #cfe3b3;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:6px;white-space:nowrap;}
+.ts-chip:hover{background:#dcefc4;}
+.exwrap.ts-visible .ts-chip{display:inline-block;}
+
+.smallbox{background:var(--cream);border:1px solid var(--creamborder);padding:10px 12px;border-radius:6px;font-size:12.5px;float:left;width:190px;margin:0 16px 10px 0;}
+.smallbox b.boxhead{display:block;color:var(--green-dark);font-size:12px;margin-bottom:4px;}
+.objbox{background:var(--ink);color:#fff;border-left:8px solid var(--green);padding:14px 18px;border-radius:4px;font-size:13.5px;line-height:1.55;margin:14px 0;}
+.objbox b{color:var(--lime);text-transform:uppercase;letter-spacing:.5px;font-size:12px;display:block;margin-bottom:4px;}
+.objbox .wterm{color:var(--lime);border-bottom-color:var(--lime);}
+.qicon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--ink);font-weight:800;font-size:16px;margin-right:8px;vertical-align:middle;}
+.unitq{font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.unitq-title{font-size:21px;font-weight:800;color:var(--ink);margin:0 0 12px;}
+
+.figrow{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;}
+.figrow figure{margin:0;text-align:center;}
+.figrow figcaption{font-size:12.5px;font-weight:700;margin-top:4px;color:#333;}
+
+/* Modals */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,20,26,.6);z-index:400;align-items:center;justify-content:center;}
+.modal-backdrop.open{display:flex;}
+.modal-box{background:#fff;border-radius:10px;max-width:640px;width:92%;max-height:82vh;overflow-y:auto;padding:22px 26px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.4);}
+#wordModal .modal-box{max-width:820px;}
+.modal-box .close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:22px;cursor:pointer;color:#888;}
+.modal-box h3{color:var(--green-dark);margin:0 4px 4px;font-size:32px;display:inline-block;}
+.mpos-row{display:flex;align-items:baseline;gap:12px;margin:0 4px 14px;flex-wrap:wrap;}
+.modal-box .mpos{color:#777;font-style:italic;font-size:19px;}
+.modal-box .mipa{color:#888;font-size:18px;font-family:'Segoe UI',Arial,sans-serif;}
+.modal-box .mdef{font-size:21px;line-height:1.5;margin:0 4px 10px;}
+.simplifybtn{position:absolute;top:12px;right:46px;background:var(--lav);color:var(--green-dark);border:1px solid #cfe3b3;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.simplifybtn:hover{background:#dcefc4;}
+.cambridgelink{color:var(--green-dark);font-size:13.5px;font-weight:700;text-decoration:none;border-bottom:1px dotted var(--green-dark);}
+.cambridgelink:hover{color:var(--modelblue);border-bottom-color:var(--modelblue);}
+.modal-box .mex{font-size:19px;line-height:1.6;margin:0 4px 10px;padding-left:18px;border-left:3px solid var(--lav);color:var(--modelblue);}
+#vocabListModal .modal-box{max-width:620px;}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;margin-bottom:14px;}
+.chip{background:var(--lav);color:var(--green-dark);border:1px solid #cfe3b3;padding:5px 12px;border-radius:14px;font-size:13px;cursor:pointer;font-weight:600;}
+.chip:hover{background:#dcefc4;}
+.vlgrouphead{font-size:12px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.4px;margin:12px 4px 2px;}
+mark.user-highlight{background:#fff176;padding:0 1px;}
+
+@media (max-width:720px){
+  #content{padding:22px 18px 40px;}
+  #rightctrl{right:6px;padding:8px 5px;}
+  .vocabgrid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="pagenav"><span class="lbl">PAGE:</span><a href="#p133" data-p="p133">133</a><a href="#p134" data-p="p134">134</a><a href="#p135" data-p="p135">135</a><a href="#p136" data-p="p136">136</a><a href="#p137" data-p="p137">137</a></div>
+
+<div id="rightctrl">
+  <button class="round" id="zoomIn" title="Zoom in">A+</button>
+  <div id="zoomlabel">100%</div>
+  <button class="round" id="zoomOut" title="Zoom out">A&minus;</button>
+  <div class="toolsep"></div>
+  <button class="tool" id="vocabListBtn" title="Vocabulary list">&#128214;</button>
+  <button class="tool" id="highlightBtn" title="Highlighter">&#9998;</button>
+  <button class="tool" id="eraseBtn" title="Eraser">&#9003;</button>
+</div>
+
+<div id="content">
+<div id="doctitle">Q: Skills for Success 3, Listening &amp; Speaking<br>Unit 6: Neurology (pp. 133&ndash;137)</div>
+
+<div id="p133" class="page-anchor"></div>
+<div class="exblock" id="slide1">
+<div class="barhead">Listening</div>
+<h2 class="stitle" style="margin-top:8px;">Listening 2 &middot; Asking the Right Questions about AI</h2>
+<div class="tipbox"><b>Objective</b><br>You are going to listen to an <span class="wterm" onclick="openWordModal('excerpt')">excerpt</span> from a college class discussion. As you listen to the excerpt, gather information and ideas about whether AI will ever be as smart as humans.</div>
+<img class="fig center big" src="media/p133_hero.png" alt="A robotic arm playing chess against a man at a table" style="max-width:560px;">
+</div>
+
+<div class="exblock" id="slide2">
+<h2 class="stitle" style="font-size:19px;">Preview the Listening</h2>
+<h3 class="exline"><span class="exlabel">A. Preview</span> The students are discussing the <span class="wterm" onclick="openWordModal('issue')">issue</span> of how to <span class="wterm" onclick="openWordModal('evaluate')">evaluate</span> AI <span class="wterm" onclick="openWordModal('in-relation-to')">in relation</span> to the human brain. Before you listen, think about your <span class="wterm" onclick="openWordModal('encounter')">encounters</span> in everyday life with AI &ldquo;personalities,&rdquo; such as cell phone &ldquo;assistants.&rdquo; Note your ideas, and then share them with the class.</h3>
+<div id="ex1" class="exwrap">
+<p class="model-ans">Sample answer: I talk to my phone&rsquo;s voice assistant almost every day to set alarms or ask quick questions. It understands simple commands well, but it doesn&rsquo;t really &ldquo;get&rdquo; jokes or unusual requests.</p>
+</div>
+<div class="btnrow"><button class="revealbtn model" data-group="p133" onclick="toggleAnswers(this,'ex1','p133')">Show Sample Answer</button></div></div>
+
+<div class="page-divider"><span>PAGE 134</span></div>
+<div id="p134" class="page-anchor"></div>
+<div class="exblock" id="slide3">
+<h3 class="exline"><span class="exlabel">B. Vocabulary</span> Read aloud these words from Listening 2. Check (&#10003;) the ones you know. Use a dictionary to <span class="wterm" onclick="openWordModal('define')">define</span> any new or unknown words. Then discuss with a partner how the words will <span class="wterm" onclick="openWordModal('relate')">relate</span> to the unit.</h3>
+<p style="font-size:12.5px;color:#777;">Click any word below to see its definition and the sentence where it appears.</p>
+<div class="vocabgrid">
+<div><span class="wterm" onclick="openWordModal('be-supposed-to')">be supposed to</span> <span class="pos">(v. phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('celebrity')">celebrity</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('companion')">companion</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('criterion')">criterion</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('genius')">genius</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('in-this-case')">in this case</span> <span class="pos">(adv. phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('keep-up-with')">keep up with</span> <span class="pos">(v. phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('landscape')">landscape</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('program')">program</span> <span class="pos">(v.)</span></div>
+<div><span class="wterm" onclick="openWordModal('take-sides')">take sides</span> <span class="pos">(v. phr.)</span></div>
+</div>
+<div class="vocab-subhead">Useful chunks from the listening</div>
+<p class="vocab-subnote">These expressions aren&rsquo;t in the printed word list, but they&rsquo;re useful for understanding the discussion.</p>
+<div class="vocabgrid">
+<div><span class="wterm" onclick="openWordModal('prototype')">prototype</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('make-small-talk')">make small talk</span> <span class="pos">(v. phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('muddled-up')">muddled up</span> <span class="pos">(adj. phr.)</span></div>
+</div>
+</div>
+
+<div class="exblock" id="slide4">
+<div class="barhead dark">Work with the Listening</div>
+<h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Listen and Take Notes</span> Listen to the classroom discussion about AI and humans. Take a few notes about each of the following topics.</h3>
+<div class="audiorow">
+<audio controls id="audio-p134" src="media/Q3e_LS3_U06_06_Listening2_ActivitiesA_B.mp3"></audio>
+<button class="revealbtn script" data-group="p134" onclick="toggleScript(this,'script-p134','p134')">Show Script</button>
+</div>
+<div class="script-box" id="script-p134">
+<p><span class="sp">Teacher:</span> So, today let&rsquo;s <span class="wterm" onclick="openWordModal('go-further-into')">go further into</span> last week&rsquo;s topic, &ldquo;Asking the Right Questions about Artificial Intelligence&mdash;AI.&rdquo; Can anyone summarize? Din?</p>
+<p><span class="sp">Male 1:</span> Mostly, we shouldn&rsquo;t really ask whether AI is smarter than humans. The answer is always going to be &ldquo;in some ways, yes, and other ways, no.&rdquo;</p>
+<p><span class="sp">Teacher:</span> Right. It&rsquo;s kind of like asking, &ldquo;Which tool is better, a hammer or a screwdriver?&rdquo; It depends. Better for what&mdash;or smarter at what?</p>
+<p><span class="sp">Female 2:</span> And we started discussing, &ldquo;Why do people always want to compare robots&mdash;or AI or whatever&mdash;to humans?&rdquo;</p>
+<p><span class="sp">Teacher:</span> Yes, and that&rsquo;s a good place to start today. Let me show you two pictures. Here&rsquo;s the first one. What do you see?</p>
+<p><span class="sp">Female 2:</span> Uh . . . it&rsquo;s obviously meant to look like a woman, but it has metal &ldquo;hair.&rdquo; Is she on a talk show?</p>
+<p><span class="sp">Teacher:</span> Yes. This is a robot called Sophia, built by a Hong Kong company, Hanson Robotics. She . . . um, it . . . is a celebrity and has been interviewed on late-night talk shows. It is the first AI to <span class="wterm" onclick="openWordModal('be-declared')">be declared</span> a <span class="wterm" onclick="openWordModal('citizen')">citizen</span> of a real country. Saudi Arabia <span class="wterm" onclick="openWordModal('grant')">granted</span> her . . . it . . . citizenship in 2017.</p>
+<p><span class="sp">Male 1:</span> It is really hard to say &ldquo;it&rdquo; instead of &ldquo;she,&rdquo; isn&rsquo;t it?</p>
+<p><span class="sp">Female 2:</span> What does . . . it do?</p>
+<p><span class="sp">Teacher:</span> Sophia mostly does publicity tours. Its maker, David Hanson, says it is a prototype of a &ldquo;social robot.&rdquo; They&rsquo;re designed to be companions for sick or elderly people&mdash;eventually. They might also do simple service jobs, like checking people out at stores, or even crowd control at concerts and political events.</p>
+<p><span class="sp">Female 2:</span> So the goal is for them to seem human, and be pleasant, for a short time.</p>
+<p><span class="sp">Teacher:</span> True. The AI-to-human comparison is important in this case. OK, next picture.</p>
+<p><span class="sp">Male 2:</span> One of those robots that explore Mars. A <span class="wterm" onclick="openWordModal('rover')">rover</span>.</p>
+<p><span class="sp">Teacher:</span> Yes, this is the Mars rover called &ldquo;Curiosity.&rdquo; It is exploring a rocky landscape on Mars. It looks like a metal insect of some type. No one has tried to make this one look human.</p>
+<p><span class="sp">Male 2:</span> There&rsquo;s no reason for it to look human. It never deals with humans. It collects <span class="wterm" onclick="openWordModal('sample')">samples</span> all alone on Mars and sends data to computers on Earth.</p>
+<p><span class="sp">Teacher:</span> So, which is smarter, Curiosity or Sophia?</p>
+<p><span class="sp">Male 1:</span> I thought we weren&rsquo;t supposed to ask that!</p>
+<p><span class="sp">Male 2:</span> Well, Sophia is just for show. She, or it, or whatever, just smiles and talks. The rover can do more real work.</p>
+<p><span class="sp">Female 2:</span> But Sophia has conversations, right? It&rsquo;s hard to program a robot to do that.</p>
+<p><span class="sp">Teacher:</span> I&rsquo;m not taking sides here. Just a few facts. Curiosity landed on Mars in 2012. NASA scientists said that it had less <span class="wterm" onclick="openWordModal('computing-power')">computing power</span> than the <span class="wterm" onclick="openWordModal('average')">average</span> cell phone of that year. So they don&rsquo;t <span class="wterm" onclick="openWordModal('consider')">consider</span> it a genius&mdash;no super-smart, chess-playing computer&mdash;but to them that&rsquo;s OK. To NASA, Curiosity needs <span class="wterm" onclick="openWordModal('toughness')">toughness</span> more than smarts. It traveled 350 million miles, landed on Mars, and has spent years out in the open, through extreme temperatures and space radiation and sandstorms, collecting samples and analyzing them.</p>
+<p><span class="sp">Male 2:</span> What about Sophia? I&rsquo;m assuming she&rsquo;s smarter than a cell phone.</p>
+<p><span class="sp">Teacher:</span> Yes. Katya was right. Conversation requires a lot of intelligence. The voice feature on your phone, something like Siri or Alexa, only has to <span class="wterm" onclick="openWordModal('handle')">handle</span> speech. A totally successful social robot would have to keep up with a fast <span class="wterm" onclick="openWordModal('stream')">stream</span> of <span class="wterm" onclick="openWordModal('complicated')">complicated</span> information&mdash;speech, <span class="wterm" onclick="openWordModal('facial-expressions')">facial expressions</span>, gestures&mdash;even just to make small talk. It&rsquo;s not surprising that Sophia makes a lot of mistakes.</p>
+<p><span class="sp">Male 1:</span> Oh, yeah. I heard she said she wants to destroy humans.</p>
+<p><span class="sp">Teacher:</span> Yes. Her maker, David Hanson, was <span class="wterm" onclick="openWordModal('joke-around')">joking around</span> in an interview and asked, &ldquo;Do you want to destroy humans? Please say no,&rdquo; but before he could finish, Sophia said, &ldquo;OK. I will destroy humans.&rdquo;</p>
+<p><span class="sp">Female 2:</span> So Sophia hasn&rsquo;t been trained well enough, or can&rsquo;t learn fast enough, or something. But maybe future versions will be smarter. That is getting close to one kind of human intelligence.</p>
+<p><span class="sp">Male 2:</span> A couple of weeks ago, we talked about the Turing Test. Could Sophia pass the Turing Test?</p>
+<p><span class="sp">Teacher:</span> It&rsquo;s important to remember that the Turing Test was developed because Alan Turing considered it impossible to answer the question &ldquo;Can machines think?&rdquo; Like us in this class, he found the question too muddled up by different definitions of words. So he developed more narrow criteria: Can an AI device convince a human communicating with it that it is human? The human can&rsquo;t see it or hear it. They communicate by written messages. Unless Sophia <span class="wterm" onclick="openWordModal('go-through')">goes through</span> an actual Turing Test, we cannot know whether it would pass. But what are your guesses?</p>
+<p><span class="sp">Female 2:</span> No.</p>
+<p><span class="sp">Male 1:</span> No.</p>
+<p><span class="sp">Male 2:</span> No. They tried to make Sophia look and sound sort of human, but that doesn&rsquo;t matter in a Turing Test. It&rsquo;s all about the <span class="wterm" onclick="openWordModal('content')">content</span> of communication. It sounds like she gets the content <span class="wterm" onclick="openWordModal('messed-up')">messed up</span>. Oops, I said &ldquo;she.&rdquo;</p>
+<p><span class="sp">Teacher:</span> I agree with you guys. No for Sophia. And Curiosity doesn&rsquo;t communicate at all, except in <span class="wterm" onclick="openWordModal('digital')">digital</span> code. But it&rsquo;s interesting to note what question Turing chose to ask about intelligence: Does the machine seem human? Hmmm. Something to think about.</p>
+</div>
+<div id="ex4" class="exwrap">
+<div class="notesbox">
+<p><b><span class="wterm" onclick="openWordModal('review')">Review</span> of last week</b><span class="ts-chip" data-t="6" data-audio="audio-p134" onclick="jumpTo(this)">&#9654; 0:06</span><br><span class="model-ans">Shouldn&rsquo;t ask whether AI is smarter than humans; started discussing why people compare robots to humans</span></p>
+<p><b>Picture 1</b><span class="ts-chip" data-t="53" data-audio="audio-p134" onclick="jumpTo(this)">&#9654; 0:53</span><br><span class="model-ans">Sophia, social robot, <span class="wterm" onclick="openWordModal('prototype')">prototype</span> for a future companion robot, smiles</span></p>
+<p><b>Picture 2</b><span class="ts-chip" data-t="143" data-audio="audio-p134" onclick="jumpTo(this)">&#9654; 2:23</span><br><span class="model-ans">Mars rover; collects samples; <span class="wterm" onclick="openWordModal('tough')">tough</span>, not smart</span></p>
+<p><b><span class="wterm" onclick="openWordModal('comparison')">Comparison</span> of two objects</b><span class="ts-chip" data-t="173" data-audio="audio-p134" onclick="jumpTo(this)">&#9654; 2:53</span><br><span class="model-ans">Sophia smarter than Curiosity but makes mistakes when she tries to <span class="wterm" onclick="openWordModal('make-small-talk')">make small talk</span>, and probably couldn&rsquo;t pass the Turing Test</span></p>
+</div>
+</div>
+<div class="figrow">
+<figure><img class="fig" src="media/p134_pic1_sophia.png" alt="Sophia, a humanoid robot with a feminine face" style="max-width:220px;"><figcaption>Picture 1</figcaption></figure>
+<figure><img class="fig" src="media/p134_pic2_curiosity.png" alt="The Curiosity Mars rover on the rocky red surface of Mars" style="max-width:260px;"><figcaption>Picture 2</figcaption></figure>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex4')">Show Timestamps</button>
+<button class="revealbtn model" data-group="p134" onclick="toggleAnswers(this,'ex4','p134')">Show Model Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 135</span></div>
+<div id="p135" class="page-anchor"></div>
+<div class="exblock" id="slide5">
+<h3 class="exline"><span class="exlabel">B. Identify</span> Listen again to the class discussion. Circle the answer that best completes each statement.</h3>
+<div class="audiorow">
+<audio controls id="audio-p135" src="media/Q3e_LS3_U06_06_Listening2_ActivitiesA_B.mp3"></audio>
+<button class="revealbtn script" data-group="p135" onclick="toggleScript(this,'script-p135','p135')">Show Script</button>
+</div>
+<div class="script-box" id="script-p135">
+<p><span class="sp">Teacher:</span> So, today let&rsquo;s go further into last week&rsquo;s topic, &ldquo;Asking the Right Questions about Artificial Intelligence&mdash;AI.&rdquo; Can anyone summarize? Din?</p>
+<p><span class="sp">Male 1:</span> Mostly, we shouldn&rsquo;t really ask whether AI is smarter than humans. The answer is always going to be &ldquo;in some ways, yes, and other ways, no.&rdquo;</p>
+<p><span class="sp">Teacher:</span> Right. It&rsquo;s kind of like asking, &ldquo;Which tool is better, a hammer or a screwdriver?&rdquo; It depends. Better for what&mdash;or smarter at what?</p>
+<p><span class="sp">Female 2:</span> And we started discussing, &ldquo;Why do people always want to compare robots&mdash;or AI or whatever&mdash;to humans?&rdquo;</p>
+<p><span class="sp">Teacher:</span> Yes, and that&rsquo;s a good place to start today. Let me show you two pictures. Here&rsquo;s the first one. What do you see?</p>
+<p><span class="sp">Female 2:</span> Uh . . . it&rsquo;s obviously meant to look like a woman, but it has metal &ldquo;hair.&rdquo; Is she on a talk show?</p>
+<p><span class="sp">Teacher:</span> Yes. This is a robot called Sophia, built by a Hong Kong company, Hanson Robotics. She . . . um, it . . . is a celebrity and has been interviewed on late-night talk shows. It is the first AI to be declared a citizen of a real country. Saudi Arabia granted her . . . it . . . citizenship in 2017.</p>
+<p><span class="sp">Male 1:</span> It is really hard to say &ldquo;it&rdquo; instead of &ldquo;she,&rdquo; isn&rsquo;t it?</p>
+<p><span class="sp">Female 2:</span> What does . . . it do?</p>
+<p><span class="sp">Teacher:</span> Sophia mostly does publicity tours. Its maker, David Hanson, says it is a prototype of a &ldquo;social robot.&rdquo; They&rsquo;re designed to be companions for sick or elderly people&mdash;eventually. They might also do simple service jobs, like checking people out at stores, or even crowd control at concerts and political events.</p>
+<p><span class="sp">Female 2:</span> So the goal is for them to seem human, and be pleasant, for a short time.</p>
+<p><span class="sp">Teacher:</span> True. The AI-to-human comparison is important in this case. OK, next picture.</p>
+<p><span class="sp">Male 2:</span> One of those robots that explore Mars. A rover.</p>
+<p><span class="sp">Teacher:</span> Yes, this is the Mars rover called &ldquo;Curiosity.&rdquo; It is exploring a rocky landscape on Mars. It looks like a metal insect of some type. No one has tried to make this one look human.</p>
+<p><span class="sp">Male 2:</span> There&rsquo;s no reason for it to look human. It never deals with humans. It collects samples all alone on Mars and sends data to computers on Earth.</p>
+<p><span class="sp">Teacher:</span> So, which is smarter, Curiosity or Sophia?</p>
+<p><span class="sp">Male 1:</span> I thought we weren&rsquo;t supposed to ask that!</p>
+<p><span class="sp">Male 2:</span> Well, Sophia is just for show. She, or it, or whatever, just smiles and talks. The rover can do more real work.</p>
+<p><span class="sp">Female 2:</span> But Sophia has conversations, right? It&rsquo;s hard to program a robot to do that.</p>
+<p><span class="sp">Teacher:</span> I&rsquo;m not taking sides here. Just a few facts. Curiosity landed on Mars in 2012. NASA scientists said that it had less computing power than the average cell phone of that year. So they don&rsquo;t consider it a genius&mdash;no super-smart, chess-playing computer&mdash;but to them that&rsquo;s OK. To NASA, Curiosity needs toughness more than smarts. It traveled 350 million miles, landed on Mars, and has spent years out in the open, through extreme temperatures and space radiation and sandstorms, collecting samples and analyzing them.</p>
+<p><span class="sp">Male 2:</span> What about Sophia? I&rsquo;m assuming she&rsquo;s smarter than a cell phone.</p>
+<p><span class="sp">Teacher:</span> Yes. Katya was right. Conversation requires a lot of intelligence. The voice feature on your phone, something like Siri or Alexa, only has to handle speech. A totally successful social robot would have to keep up with a fast stream of complicated information&mdash;speech, facial expressions, gestures&mdash;even just to make small talk. It&rsquo;s not surprising that Sophia makes a lot of mistakes.</p>
+<p><span class="sp">Male 1:</span> Oh, yeah. I heard she said she wants to destroy humans.</p>
+<p><span class="sp">Teacher:</span> Yes. Her maker, David Hanson, was joking around in an interview and asked, &ldquo;Do you want to destroy humans? Please say no,&rdquo; but before he could finish, Sophia said, &ldquo;OK. I will destroy humans.&rdquo;</p>
+<p><span class="sp">Female 2:</span> So Sophia hasn&rsquo;t been trained well enough, or can&rsquo;t learn fast enough, or something. But maybe future versions will be smarter. That is getting close to one kind of human intelligence.</p>
+<p><span class="sp">Male 2:</span> A couple of weeks ago, we talked about the Turing Test. Could Sophia pass the Turing Test?</p>
+<p><span class="sp">Teacher:</span> It&rsquo;s important to remember that the Turing Test was developed because Alan Turing considered it impossible to answer the question &ldquo;Can machines think?&rdquo; Like us in this class, he found the question too muddled up by different definitions of words. So he developed more narrow criteria: Can an AI device convince a human communicating with it that it is human? The human can&rsquo;t see it or hear it. They communicate by written messages. Unless Sophia goes through an actual Turing Test, we cannot know whether it would pass. But what are your guesses?</p>
+<p><span class="sp">Female 2:</span> No.</p>
+<p><span class="sp">Male 1:</span> No.</p>
+<p><span class="sp">Male 2:</span> No. They tried to make Sophia look and sound sort of human, but that doesn&rsquo;t matter in a Turing Test. It&rsquo;s all about the content of communication. It sounds like she gets the content messed up. Oops, I said &ldquo;she.&rdquo;</p>
+<p><span class="sp">Teacher:</span> I agree with you guys. No for Sophia. And Curiosity doesn&rsquo;t communicate at all, except in digital code. But it&rsquo;s interesting to note what question Turing chose to ask about intelligence: Does the machine seem human? Hmmm. Something to think about.</p>
+</div>
+<div id="ex5" class="exwrap">
+<ol class="qlist">
+<li data-correct="a">In an earlier class, the students had learned not to ask whether AI or humans were smarter because the answer is always: ___.<span class="ts-chip" data-t="17" data-audio="audio-p135" onclick="jumpTo(this)">&#9654; 0:17</span><br>
+<span class="mcopt" data-letter="a">a. it depends on what one means by &ldquo;smart&rdquo;</span><br>
+<span class="mcopt" data-letter="b">b. AI cannot possibly <span class="wterm" onclick="openWordModal('match')">match</span> humans</span><br>
+<span class="mcopt" data-letter="c">c. humans can&rsquo;t manage as much information as AI</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="c">The students and professor make a few mistakes ___.<span class="ts-chip" data-t="94" data-audio="audio-p135" onclick="jumpTo(this)">&#9654; 1:34</span><br>
+<span class="mcopt" data-letter="a">a. in remembering whether Sophia is a woman or a robot</span><br>
+<span class="mcopt" data-letter="b">b. in deciding whether Sophia is good or bad</span><br>
+<span class="mcopt" data-letter="c">c. in using the correct pronoun to refer to Sophia</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="c">One thing Sophia is famous for is ___.<span class="ts-chip" data-t="84" data-audio="audio-p135" onclick="jumpTo(this)">&#9654; 1:24</span><br>
+<span class="mcopt" data-letter="a">a. being smarter than any other AI device</span><br>
+<span class="mcopt" data-letter="b">b. having a real human body</span><br>
+<span class="mcopt" data-letter="c">c. being named a citizen of a real country</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="a">One purpose of social robots is to ___.<span class="ts-chip" data-t="112" data-audio="audio-p135" onclick="jumpTo(this)">&#9654; 1:52</span><br>
+<span class="mcopt" data-letter="a">a. spend time with and talk to people in places like hospitals</span><br>
+<span class="mcopt" data-letter="b">b. learn to play games like chess better than human champions</span><br>
+<span class="mcopt" data-letter="c">c. solve difficult problems between countries and prevent wars</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="a">One of the Curiosity rover&rsquo;s jobs is to ___.<span class="ts-chip" data-t="167" data-audio="audio-p135" onclick="jumpTo(this)">&#9654; 2:47</span><br>
+<span class="mcopt" data-letter="a">a. collect samples on Mars</span><br>
+<span class="mcopt" data-letter="b">b. look and sound human</span><br>
+<span class="mcopt" data-letter="c">c. make maps of Earth by observing from Mars</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="c">According to the professor, NASA scientists think Curiosity ___.<span class="ts-chip" data-t="229" data-audio="audio-p135" onclick="jumpTo(this)">&#9654; 3:49</span><br>
+<span class="mcopt" data-letter="a">a. should be replaced</span><br>
+<span class="mcopt" data-letter="b">b. is not as tough as it should be</span><br>
+<span class="mcopt" data-letter="c">c. is as smart as it needs to be</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="b">In order to ___, the professor mentions that Sophia said she wants to destroy humans.<span class="ts-chip" data-t="292" data-audio="audio-p135" onclick="jumpTo(this)">&#9654; 4:52</span><br>
+<span class="mcopt" data-letter="a">a. show that robots like Sophia are dangerous</span><br>
+<span class="mcopt" data-letter="b">b. support the point that Sophia makes mistakes</span><br>
+<span class="mcopt" data-letter="c">c. <span class="wterm" onclick="openWordModal('indicate')">indicate</span> that Sophia&rsquo;s maker has lost control of it</span>
+<span class="ans-ph mc-marker"></span></li>
+</ol>
+<div class="page-divider"><span>PAGE 136</span></div>
+<div id="p136" class="page-anchor"></div>
+<ol class="qlist" start="8">
+<li data-correct="a">To pass the Turing Test, an AI device must make a human ___.<span class="ts-chip" data-t="361" data-audio="audio-p135" onclick="jumpTo(this)">&#9654; 6:01</span><br>
+<span class="mcopt" data-letter="a">a. believe that it is human</span><br>
+<span class="mcopt" data-letter="b">b. think it looks like a human</span><br>
+<span class="mcopt" data-letter="c">c. live a more <span class="wterm" onclick="openWordModal('productive-life')">productive life</span></span>
+<span class="ans-ph mc-marker"></span></li>
+</ol>
+</div>
+<p class="extra-note" style="text-align:right;">Note: this activity is unlocked with the Page 135 class code, even though item 8 appears under the Page 136 heading above.</p>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex5')">Show Timestamps</button>
+<button class="revealbtn" data-group="p135" onclick="toggleAnswers(this,'ex5','p135')">Circle Answers</button>
+</div></div>
+
+<div class="exblock" id="slide6">
+<div class="tipbox" style="border-left-color:#3a6ea5;">
+<b>Critical Thinking Strategy</b>
+<p style="margin:10px 0 4px;font-weight:800;color:var(--ink);font-size:14px;">Justifying claims</p>
+<p style="margin:0 0 10px;">When you <span class="wterm" onclick="openWordModal('justify')">justify</span> <span class="wterm" onclick="openWordModal('claim')">claims</span>, you give support for them. You offer reasons or evidence to convince someone to accept your claim. Sometimes, factual supporting details are a good way to justify a claim. At other times, you justify your claims by saying what makes sense or explaining how the claim <span class="wterm" onclick="openWordModal('fit-in-with')">fits in with</span> <span class="wterm" onclick="openWordModal('principle')">principles</span> that you and the listener consider right.</p>
+<p style="margin:0 0 6px;">Here are some useful expressions for justifying claims.</p>
+<table class="simple" style="width:100%;">
+<tr><th>For Justifying Claims with Facts</th><th>For Justifying Claims with Reasons</th></tr>
+<tr><td>Research/Studies have shown . . .</td><td>My main reason is . . .</td></tr>
+<tr><td>Scientists/Experts have discovered . . .</td><td>It makes sense that . . .</td></tr>
+<tr><td>A lot of evidence suggests . . .</td><td>It&rsquo;s important to remember (that) . . .</td></tr>
+<tr><td>Actually, / In fact, . . .</td><td>A big consideration is . . .</td></tr>
+<tr style="border-top:2px solid var(--green);"><td style="border-top:2px solid var(--green);">According to the discussion, . . .</td><td style="border-top:2px solid var(--green);">One reason for this is that . . .</td></tr>
+<tr><td>The professor pointed out that . . .</td><td>This makes sense because, in the discussion, . . .</td></tr>
+<tr><td>One clear example from the discussion is . . .</td><td>If we compare Sophia and Curiosity, . . .</td></tr>
+<tr><td>Based on what we heard, . . .</td><td>Thinking about what each one actually does, . . .</td></tr>
+</table>
+<p style="margin:6px 0 0;font-size:11.5px;color:#888;font-style:italic;">The first four rows in each column are from the textbook. The rows below the line are extra patterns added for more practice.</p>
+</div>
+</div>
+
+<div class="exblock" id="slide7">
+<h3 class="exline"><span class="exlabel">C. Apply</span> Work with a partner. Here are some claims <span class="wterm" onclick="openWordModal('related-to')">related to</span> the class discussion about comparing AI and humans. Take turns justifying the claims. Use expressions from the box above in your justifications.</h3>
+<div class="btnrow" style="justify-content:flex-start;">
+<button class="revealbtn extra" onclick="toggleExtra(this,'extra-p136')">&#127908; Extra Option: Speaking Test</button>
+</div>
+<div class="extra-panel" id="extra-p136">
+<span class="extra-title">Speaking Test &mdash; Justifying Claims</span><span class="extra-badge">Extra Option</span>
+<p style="margin:10px 0 8px;">Choose <b>3 of the 6 claims</b> below. Analyze the class discussion (see the script), then justify your three chosen claims to your teacher. Use information from the listening and expression patterns from the Critical Thinking Strategy box above.</p>
+<ol class="claimlist">
+<li>The robot called Sophia is a celebrity.</li>
+<li>The AI-to-human comparison is important in the case of Sophia.</li>
+<li>The rover Curiosity does more real work than Sophia.</li>
+<li>NASA doesn&rsquo;t consider Curiosity a genius.</li>
+<li>Conversation requires a lot of intelligence.</li>
+<li>The question &ldquo;Can machines think?&rdquo; gets muddled up by different definitions.</li>
+</ol>
+<table class="simple rubrictable">
+<tr><th>Criterion</th><th>Points</th></tr>
+<tr><td>Fluency</td><td>4</td></tr>
+<tr><td>Content <span style="font-weight:400;color:#666;">(uses ideas from the listening, and explains them in a clear, well-organized way)</span></td><td>10</td></tr>
+<tr><td>Vocabulary</td><td>3</td></tr>
+<tr><td>Grammar</td><td>3</td></tr>
+<tr><td><b>Total</b></td><td><b>20</b></td></tr>
+</table>
+<div id="ex7extra" class="exwrap">
+<p class="model-ans">Model answer (claim: &ldquo;The robot called Sophia is a celebrity.&rdquo;): According to the discussion, Sophia has been interviewed on late-night talk shows and was declared a citizen of Saudi Arabia in 2017 &mdash; that&rsquo;s already more attention than almost any other AI device gets. One reason for this is that Sophia is built to look and talk like a person, so audiences treat her the way they&rsquo;d treat a famous guest, not a machine. If we compare Sophia and Curiosity, Curiosity just collects samples on Mars, while Sophia&rsquo;s whole job is to be seen and talked about. So, based on what we heard, I&rsquo;d say this claim is clearly true.</p>
+</div>
+<div class="btnrow"><button class="revealbtn model" data-group="p136" onclick="toggleAnswers(this,'ex7extra','p136')">Show Sample Answer</button></div>
+</div>
+<div id="ex7" class="exwrap">
+<ol class="qlist">
+<li>The robot called Sophia is a celebrity.<br><span class="model-ans">Sample justification: Research/Studies have shown that Sophia has been interviewed on late-night talk shows and was even granted citizenship in Saudi Arabia&mdash;that&rsquo;s what makes her a celebrity.</span></li>
+<li>The AI-to-human comparison is important in the case of Sophia.<br><span class="model-ans">Sample justification: It&rsquo;s important to remember that Sophia was built to look and act human, so people naturally compare her to a human being.</span></li>
+<li>The rover Curiosity does more real work than Sophia.<br><span class="model-ans">Sample justification: Actually, Curiosity collects real samples on Mars and sends back data, while Sophia mostly just talks and smiles for audiences.</span></li>
+<li>NASA doesn&rsquo;t consider Curiosity a genius.<br><span class="model-ans">Sample justification: My main reason is that Curiosity had less computing power than an average cell phone, so NASA never expected it to be a genius&mdash;just tough enough to survive Mars.</span></li>
+<li>Conversation requires a lot of intelligence.<br><span class="model-ans">Sample justification: It makes sense that conversation takes a lot of intelligence, since a speaker has to follow speech, facial expressions, and gestures all at once.</span></li>
+<li>The question &ldquo;Can machines think?&rdquo; gets muddled up by different definitions.<br><span class="model-ans">Sample justification: A big consideration is that people define &ldquo;smart&rdquo; differently, so the question means different things to different people.</span></li>
+</ol>
+</div>
+<div class="btnrow"><button class="revealbtn model" data-group="p136" onclick="toggleAnswers(this,'ex7','p136')">Show Sample Justifications</button></div></div>
+
+<div class="exblock" id="slide8">
+<h3 class="exline"><span class="exlabel">D. Discuss</span> Discuss the questions in a group.</h3>
+<div id="ex8" class="exwrap">
+<ol class="qlist">
+<li>The social robot Sophia was declared a citizen of a real country. Should AI devices become &ldquo;citizens,&rdquo; with all the legal rights that human citizens have? Why or why not?<br><span class="model-ans">Sample answer: I don&rsquo;t think AI devices should become citizens. Citizenship comes with rights and responsibilities that only a living person can really have.</span></li>
+<li>Do you think it&rsquo;s <span class="wterm" onclick="openWordModal('valuable')">valuable</span> to have social robots like Sophia? Why or why not?<br><span class="model-ans">Sample answer: Yes, especially for elderly or sick people who are lonely. Even an imperfect companion can make someone feel less isolated.</span></li>
+</ol>
+</div>
+<div class="btnrow"><button class="revealbtn model" data-group="p136" onclick="toggleAnswers(this,'ex8','p136')">Show Sample Answers</button></div></div>
+
+<div class="page-divider"><span>PAGE 137</span></div>
+<div id="p137" class="page-anchor"></div>
+<div class="exblock" id="slide9">
+<h3 class="exline"><span class="exlabel">E. Vocabulary</span> Use the new vocabulary from Listening 2. Read the sentences. Then match each bold word with the correct definition.</h3>
+<div id="ex9" class="exwrap">
+<ol class="qlist">
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">b</span></span> With so many entertainment media, it&rsquo;s easier now for someone to become a <b>celebrity</b>.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">f</span></span> A pet like a parrot can be a good <b>companion</b> for a disabled person who lives alone.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">j</span></span> The law says that being 35 years old is one <b>criterion</b> for becoming president.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">i</span></span> In my opinion, a <b>genius</b> can <span class="wterm" onclick="openWordModal('see-connections')">see connections</span> among ideas that other people can&rsquo;t see.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">c</span></span> There are many reasons for moving. <b>In this case</b>, the family wanted to live closer to relatives.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">h</span></span> I get so many email messages every day that I can&rsquo;t really <b>keep up with</b> them.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">d</span></span> The <b>landscape</b> in this part of the state is <span class="wterm" onclick="openWordModal('hilly')">hilly</span> and <span class="wterm" onclick="openWordModal('forested')">forested</span>, <span class="wterm" onclick="openWordModal('unlike')">unlike</span> the <span class="wterm" onclick="openWordModal('flat-area')">flatter</span> area down south.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">g</span></span> In this computer science class, students will learn how to <b>program</b> games and animations.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">a</span></span> Schools <b>are supposed to</b> give you enough knowledge to fully <span class="wterm" onclick="openWordModal('participate')">participate</span> in society.</li>
+<li><span class="blank-ph">&nbsp;<span class="ans-ph">e</span></span> I tried to <span class="wterm" onclick="openWordModal('stay-out')">stay out</span> of the argument, but I had to <b>take sides</b> when one of the people started telling lies about me.</li>
+</ol>
+<p style="margin:14px 0 4px;font-size:13.5px;line-height:1.9;">
+a. (v. phr.) be believed or expected to be/do something<br>
+b. (n.) a famous person<br>
+c. (adv. phr.) in this <span class="wterm" onclick="openWordModal('set-of-conditions')">set of conditions</span><br>
+d. (n.) everything you can see when you <span class="wterm" onclick="openWordModal('look-across')">look across</span> a large area of land<br>
+e. (v. phr.) to <span class="wterm" onclick="openWordModal('express')">express</span> support for somebody in a disagreement<br>
+f. (n.) someone who stays near to another much of the time<br>
+g. (v.) to give a computer a set of instructions to make it do a task<br>
+h. (v.) to learn about or <span class="wterm" onclick="openWordModal('be-aware')">be aware</span> of the latest information <span class="wterm" onclick="openWordModal('regarding')">regarding</span> something<br>
+i. (n.) an extremely smart person<br>
+j. (n.) a standard or principle by which something is judged
+</p>
+</div>
+<div class="btnrow"><button class="revealbtn" data-group="p137" onclick="toggleAnswers(this,'ex9','p137')">Show Answers</button></div></div>
+
+</div>
+
+<!-- Word popup modal -->
+<div class="modal-backdrop" id="wordModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('wordModal')">&times;</button>
+    <button class="simplifybtn" id="wm-simplify-btn" onclick="toggleSimple()">Show simplified definition</button>
+    <h3 id="wm-word"></h3>
+    <div class="mpos-row">
+      <span class="mpos" id="wm-pos"></span>
+      <span class="mipa" id="wm-ipa"></span>
+    </div>
+    <div class="mdef" id="wm-def"></div>
+    <div id="wm-examples"></div>
+    <div style="margin:14px 4px 0;">
+      <a id="wm-cambridge" class="cambridgelink" href="#" target="_blank" rel="noopener">Look up definition &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<!-- Vocab list modal -->
+<div class="modal-backdrop" id="vocabListModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('vocabListModal')">&times;</button>
+    <h3 style="font-size:20px;display:block;">Unit 6 Vocabulary (pp. 133&ndash;137)</h3>
+    <div id="vocabGroups"></div>
+  </div>
+</div>
+
+<!-- Answer-lock modal -->
+<div class="modal-backdrop" id="lockModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('lockModal')">&times;</button>
+    <h3 id="lockTitle">&#128274; Answers locked</h3>
+    <p class="lock-sub">Enter the class code for this page to see the answers.</p>
+    <div id="lockRow">
+      <input type="password" id="lockInput" placeholder="class code" autocomplete="off">
+      <button type="button" id="lockGo">Unlock</button>
+    </div>
+    <p id="lockMsg"></p>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   WORD DEFINITIONS
+   ===================================================================== */
+const WORD_DEFS = {
+"be-supposed-to":{group:"Listening 2 Target Vocabulary",ipa:"/bi səˈpoʊzəd tu/",pos:"(v. phr.)",def:"If someone or something is supposed to do a particular thing, they are expected, required, or intended to do it, according to a rule, custom, or arrangement.",simple:"Expected or required to do something.",examples:[
+ "You're supposed to wear a helmet when you ride a bike.",
+ "I was supposed to call her back, but I forgot.",
+ "From the text: &ldquo;Schools <b>are supposed to</b> give you enough knowledge to fully participate in society.&rdquo;"]},
+"celebrity":{group:"Listening 2 Target Vocabulary",ipa:"/səˈlɛbrɪti/",pos:"(n.)",def:"A celebrity is a famous person, especially someone working in entertainment, sports, or the media.",simple:"A famous person.",examples:[
+ "The singer became a celebrity after her first hit song.",
+ "Celebrities often have to deal with a lack of privacy.",
+ "From the text: &ldquo;With so many entertainment media, it's easier now for someone to become a <b>celebrity</b>.&rdquo;"]},
+"companion":{group:"Listening 2 Target Vocabulary",ipa:"/kəmˈpænjən/",pos:"(n.)",def:"A companion is a person, or sometimes an animal, that spends a lot of time with someone, often as a friend, or that keeps someone company.",simple:"Someone (or something) that keeps you company.",examples:[
+ "The old man's dog was his closest companion.",
+ "She was a loyal companion throughout the difficult project.",
+ "From the text: &ldquo;A pet like a parrot can be a good <b>companion</b> for a disabled person who lives alone.&rdquo;"]},
+"criterion":{group:"Listening 2 Target Vocabulary",ipa:"/kraɪˈtɪriən/",pos:"(n.)",def:"A criterion is a standard by which you judge, decide about, or deal with something. (Plural: criteria.)",simple:"A rule or standard used to judge something.",examples:[
+ "Experience is not the only criterion we use when hiring.",
+ "Price was the main criterion in choosing a hotel.",
+ "From the text: &ldquo;The law says that being 35 years old is one <b>criterion</b> for becoming president.&rdquo;"]},
+"genius":{group:"Listening 2 Target Vocabulary",ipa:"/ˈdʒinjəs/",pos:"(n.)",def:"A genius is a person who has an exceptionally high level of intelligence or ability, especially in a particular area.",simple:"A person who is extremely intelligent.",examples:[
+ "Einstein is often called a genius.",
+ "It doesn't take a genius to see that plan won't work.",
+ "From the text: &ldquo;In my opinion, a <b>genius</b> can see connections among ideas that other people can't see.&rdquo;"]},
+"in-this-case":{group:"Listening 2 Target Vocabulary",ipa:"/ɪn ðɪs keɪs/",pos:"(adv. phr.)",def:"You use 'in this case' to refer to the particular situation you are talking about, as opposed to other possible situations.",simple:"In this particular situation.",examples:[
+ "Usually I'd agree, but in this case I think you're wrong.",
+ "In this case, it's better to ask for help.",
+ "From the text: &ldquo;There are many reasons for moving. <b>In this case</b>, the family wanted to live closer to relatives.&rdquo;"]},
+"keep-up-with":{group:"Listening 2 Target Vocabulary",ipa:"/kip ʌp wɪð/",pos:"(v. phr.)",def:"If you keep up with something, you learn about or stay aware of the newest information or developments regarding it, often because it changes quickly.",simple:"To stay informed about something that keeps changing.",examples:[
+ "It's hard to keep up with all the new technology.",
+ "She reads the news every morning to keep up with current events.",
+ "From the text: &ldquo;I get so many email messages every day that I can't really <b>keep up with</b> them.&rdquo;"]},
+"landscape":{group:"Listening 2 Target Vocabulary",ipa:"/ˈlændskeɪp/",pos:"(n.)",def:"The landscape is everything you can see when you look across an area of land, including hills, fields, rivers, and other natural or human-made features.",simple:"Everything you see across an area of land.",examples:[
+ "The photographer took beautiful pictures of the mountain landscape.",
+ "Years of farming have changed the landscape of this region.",
+ "From the text: &ldquo;The <b>landscape</b> in this part of the state is hilly and forested, unlike the flatter area down south.&rdquo;"]},
+"program":{group:"Listening 2 Target Vocabulary",ipa:"/ˈproʊgræm/",pos:"(v.)",def:"If you program a computer or machine, you give it a set of instructions to enable it to perform a particular task.",simple:"To give a computer instructions to do a task.",examples:[
+ "She learned to program when she was twelve.",
+ "Engineers programmed the robot to avoid obstacles.",
+ "From the text: &ldquo;In this computer science class, students will learn how to <b>program</b> games and animations.&rdquo;"]},
+"take-sides":{group:"Listening 2 Target Vocabulary",ipa:"/teɪk saɪdz/",pos:"(v. phr.)",def:"If you take sides in an argument or disagreement, you support one person or group rather than staying neutral.",simple:"To support one side in an argument.",examples:[
+ "Parents shouldn't take sides when their children argue.",
+ "He refused to take sides in the political debate.",
+ "From the text: &ldquo;I tried to stay out of the argument, but I had to <b>take sides</b> when one of the people started telling lies about me.&rdquo;"]},
+
+"prototype":{group:"Useful Chunks from the Listening",ipa:"/ˈproʊtəˌtaɪp/",pos:"(n.)",def:"A prototype is the first design of something from which other forms are copied or developed; an early working model that shows what a final version might be like.",simple:"An early model that shows what later versions will be like.",examples:[
+ "The engineers built a prototype before mass production began.",
+ "This car is just a prototype — it isn't for sale yet.",
+ "From the listening: &ldquo;Its maker, David Hanson, says it is a <b>prototype</b> of a &lsquo;social robot.&rsquo;&rdquo;"]},
+"make-small-talk":{group:"Useful Chunks from the Listening",ipa:"/meɪk smɔl tɔk/",pos:"(v. phr.)",def:"If you make small talk, you have a brief, polite conversation about unimportant or everyday topics, often with someone you don't know well.",simple:"To have a short, casual conversation.",examples:[
+ "He's shy and finds it hard to make small talk at parties.",
+ "They made small talk while waiting for the bus.",
+ "From the listening: &ldquo;...even just to <b>make small talk</b>.&rdquo;"]},
+"muddled-up":{group:"Useful Chunks from the Listening",ipa:"/ˈmʌdəld ʌp/",pos:"(adj. phr.)",def:"If something is muddled up, it is confused or mixed up, often because different ideas, facts, or things have become mixed together.",simple:"Confused because things got mixed together.",examples:[
+ "His notes were so muddled up that he couldn't read them later.",
+ "I got the dates muddled up and missed the meeting.",
+ "From the listening: &ldquo;He found the question too <b>muddled up</b> by different definitions of words.&rdquo;"]},
+
+"go-further-into":{group:"Useful Chunks from the Listening",ipa:"/goʊ ˈfɜrðər ˈɪntu/",pos:"(v. phr.)",def:"If you go further into a topic, you examine or discuss it in more depth than before.",simple:"To discuss a topic in more depth.",examples:[
+ "Let's go further into this idea next week.",
+ "The article doesn't go further into the causes.",
+ "From the listening: &ldquo;So, today let&rsquo;s <b>go further into</b> last week&rsquo;s topic.&rdquo;"]},
+"be-declared":{group:"Useful Chunks from the Listening",ipa:"/bi dɪˈklɛrd/",pos:"(v. phr.)",def:"If someone or something is declared to be a particular thing, it is officially or publicly announced to be that thing.",simple:"Officially announced to be something.",examples:[
+ "The building was declared unsafe.",
+ "She was declared the winner.",
+ "From the listening: &ldquo;It is the first AI to <b>be declared</b> a citizen of a real country.&rdquo;"]},
+"citizen":{group:"Useful Chunks from the Listening",ipa:"/ˈsɪtɪzən/",pos:"(n.)",def:"A citizen is a person who legally belongs to a particular country and has the rights and responsibilities that come with it.",simple:"A legal member of a country.",examples:[
+ "She became a U.S. citizen last year.",
+ "Citizens have the right to vote.",
+ "From the listening: &ldquo;It is the first AI to be declared a <b>citizen</b> of a real country.&rdquo;"]},
+"grant":{group:"Useful Chunks from the Listening",ipa:"/grænt/",pos:"(v.)",def:"If someone in authority grants you something, they formally agree to give it to you or allow you to have it.",simple:"To officially give or allow something.",examples:[
+ "The university granted her a scholarship.",
+ "The judge granted permission for the appeal.",
+ "From the listening: &ldquo;Saudi Arabia <b>granted</b> her . . . it . . . citizenship in 2017.&rdquo;"]},
+"sample":{group:"Useful Chunks from the Listening",ipa:"/ˈsæmpəl/",pos:"(n.)",def:"A sample is a small amount of something that is examined or tested to find out what the whole thing is like.",simple:"A small amount of something used for testing or study.",examples:[
+ "The doctor took a blood sample.",
+ "Scientists collected soil samples from the site.",
+ "From the listening: &ldquo;It collects <b>samples</b> all alone on Mars and sends data to computers on Earth.&rdquo;"]},
+"rover":{group:"Useful Chunks from the Listening",ipa:"/ˈroʊvər/",pos:"(n.)",def:"A rover is a vehicle, especially one used to explore the surface of a planet or moon, that can move across rough or unfamiliar ground.",simple:"A vehicle used to explore a planet's surface.",examples:[
+ "The rover sent back photos of the Martian surface.",
+ "Engineers designed the rover to survive extreme cold.",
+ "From the listening: &ldquo;One of those robots that explore Mars. A <b>rover</b>.&rdquo;"]},
+"computing-power":{group:"Useful Chunks from the Listening",ipa:"/kəmˈpjutɪŋ ˈpaʊər/",pos:"(n. phr.)",def:"Computing power is the capacity of a computer or device to process information and perform calculations.",simple:"How much processing a computer can do.",examples:[
+ "Modern phones have more computing power than early spacecraft.",
+ "The new chip doubles the computer's computing power.",
+ "From the listening: &ldquo;NASA scientists said that it had less <b>computing power</b> than the average cell phone of that year.&rdquo;"]},
+"average":{group:"Useful Chunks from the Listening",ipa:"/ˈævərɪdʒ/",pos:"(adj.)",def:"Average means typical or usual, representing the standard level for a particular group or situation.",simple:"Typical; not especially high or low.",examples:[
+ "The average temperature in July is 30 degrees.",
+ "He's of average height.",
+ "From the listening: &ldquo;...less computing power than the <b>average</b> cell phone of that year.&rdquo;"]},
+"consider":{group:"Useful Chunks from the Listening",ipa:"/kənˈsɪdər/",pos:"(v.)",def:"If you consider someone or something to be a particular thing, you think of them as having that quality.",simple:"To think of something as being a certain way.",examples:[
+ "Many people consider her the best in her field.",
+ "I don't consider that a serious problem.",
+ "From the listening: &ldquo;So they don&rsquo;t <b>consider</b> it a genius&mdash;no super-smart, chess-playing computer.&rdquo;"]},
+"toughness":{group:"Useful Chunks from the Listening",ipa:"/ˈtʌfnəs/",pos:"(n.)",def:"Toughness is the quality of being strong enough to survive difficult conditions or treatment without breaking.",simple:"The quality of being strong enough to survive hard conditions.",examples:[
+ "The boots are known for their toughness.",
+ "Surviving the desert takes real toughness.",
+ "From the listening: &ldquo;To NASA, Curiosity needs <b>toughness</b> more than smarts.&rdquo;"]},
+"handle":{group:"Useful Chunks from the Listening",ipa:"/ˈhændəl/",pos:"(v.)",def:"If you handle something, especially a task, problem, or piece of information, you deal with it or manage it.",simple:"To deal with or manage something.",examples:[
+ "She handled the complaint calmly.",
+ "This software can handle large amounts of data.",
+ "From the listening: &ldquo;...only has to <b>handle</b> speech.&rdquo;"]},
+"stream":{group:"Useful Chunks from the Listening",ipa:"/strim/",pos:"(n.)",def:"A stream of something is a continuous flow of it, one after another.",simple:"A steady, continuous flow of something.",examples:[
+ "There was a constant stream of visitors.",
+ "He posted a stream of messages.",
+ "From the listening: &ldquo;...would have to keep up with a fast <b>stream</b> of complicated information.&rdquo;"]},
+"complicated":{group:"Useful Chunks from the Listening",ipa:"/ˈkɑmplɪkeɪtɪd/",pos:"(adj.)",def:"Something that is complicated has many different parts and is difficult to understand or deal with.",simple:"Difficult to understand because it has many parts.",examples:[
+ "The instructions were too complicated to follow.",
+ "It's a complicated situation with no easy answer.",
+ "From the listening: &ldquo;...a fast stream of <b>complicated</b> information.&rdquo;"]},
+"facial-expressions":{group:"Useful Chunks from the Listening",ipa:"/ˈfeɪʃəl ɪkˈsprɛʃənz/",pos:"(n. phr.)",def:"Facial expressions are the looks on a person's face that show what they are feeling or thinking.",simple:"The looks on someone's face that show feelings.",examples:[
+ "You could tell she was upset from her facial expressions.",
+ "Actors train to control their facial expressions.",
+ "From the listening: &ldquo;...speech, <b>facial expressions</b>, gestures.&rdquo;"]},
+"joke-around":{group:"Useful Chunks from the Listening",ipa:"/dʒoʊk əˈraʊnd/",pos:"(v. phr.)",def:"If you joke around, you say or do things in a playful, not-serious way, often to make people laugh.",simple:"To act or talk in a playful, not-serious way.",examples:[
+ "Stop joking around and get to work.",
+ "They were joking around before the meeting started.",
+ "From the listening: &ldquo;Her maker, David Hanson, was <b>joking around</b> in an interview.&rdquo;"]},
+"go-through":{group:"Useful Chunks from the Listening",ipa:"/goʊ θru/",pos:"(v. phr.)",def:"If you go through a process, test, or experience, you experience it from start to finish.",simple:"To experience or complete a process from start to finish.",examples:[
+ "Every new employee goes through training.",
+ "She went through a difficult time last year.",
+ "From the listening: &ldquo;Unless Sophia <b>goes through</b> an actual Turing Test, we cannot know whether it would pass.&rdquo;"]},
+"content":{group:"Useful Chunks from the Listening",ipa:"/ˈkɑntɛnt/",pos:"(n.)",def:"The content of something, such as a message or piece of writing, is the ideas or information contained in it, as opposed to its style or form.",simple:"The ideas or information inside something, not how it's said.",examples:[
+ "The content of the speech was more important than the delivery.",
+ "Please check the content before publishing.",
+ "From the listening: &ldquo;It&rsquo;s all about the <b>content</b> of communication.&rdquo;"]},
+"messed-up":{group:"Useful Chunks from the Listening",ipa:"/mɛst ʌp/",pos:"(v. phr.)",def:"If something gets messed up, it becomes confused, spoiled, or done incorrectly.",simple:"Confused or done wrong.",examples:[
+ "I messed up the recipe and had to start over.",
+ "The schedule got messed up at the last minute.",
+ "From the listening: &ldquo;It sounds like she gets the content <b>messed up</b>.&rdquo;"]},
+"digital":{group:"Useful Chunks from the Listening",ipa:"/ˈdɪdʒɪtəl/",pos:"(adj.)",def:"Digital describes technology or information that is recorded or stored as a series of numbers, typically ones and zeros, rather than in an analog form.",simple:"Using computer code (numbers), not older analog methods.",examples:[
+ "Most photos today are stored in digital form.",
+ "She works in digital marketing.",
+ "From the listening: &ldquo;...Curiosity doesn&rsquo;t communicate at all, except in <b>digital</b> code.&rdquo;"]},
+
+"excerpt":{group:"Additional Vocabulary",ipa:"/ˈɛksɜrpt/",pos:"(n.)",def:"An excerpt is a short part taken from a longer piece of writing, a speech, a recording, or a performance.",simple:"A short part taken from something longer.",examples:[
+ "The teacher read an excerpt from the novel.",
+ "You can hear an excerpt of the interview online.",
+ "From the text: &ldquo;You are going to listen to an <b>excerpt</b> from a college class discussion.&rdquo;"]},
+"issue":{group:"Additional Vocabulary",ipa:"/ˈɪʃu/",pos:"(n.)",def:"An issue is an important topic or problem that people discuss or disagree about.",simple:"An important topic or problem.",examples:[
+ "Climate change is a major issue today.",
+ "They debated the issue for hours.",
+ "From the text: &ldquo;The students are discussing the <b>issue</b> of how to evaluate AI in relation to the human brain.&rdquo;"]},
+"evaluate":{group:"Additional Vocabulary",ipa:"/ɪˈvæljueɪt/",pos:"(v.)",def:"If you evaluate something, you consider it carefully and form an opinion about its value, quality, or importance.",simple:"To judge how good or important something is.",examples:[
+ "Teachers evaluate student work at the end of the semester.",
+ "We need to evaluate the risks before deciding.",
+ "From the text: &ldquo;...discussing the issue of how to <b>evaluate</b> AI in relation to the human brain.&rdquo;"]},
+"in-relation-to":{group:"Additional Vocabulary",ipa:"/ɪn rɪˈleɪʃən tu/",pos:"(adv./prep. phr.)",def:"You use 'in relation to' when comparing one thing with another or considering how they connect.",simple:"Compared with, or connected to, something else.",examples:[
+ "Prices are low in relation to last year.",
+ "How do you see your role in relation to the team?",
+ "From the text: &ldquo;...how to evaluate AI <b>in relation</b> to the human brain.&rdquo;"]},
+"encounter":{group:"Additional Vocabulary",ipa:"/ɪnˈkaʊntər/",pos:"(n.)",def:"An encounter is an occasion when you meet or experience something, often unexpectedly.",simple:"A time when you meet or experience something.",examples:[
+ "She wrote about her encounter with a famous author.",
+ "It was a strange encounter.",
+ "From the text: &ldquo;...think about your <b>encounters</b> in everyday life with AI &lsquo;personalities.&rsquo;&rdquo;"]},
+"define":{group:"Additional Vocabulary",ipa:"/dɪˈfaɪn/",pos:"(v.)",def:"If you define a word or idea, you explain exactly what it means.",simple:"To explain what something means.",examples:[
+ "Can you define what success means to you?",
+ "The dictionary defines the word clearly.",
+ "From the text: &ldquo;Use a dictionary to <b>define</b> any new or unknown words.&rdquo;"]},
+"relate":{group:"Additional Vocabulary",ipa:"/rɪˈleɪt/",pos:"(v.)",def:"If one thing relates to another, there is a connection between them.",simple:"To connect one thing to another.",examples:[
+ "How does this reading relate to last week's topic?",
+ "The two problems relate to each other closely.",
+ "From the text: &ldquo;...discuss with a partner how the words will <b>relate</b> to the unit.&rdquo;"]},
+"review":{group:"Additional Vocabulary",ipa:"/rɪˈvju/",pos:"(n.)",def:"A review is a look back at something already covered, often to check or remind yourself of it.",simple:"A look back at something you already covered.",examples:[
+ "Let's start class with a quick review of yesterday's lesson.",
+ "The report begins with a review of the data.",
+ "From the text: &ldquo;<b>Review</b> of last week.&rdquo;"]},
+"comparison":{group:"Additional Vocabulary",ipa:"/kəmˈpærɪsən/",pos:"(n.)",def:"A comparison is an examination of how two or more things are similar or different.",simple:"Looking at how two things are alike or different.",examples:[
+ "The article makes a comparison between the two cities.",
+ "There's no comparison between the two designs.",
+ "From the text: &ldquo;<b>Comparison</b> of two objects.&rdquo;"]},
+"match":{group:"Additional Vocabulary",ipa:"/mætʃ/",pos:"(v.)",def:"If one thing matches another, it is equal to it or as good as it in a particular quality.",simple:"To be as good as, or equal to, something else.",examples:[
+ "No other team could match their speed.",
+ "Her skill matches her enthusiasm.",
+ "From the text: &ldquo;b. AI cannot possibly <b>match</b> humans&rdquo;"]},
+"tough":{group:"Additional Vocabulary",ipa:"/tʌf/",pos:"(adj.)",def:"Someone or something that is tough is strong enough to deal with difficult conditions without being damaged or giving up.",simple:"Strong enough to survive difficult conditions.",examples:[
+ "You need tough boots for this hike.",
+ "She's tough — nothing seems to bother her.",
+ "From the text: &ldquo;Mars rover; collects samples; <b>tough</b>, not smart.&rdquo;"]},
+"indicate":{group:"Additional Vocabulary",ipa:"/ˈɪndɪkeɪt/",pos:"(v.)",def:"If something indicates a fact or situation, it is a sign of it or shows that it is true.",simple:"To be a sign that shows something is true.",examples:[
+ "Dark clouds indicate rain is coming.",
+ "The results indicate a clear improvement.",
+ "From the text: &ldquo;c. <b>indicate</b> that Sophia&rsquo;s maker has lost control of it&rdquo;"]},
+"productive-life":{group:"Additional Vocabulary",ipa:"/prəˈdʌktɪv laɪf/",pos:"(n. phr.)",def:"A productive life is one in which a person accomplishes useful things and makes good use of their time.",simple:"A life in which you get a lot of useful things done.",examples:[
+ "Regular exercise can lead to a more productive life.",
+ "He wanted to live a long, productive life.",
+ "From the text: &ldquo;c. live a more <b>productive life</b>&rdquo;"]},
+"justify":{group:"Additional Vocabulary",ipa:"/ˈdʒʌstɪfaɪ/",pos:"(v.)",def:"If you justify an action, decision, or claim, you give good reasons to show that it is reasonable or necessary.",simple:"To give a good reason for something.",examples:[
+ "He couldn't justify the extra cost.",
+ "Can you justify missing the meeting?",
+ "From the text: &ldquo;When you <b>justify</b> claims, you give support for them.&rdquo;"]},
+"claim":{group:"Additional Vocabulary",ipa:"/kleɪm/",pos:"(n.)",def:"A claim is a statement that something is true, even though it has not been proven.",simple:"A statement that something is true.",examples:[
+ "The company made bold claims about its new product.",
+ "Her claim was based on solid evidence.",
+ "From the text: &ldquo;When you justify <b>claims</b>, you give support for them.&rdquo;"]},
+"fit-in-with":{group:"Additional Vocabulary",ipa:"/fɪt ɪn wɪð/",pos:"(v. phr.)",def:"If something fits in with a set of ideas or principles, it agrees with them or is consistent with them.",simple:"To agree with or be consistent with something.",examples:[
+ "Her plan fits in with the company's goals.",
+ "Does this idea fit in with what we discussed?",
+ "From the text: &ldquo;...explaining how the claim <b>fits in with</b> principles...&rdquo;"]},
+"principle":{group:"Additional Vocabulary",ipa:"/ˈprɪnsəpəl/",pos:"(n.)",def:"A principle is a basic idea or rule that guides someone's behavior or thinking about what is right and wrong.",simple:"A basic rule or belief that guides what you think is right.",examples:[
+ "Honesty is one of his core principles.",
+ "The plan violates a basic principle of fairness.",
+ "From the text: &ldquo;...how the claim fits in with <b>principles</b> that you and the listener consider right.&rdquo;"]},
+"related-to":{group:"Additional Vocabulary",ipa:"/rɪˈleɪtɪd tu/",pos:"(adj. phr.)",def:"If one thing is related to another, the two things are connected in some way, often by subject or cause.",simple:"Connected to something else.",examples:[
+ "The illness is related to poor diet.",
+ "These two issues are closely related.",
+ "From the text: &ldquo;Here are some claims <b>related to</b> the class discussion.&rdquo;"]},
+"valuable":{group:"Additional Vocabulary",ipa:"/ˈvæljuəbəl/",pos:"(adj.)",def:"Something that is valuable is useful, important, or worth a lot.",simple:"Very useful or important.",examples:[
+ "Her advice was extremely valuable.",
+ "This is a valuable piece of information.",
+ "From the text: &ldquo;Do you think it&rsquo;s <b>valuable</b> to have social robots like Sophia?&rdquo;"]},
+"see-connections":{group:"Additional Vocabulary",ipa:"/si kəˈnɛkʃənz/",pos:"(v. phr.)",def:"If you see connections between things, you notice how they are related or linked to each other.",simple:"To notice how things are linked together.",examples:[
+ "A good scientist can see connections other people miss.",
+ "It took time before I saw the connections between the two stories.",
+ "From the text: &ldquo;...a genius can <b>see connections</b> among ideas that other people can&rsquo;t see.&rdquo;"]},
+"hilly":{group:"Additional Vocabulary",ipa:"/ˈhɪli/",pos:"(adj.)",def:"An area that is hilly has many hills.",simple:"Having a lot of hills.",examples:[
+ "The countryside here is very hilly.",
+ "It's hard to bike on such a hilly road.",
+ "From the text: &ldquo;The landscape in this part of the state is <b>hilly</b> and forested.&rdquo;"]},
+"forested":{group:"Additional Vocabulary",ipa:"/ˈfɔrɪstɪd/",pos:"(adj.)",def:"An area that is forested is covered with forest.",simple:"Covered with trees/forest.",examples:[
+ "Most of the mountain is heavily forested.",
+ "They hiked through a densely forested valley.",
+ "From the text: &ldquo;...hilly and <b>forested</b>, unlike the flatter area down south.&rdquo;"]},
+"unlike":{group:"Additional Vocabulary",ipa:"/ʌnˈlaɪk/",pos:"(prep.)",def:"You use 'unlike' to say that two people or things are different from each other.",simple:"Different from; not like.",examples:[
+ "Unlike her sister, she loves spicy food.",
+ "Unlike last year, we had great weather.",
+ "From the text: &ldquo;...hilly and forested, <b>unlike</b> the flatter area down south.&rdquo;"]},
+"flat-area":{group:"Additional Vocabulary",ipa:"/flæt/",pos:"(adj./n. phr.)",def:"A flat area of land has an even, level surface with no hills or slopes.",simple:"Land that is level, without hills.",examples:[
+ "They built the airport on a flat area outside the city.",
+ "The land gets flatter as you head south.",
+ "From the text: &ldquo;...unlike the <b>flatter</b> area down south.&rdquo;"]},
+"participate":{group:"Additional Vocabulary",ipa:"/pɑrˈtɪsəpeɪt/",pos:"(v.)",def:"If you participate in an activity, you take part in it, along with other people.",simple:"To take part in something.",examples:[
+ "All students are encouraged to participate in class discussions.",
+ "She participated in the debate competition.",
+ "From the text: &ldquo;Schools are supposed to give you enough knowledge to fully <b>participate</b> in society.&rdquo;"]},
+"stay-out":{group:"Additional Vocabulary",ipa:"/steɪ aʊt/",pos:"(v. phr.)",def:"If you stay out of a disagreement or situation, you deliberately avoid getting involved in it.",simple:"To avoid getting involved in something.",examples:[
+ "I tried to stay out of their argument.",
+ "It's best to stay out of office politics.",
+ "From the text: &ldquo;I tried to <b>stay out</b> of the argument, but I had to take sides.&rdquo;"]},
+"set-of-conditions":{group:"Additional Vocabulary",ipa:"/sɛt əv kənˈdɪʃənz/",pos:"(n. phr.)",def:"A set of conditions is a particular situation or group of circumstances that exists at a given time.",simple:"A particular situation or set of circumstances.",examples:[
+ "Different plants need different sets of conditions to grow.",
+ "Under this set of conditions, the experiment worked.",
+ "From the text: &ldquo;(adv. phr.) in this <b>set of conditions</b>&rdquo; (definition of &lsquo;in this case&rsquo;)"]},
+"look-across":{group:"Additional Vocabulary",ipa:"/lʊk əˈkrɔs/",pos:"(v. phr.)",def:"If you look across an area, you look at it from one side or from a distance, taking in the whole view.",simple:"To look at a whole area from a distance.",examples:[
+ "We looked across the valley from the hilltop.",
+ "You can look across the lake from the porch.",
+ "From the text: &ldquo;everything you can see when you <b>look across</b> a large area of land&rdquo; (definition of &lsquo;landscape&rsquo;)"]},
+"express":{group:"Additional Vocabulary",ipa:"/ɪkˈsprɛs/",pos:"(v.)",def:"If you express an opinion, feeling, or idea, you say or show it, usually in words.",simple:"To show or say a feeling or opinion.",examples:[
+ "She expressed her disagreement clearly.",
+ "It's healthy to express your emotions.",
+ "From the text: &ldquo;to <b>express</b> support for somebody in a disagreement&rdquo; (definition of &lsquo;take sides&rsquo;)"]},
+"be-aware":{group:"Additional Vocabulary",ipa:"/bi əˈwɛr/",pos:"(v. phr.)",def:"If you are aware of something, you know about it or notice it.",simple:"To know about or notice something.",examples:[
+ "Are you aware of the new policy?",
+ "She wasn't aware of the danger.",
+ "From the text: &ldquo;to learn about or <b>be aware</b> of the latest information&rdquo; (definition of &lsquo;keep up with&rsquo;)"]},
+"regarding":{group:"Additional Vocabulary",ipa:"/rɪˈgɑrdɪŋ/",pos:"(prep.)",def:"You use 'regarding' to introduce the subject or topic that you are talking or writing about.",simple:"About; concerning (a topic).",examples:[
+ "I have a question regarding the assignment.",
+ "She wrote a letter regarding the delay.",
+ "From the text: &ldquo;the latest information <b>regarding</b> something&rdquo; (definition of &lsquo;keep up with&rsquo;)"]}
+};
+
+const VOCAB_GROUP_ORDER = ["Listening 2 Target Vocabulary","Useful Chunks from the Listening","Additional Vocabulary"];
+
+let currentWordKey = null;
+let showingSimple = false;
+
+function renderWordModal(){
+  const d = WORD_DEFS[currentWordKey];
+  if(!d) return;
+  document.getElementById('wm-word').textContent = currentWordKey.replace(/-/g,' ');
+  document.getElementById('wm-pos').textContent = d.pos;
+  document.getElementById('wm-ipa').textContent = d.ipa;
+  document.getElementById('wm-def').textContent = showingSimple ? d.simple : d.def;
+  document.getElementById('wm-simplify-btn').textContent = showingSimple ? 'Show standard definition' : 'Show simplified definition';
+  document.getElementById('wm-examples').innerHTML = d.examples.map(e=>'<div class="mex">'+e+'</div>').join('');
+  document.getElementById('wm-cambridge').href = 'https://www.google.com/search?q=' + encodeURIComponent(currentWordKey.replace(/-/g,' ') + ' ' + d.pos + " meaning '" + d.simple + "'. define this specific meaning in simple language suitable for A2 level. make it brief and to the point with at least 5 examples matching this meaning") + '&newwindow=1';
+}
+function openWordModal(key){
+  if(!WORD_DEFS[key]) return;
+  currentWordKey = key;
+  showingSimple = false;
+  renderWordModal();
+  document.getElementById('wordModal').classList.add('open');
+}
+function toggleSimple(){
+  showingSimple = !showingSimple;
+  renderWordModal();
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function buildVocabChips(){
+  const box = document.getElementById('vocabGroups');
+  const byGroup = {};
+  Object.keys(WORD_DEFS).forEach(k=>{
+    const g = WORD_DEFS[k].group || 'Additional Vocabulary';
+    (byGroup[g] = byGroup[g] || []).push(k);
+  });
+  let html = '';
+  VOCAB_GROUP_ORDER.forEach(g=>{
+    if(!byGroup[g]) return;
+    html += '<div class="vlgrouphead">'+g+'</div><div class="chiprow">';
+    html += byGroup[g].map(k=>'<div class="chip" onclick="closeModal(\'vocabListModal\');openWordModal(\''+k+'\')">'+k.replace(/-/g,' ')+'</div>').join('');
+    html += '</div>';
+  });
+  box.innerHTML = html;
+}
+document.getElementById('vocabListBtn').addEventListener('click', ()=>{ buildVocabChips(); document.getElementById('vocabListModal').classList.add('open'); });
+document.querySelectorAll('.modal-backdrop').forEach(m=>{
+  m.addEventListener('click', (e)=>{ if(e.target===m) m.classList.remove('open'); });
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open')); }
+});
+
+/* =====================================================================
+   Answer lock — one passcode per page, plus a master code for the
+   teacher. Nothing is remembered between visits (resets on reload).
+   To change codes, just edit the values below.
+   ===================================================================== */
+const PAGES = {
+  p133: { label:'Page 133', code:'chess'   },
+  p134: { label:'Page 134', code:'rover'   },
+  p135: { label:'Page 135', code:'turing'  },
+  p136: { label:'Page 136', code:'claim'   },
+  p137: { label:'Page 137', code:'lexicon' }
+};
+const MASTER_CODE = 'robot234';
+const unlockedPages = new Set();
+
+function isUnlocked(page){ return !page || unlockedPages.has(page); }
+
+function tryUnlock(page, code){
+  if(code === MASTER_CODE){
+    Object.keys(PAGES).forEach(p=>{ unlockedPages.add(p); refreshLockUI(p); });
+    return true;
+  }
+  if(PAGES[page] && code === PAGES[page].code){
+    unlockedPages.add(page);
+    refreshLockUI(page);
+    return true;
+  }
+  return false;
+}
+
+function refreshLockUI(page){
+  document.querySelectorAll('.revealbtn[data-group="'+page+'"]').forEach(b=>{
+    b.classList.remove('locked');
+  });
+}
+
+let pendingUnlock = null; // { page, onSuccess }
+function openLockModal(page, onSuccess){
+  pendingUnlock = { page: page, onSuccess: onSuccess };
+  document.getElementById('lockTitle').innerHTML = '&#128274; ' + (PAGES[page] ? PAGES[page].label : 'Answers') + ' is locked';
+  document.getElementById('lockMsg').textContent = '';
+  const input = document.getElementById('lockInput');
+  input.value = '';
+  document.getElementById('lockModal').classList.add('open');
+  setTimeout(()=>input.focus(), 50);
+}
+function submitLockCode(){
+  if(!pendingUnlock) return;
+  const input = document.getElementById('lockInput');
+  const val = (input.value || '').trim();
+  if(tryUnlock(pendingUnlock.page, val)){
+    const cb = pendingUnlock.onSuccess;
+    pendingUnlock = null;
+    closeModal('lockModal');
+    if(cb) cb();
+  } else {
+    document.getElementById('lockMsg').textContent = 'Incorrect code. Try again.';
+    input.value = '';
+    input.focus();
+  }
+}
+document.getElementById('lockGo').addEventListener('click', submitLockCode);
+document.getElementById('lockInput').addEventListener('keydown', e=>{ if(e.key==='Enter') submitLockCode(); });
+
+/* =====================================================================
+   Reveal-answers, one item per click. Locked pages open the passcode
+   modal first; the reveal resumes automatically once unlocked.
+   ===================================================================== */
+function toggleAnswers(btn, wrapId, page){
+  if(page && !isUnlocked(page)){
+    openLockModal(page, ()=> toggleAnswers(btn, wrapId, page));
+    return;
+  }
+  const wrap = document.getElementById(wrapId);
+  const items = Array.from(wrap.querySelectorAll('.ans-ph, .model-ans'));
+  const total = items.length;
+  const isModel = btn.classList.contains('model');
+  const baseLabel = btn.dataset.label;
+  const hideLabel = isModel ? (total>1?'Hide Sample Answers':'Hide Sample Answer') : (total>1?'Hide Answers':'Hide Answer');
+  let count = parseInt(wrap.dataset.revealed || '0', 10);
+
+  if(count < total){
+    const item = items[count];
+    item.classList.add('shown');
+    const bp = item.closest('.blank-ph');
+    if(bp) bp.classList.add('shown');
+    if(item.classList.contains('mc-marker')){
+      const li = item.closest('li');
+      const letter = li && li.dataset.correct;
+      if(li && letter){
+        const opt = li.querySelector('.mcopt[data-letter="'+letter+'"]');
+        if(opt) opt.classList.add('circled');
+      }
+    }
+    count++;
+    wrap.dataset.revealed = count;
+    btn.textContent = (count < total) ? baseLabel+' ('+count+'/'+total+')' : hideLabel;
+  } else {
+    items.forEach(it=>{
+      it.classList.remove('shown');
+      const bp = it.closest('.blank-ph');
+      if(bp) bp.classList.remove('shown');
+    });
+    wrap.querySelectorAll('.mcopt.circled').forEach(o=>o.classList.remove('circled'));
+    wrap.dataset.revealed = 0;
+    btn.textContent = baseLabel;
+  }
+}
+document.querySelectorAll('.revealbtn:not(.ts)').forEach(b=>{ b.dataset.label = b.textContent; });
+
+/* Lock every answer button whose page hasn't been unlocked yet (i.e. all of them, on load) */
+document.querySelectorAll('.revealbtn[data-group]').forEach(b=>{
+  if(!isUnlocked(b.getAttribute('data-group'))) b.classList.add('locked');
+});
+
+/* =====================================================================
+   Script reveal — shows the full audio transcript. Gated behind the
+   same page passcode as the answers, since the script gives them away.
+   ===================================================================== */
+/* =====================================================================
+   Timestamps — show/hide clickable time chips; clicking one jumps the
+   linked audio player to that point and plays it.
+   ===================================================================== */
+function toggleTimestamps(btn, wrapId){
+  const wrap = document.getElementById(wrapId);
+  const on = wrap.classList.toggle('ts-visible');
+  btn.textContent = on ? 'Hide Timestamps' : 'Show Timestamps';
+}
+function jumpTo(el){
+  const t = parseFloat(el.dataset.t);
+  const audioId = el.dataset.audio;
+  const audio = document.getElementById(audioId);
+  if(audio && !isNaN(t)){
+    audio.currentTime = t;
+    audio.play();
+  }
+}
+
+function toggleScript(btn, boxId, page){
+  if(page && !isUnlocked(page)){
+    openLockModal(page, ()=> toggleScript(btn, boxId, page));
+    return;
+  }
+  const box = document.getElementById(boxId);
+  const on = box.classList.toggle('shown');
+  btn.textContent = on ? 'Hide Script' : 'Show Script';
+}
+
+/* =====================================================================
+   Extra Option panels — plain show/hide toggle, never gated behind an
+   answer-lock code (these are task instructions/rubrics, not answers).
+   ===================================================================== */
+function toggleExtra(btn, boxId){
+  const box = document.getElementById(boxId);
+  const on = box.classList.toggle('shown');
+  btn.innerHTML = on ? '&#127908; Hide Extra Option' : '&#127908; Extra Option: Speaking Test';
+}
+
+/* =====================================================================
+   Highlighter / eraser tool
+   ===================================================================== */
+let highlightMode=false, eraseMode=false;
+const hlBtn=document.getElementById('highlightBtn'), erBtn=document.getElementById('eraseBtn');
+hlBtn.addEventListener('click', ()=>{
+  highlightMode=!highlightMode; eraseMode=false;
+  hlBtn.classList.toggle('on',highlightMode); erBtn.classList.remove('on');
+});
+erBtn.addEventListener('click', ()=>{
+  eraseMode=!eraseMode; highlightMode=false;
+  erBtn.classList.toggle('on',eraseMode); hlBtn.classList.remove('on');
+});
+document.addEventListener('mouseup', (e)=>{
+  if(!highlightMode) return;
+  if(e.target.closest('#pagenav')||e.target.closest('#rightctrl')||e.target.closest('.modal-backdrop')) return;
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed) return;
+  const range = sel.getRangeAt(0);
+  if(range.collapsed) return;
+  const mark = document.createElement('mark');
+  mark.className='user-highlight';
+  try{
+    range.surroundContents(mark);
+  }catch(err){
+    const frag = range.extractContents();
+    mark.appendChild(frag);
+    range.insertNode(mark);
+  }
+  sel.removeAllRanges();
+});
+document.addEventListener('click', (e)=>{
+  if(!eraseMode) return;
+  const mk = e.target.closest('mark.user-highlight');
+  if(mk){
+    const parent = mk.parentNode;
+    while(mk.firstChild) parent.insertBefore(mk.firstChild, mk);
+    parent.removeChild(mk);
+  }
+});
+
+/* =====================================================================
+   Zoom control — scales the whole continuous document at once
+   ===================================================================== */
+const BASE_ZOOM = 1.2;
+let relScale = 1.0;
+const contentEl = document.getElementById('content');
+function applyZoom(){
+  const doc = document.documentElement;
+  const maxScrollBefore = Math.max(1, doc.scrollHeight - window.innerHeight);
+  const scrollFrac = doc.scrollTop / maxScrollBefore;
+  const prevBehavior = doc.style.scrollBehavior;
+  doc.style.scrollBehavior = 'auto';
+
+  contentEl.style.transform = 'scale(' + (relScale*BASE_ZOOM) + ')';
+  contentEl.style.width = (100/(relScale*BASE_ZOOM)) + '%';
+  document.getElementById('zoomlabel').textContent = Math.round(relScale*100) + '%';
+
+  requestAnimationFrame(()=>{
+    const maxScrollAfter = Math.max(1, doc.scrollHeight - window.innerHeight);
+    doc.scrollTop = scrollFrac * maxScrollAfter;
+    doc.style.scrollBehavior = prevBehavior;
+  });
+}
+document.getElementById('zoomIn').addEventListener('click', ()=>{ relScale = Math.min(relScale+0.1, 1.8); applyZoom(); });
+document.getElementById('zoomOut').addEventListener('click', ()=>{ relScale = Math.max(relScale-0.1, 0.6); applyZoom(); });
+applyZoom();
+
+/* =====================================================================
+   Active page-number highlighting while scrolling
+   ===================================================================== */
+const pageAnchors = ['p133','p134','p135','p136','p137'].map(id=>document.getElementById(id)).filter(Boolean);
+const pagenavLinks = {};
+document.querySelectorAll('#pagenav a').forEach(a=> pagenavLinks[a.getAttribute('data-p')] = a);
+function updateActivePage(){
+  let current = pageAnchors[0];
+  const refY = 90;
+  for(const a of pageAnchors){
+    const rect = a.getBoundingClientRect();
+    if(rect.top - refY <= 0) current = a; else break;
+  }
+  Object.values(pagenavLinks).forEach(a=>a.classList.remove('active'));
+  if(current && pagenavLinks[current.id]) pagenavLinks[current.id].classList.add('active');
+}
+window.addEventListener('scroll', updateActivePage, {passive:true});
+window.addEventListener('resize', updateActivePage);
+setTimeout(updateActivePage, 300);
+</script>
+</body>
+</html>

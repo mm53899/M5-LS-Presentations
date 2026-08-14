@@ -89,6 +89,18 @@ audio{width:100%;max-width:520px;display:block;margin:8px 0 12px;}
 .revealbtn.locked{background:#8a8a8a;}
 .revealbtn.locked::after{content:" \1F512";}
 .revealbtn.script{background:#3a6ea5;}
+.revealbtn.extra{background:#8e44ad;}
+
+/* ===== Extra Option: Speaking Test (page 129, Exercise A) ===== */
+.extra-panel{display:none;background:#faf5ff;border:1px solid #e0d0f0;border-left:5px solid #8e44ad;border-radius:0 6px 6px 0;padding:14px 18px;margin:4px 0 16px;font-size:13.5px;}
+.extra-panel.shown{display:block;}
+.extra-title{font-size:15px;color:#5e2d75;font-weight:800;}
+.extra-badge{display:inline-block;background:#8e44ad;color:#fff;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 9px;border-radius:10px;margin-left:8px;vertical-align:middle;}
+.claimlist{margin:12px 0 6px;padding-left:22px;}
+.claimlist li{margin-bottom:5px;}
+.extra-note{font-size:11.5px;color:#888;font-style:italic;margin:4px 0 0;}
+table.rubrictable{margin-top:14px;}
+table.rubrictable td:last-child, table.rubrictable th:last-child{text-align:center;}
 .audiorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px;}
 .audiorow audio{margin:0;flex:1;min-width:220px;}
 .script-box{display:none;background:var(--cream);border:1px solid var(--creamborder);border-left:5px solid #3a6ea5;border-radius:0 6px 6px 0;padding:12px 16px;margin:0 0 14px;font-size:13px;line-height:1.65;max-height:360px;overflow-y:auto;}
@@ -150,6 +162,7 @@ ol.qlist li,ul.qlist li{margin-bottom:6px;}
 .objbox{background:var(--ink);color:#fff;border-left:8px solid var(--green);padding:14px 18px;border-radius:4px;font-size:13.5px;line-height:1.55;margin:14px 0;}
 .objbox b{color:var(--lime);text-transform:uppercase;letter-spacing:.5px;font-size:12px;display:block;margin-bottom:4px;}
 .objbox .wterm{color:var(--lime);border-bottom-color:var(--lime);}
+.ans-ph .wterm{color:var(--red);border-bottom-color:var(--red);}
 .qicon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--ink);font-weight:800;font-size:16px;margin-right:8px;vertical-align:middle;}
 .unitq{font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
 .unitq-title{font-size:21px;font-weight:800;color:var(--ink);margin:0 0 12px;}
@@ -182,6 +195,7 @@ ol.qlist li,ul.qlist li{margin-bottom:6px;}
 .simplifybtn:hover{background:#dcefc4;}
 .cambridgelink{color:var(--green-dark);font-size:13.5px;font-weight:700;text-decoration:none;border-bottom:1px dotted var(--green-dark);}
 .cambridgelink:hover{color:var(--modelblue);border-bottom-color:var(--modelblue);}
+.cambridgehint{font-size:12px;color:#888;font-style:italic;margin-top:3px;}
 .modal-box .mex{font-size:19px;line-height:1.6;margin:0 4px 10px;padding-left:18px;border-left:3px solid var(--lav);color:var(--modelblue);}
 #vocabListModal .modal-box{max-width:620px;}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;margin-bottom:14px;}
@@ -374,6 +388,30 @@ mark.user-highlight{background:#fff176;padding:0 1px;}
 <div class="exblock" id="slide7">
 <div class="barhead dark">Work with the Listening</div>
 <h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Listen and Take Notes</span> Listen to the radio interview. As you listen, complete the notes.</h3>
+<div class="btnrow" style="justify-content:flex-start;">
+<button class="revealbtn extra" onclick="toggleExtra(this,'extra-p129')">&#127908; Extra Option: Speaking Test</button>
+</div>
+<div class="extra-panel" id="extra-p129">
+<span class="extra-title">Speaking Test &mdash; One Interesting Idea from the Listening</span><span class="extra-badge">Extra Option</span>
+<p style="margin:10px 0 8px;">Choose one fact, idea, or piece of information from the listening that you found interesting or surprising. Focus on one specific idea and explain it clearly. Use some words from the listening, but explain the idea in your own words. <span style="color:var(--red);font-weight:700;">Do not copy sentences directly from the listening.</span></p>
+<ol class="claimlist">
+<li><b>What you found interesting or surprising.</b> What surprised/interested you? What did you not know before?<br><span class="extra-note">Useful phrases: The thing I found most interesting was . . . / The most surprising idea for me was . . . / I was surprised to learn that . . . / I found it interesting that . . .</span></li>
+<li><b>What you learned about it.</b> Explain the idea in your own words.<br><span class="extra-note">Example &mdash; instead of copying &ldquo;Ninety percent of truck driving is on long, predictable highways,&rdquo; say something like &ldquo;Most truck driving is quite easy for AI because most of the time it happens on predictable roads.&rdquo;</span><br><span class="extra-note">Useful phrases: The speakers explained that . . . / They said that . . . / The main idea is that . . . / According to the listening, . . .</span></li>
+<li><b>Why you chose it.</b><br><span class="extra-note">Useful phrases: I chose this because . . . / I found this interesting because . . . / I was surprised because . . . / I didn&rsquo;t know that . . . / I think this could be important because . . .</span></li>
+</ol>
+<table class="simple rubrictable">
+<tr><th>Criterion</th><th>Points</th></tr>
+<tr><td>Fluency</td><td>4</td></tr>
+<tr><td>Content <span style="font-weight:400;color:#666;">(names one clear idea from the listening and explains it in the student&rsquo;s own words, without copying sentences directly)</span></td><td>10</td></tr>
+<tr><td>Vocabulary</td><td>3</td></tr>
+<tr><td>Grammar</td><td>3</td></tr>
+<tr><td><b>Total</b></td><td><b>20</b></td></tr>
+</table>
+<div id="ex7speakwrap" class="exwrap">
+<p style="font-size:12px;font-weight:800;color:#5e2d75;text-transform:uppercase;letter-spacing:.4px;margin:14px 0 4px;">Sample Answer</p>
+<p style="margin:0;color:var(--modelblue);font-weight:600;"><b>1. Name the idea:</b> The most surprising idea for me was that AI might replace truck drivers in the future. <b>2. Explain the idea:</b> The speakers said that AI can probably do most of the driving on long roads because they are predictable. However, driving in cities is more difficult because many unexpected things can happen. Humans are still better at dealing with these situations. <b>3. Explain why you chose it:</b> I chose this idea because I didn&rsquo;t know that AI could already drive trucks. I think it is interesting because we might see more trucks without human drivers in the future.</p>
+</div>
+</div>
 <div class="audiorow">
 <audio controls id="audio-p129" src="media/Q3e_LS3_U06_02_Listening1_ActivitiesA_C.mp3"></audio>
 <button class="revealbtn script" data-group="p129" onclick="toggleScript(this,'script-p129','p129')">Show Script</button>
@@ -568,7 +606,9 @@ mark.user-highlight{background:#fff176;padding:0 1px;}
     </div>
     <div class="mdef" id="wm-def"></div>
     <div id="wm-examples"></div>
-    <div style="margin:14px 4px 0;"><a id="wm-cambridge" class="cambridgelink" href="#" target="_blank" rel="noopener">Look up on Cambridge Dictionary &#8599;</a></div>
+    <div style="margin:14px 4px 0;">
+      <a id="wm-cambridge" class="cambridgelink" href="#" target="_blank" rel="noopener">Look up definition &#8599;</a>
+    </div>
   </div>
 </div>
 
@@ -790,7 +830,7 @@ function renderWordModal(){
   document.getElementById('wm-def').textContent = showingSimple ? d.simple : d.def;
   document.getElementById('wm-simplify-btn').textContent = showingSimple ? 'Show standard definition' : 'Show simplified definition';
   document.getElementById('wm-examples').innerHTML = d.examples.map(e=>'<div class="mex">'+e+'</div>').join('');
-  document.getElementById('wm-cambridge').href = 'https://dictionary.cambridge.org/search/english/direct/?q=' + encodeURIComponent(currentWordKey.replace(/-/g,' '));
+  document.getElementById('wm-cambridge').href = 'https://www.google.com/search?q=' + encodeURIComponent(currentWordKey.replace(/-/g,' ') + ' ' + d.pos + " meaning '" + d.simple + "'. define this specific meaning in simple language suitable for A2 level. make it brief and to the point with at least 5 examples matching this meaning") + '&newwindow=1';
 }
 function openWordModal(key){
   if(!WORD_DEFS[key]) return;
@@ -971,6 +1011,16 @@ function toggleScript(btn, boxId, page){
   const box = document.getElementById(boxId);
   const on = box.classList.toggle('shown');
   btn.textContent = on ? 'Hide Script' : 'Show Script';
+}
+
+/* =====================================================================
+   Extra Option panels — plain show/hide toggle, never gated behind an
+   answer-lock code (these are task instructions/rubrics, not answers).
+   ===================================================================== */
+function toggleExtra(btn, boxId){
+  const box = document.getElementById(boxId);
+  const on = box.classList.toggle('shown');
+  btn.innerHTML = on ? '&#127908; Hide Extra Option' : '&#127908; Extra Option: Speaking Test';
 }
 function jumpTo(el){
   const t = parseFloat(el.dataset.t);
