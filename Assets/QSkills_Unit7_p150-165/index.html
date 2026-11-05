@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q: Skills for Success 3 &mdash; Unit 7 (pp. 150&ndash;165)</title>
+<style>
+:root{
+  --green:#78BE21;
+  --green-dark:#5C8A1E;
+  --lime:#A7CB47;
+  --ink:#0B0F14;
+  --lav:#EEF6E0;
+  --cream:#F4F6EF;
+  --creamborder:#d9e3c8;
+  --red:#c0392b;
+  --modelblue:#1d6f91;
+  --line:#c9ccd6;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{
+  margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#222;background:#dfe3ea;
+  padding:46px 24px 90px;
+}
+
+/* ===== Top page controls: one icon per page ===== */
+#pagenav{
+  position:fixed;top:0;left:0;right:0;z-index:199;
+  background:var(--ink);padding:6px 16px;display:flex;flex-wrap:wrap;
+  gap:6px;align-items:center;box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+#pagenav span.lbl{font-size:11px;font-weight:700;color:var(--lime);margin-right:4px;}
+#pagenav a{
+  color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;
+  border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:3px 9px;
+  background:rgba(255,255,255,.12);
+}
+#pagenav a:hover{background:rgba(255,255,255,.28);}
+#pagenav a.active{background:var(--green);color:var(--ink);border-color:var(--green);}
+
+/* ===== Right-edge control panel ===== */
+#rightctrl{
+  position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:198;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:12px 8px;box-shadow:0 3px 12px rgba(0,0,0,.22);
+}
+#rightctrl button.round{width:42px;height:42px;border-radius:50%;border:2px solid var(--green);background:var(--ink);color:#fff;font-size:15px;cursor:pointer;}
+#rightctrl button.round:hover{background:var(--green-dark);}
+#zoomlabel{color:#444;font-size:11px;margin:0 0 2px;}
+.toolsep{width:30px;height:1px;background:var(--line);margin:2px 0;}
+#rightctrl button.tool{width:42px;height:42px;border-radius:50%;border:2px solid #b8c0cc;background:#eef1f5;color:var(--ink);font-size:17px;cursor:pointer;}
+#rightctrl button.tool.on{background:var(--green);border-color:var(--green-dark);color:#fff;}
+#rightctrl button.tool#eraseBtn.on{background:#888;border-color:#888;color:#fff;}
+
+/* ===== Continuous content column ===== */
+#content{
+  max-width:980px;margin:0 auto;background:#fff;border-radius:8px;
+  box-shadow:0 2px 14px rgba(0,0,0,.2);padding:30px 40px 50px;
+  transform-origin:top center;font-size:15px;line-height:1.55;
+}
+#doctitle{
+  color:var(--ink);text-align:center;font-weight:800;font-size:22px;
+  line-height:1.4;margin:0 0 28px;padding-bottom:18px;border-bottom:3px solid var(--green);
+}
+.page-anchor{position:relative;top:-56px;visibility:hidden;height:0;}
+.exblock{clear:both;margin:0 0 22px;overflow:auto;}
+.page-divider{border:none;border-top:2px dashed var(--line);margin:34px 0 26px;position:relative;clear:both;}
+.page-divider span{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fff;padding:0 16px;font-family:Arial,sans-serif;font-size:11.5px;color:var(--green-dark);font-weight:800;letter-spacing:.5px;}
+
+h2.stitle{color:var(--green-dark);font-size:22px;margin:0 0 4px;font-weight:800;clear:both;}
+h3.exline{font-size:15px;margin:14px 0 8px;}
+.exlabel{color:var(--green-dark);font-weight:800;text-transform:uppercase;}
+.barhead{background:var(--green);color:var(--ink);font-weight:800;padding:7px 14px;border-radius:5px 5px 0 0;font-size:13px;letter-spacing:.3px;text-transform:uppercase;}
+.barhead span.sub{font-weight:400;text-transform:none;margin-left:8px;color:#2c3a17;}
+.barhead.dark{background:var(--ink);color:#fff;}
+.barhead.dark span.sub{color:#cfd6c8;}
+.tipbox{background:var(--cream);border:1px solid var(--creamborder);border-left:5px solid var(--green);padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:14px;font-size:13.5px;}
+.tipbox ul{margin:6px 0;padding-left:20px;}
+img.fig{max-width:100%;border-radius:4px;display:block;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+img.fig.center{float:none;display:block;margin:16px auto;}
+img.fig.big{max-width:460px;}
+.clearfix{clear:both;}
+audio{width:100%;max-width:520px;display:block;margin:8px 0 12px;}
+.btnrow{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.revealbtn{background:var(--green-dark);color:#fff;border:none;padding:7px 16px;border-radius:16px;font-size:12.5px;font-weight:700;cursor:pointer;}
+.revealbtn.model{background:var(--modelblue);}
+.revealbtn.ts{background:#7a5c1e;}
+.revealbtn.locked{background:#8a8a8a;}
+.revealbtn.locked::after{content:" \1F512";}
+.revealbtn.script{background:#3a6ea5;}
+.revealbtn.extra{background:#8e44ad;}
+
+/* ===== Extra Option: Speaking Test (page 136, Exercise C) ===== */
+.extra-panel{display:none;background:#faf5ff;border:1px solid #e0d0f0;border-left:5px solid #8e44ad;border-radius:0 6px 6px 0;padding:14px 18px;margin:4px 0 16px;font-size:13.5px;}
+.extra-panel.shown{display:block;}
+.extra-title{font-size:15px;color:#5e2d75;font-weight:800;}
+.extra-badge{display:inline-block;background:#8e44ad;color:#fff;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 9px;border-radius:10px;margin-left:8px;vertical-align:middle;}
+.claimlist{margin:12px 0 6px;padding-left:22px;}
+.claimlist li{margin-bottom:5px;}
+.extra-note{font-size:11.5px;color:#888;font-style:italic;margin:4px 0 0;}
+table.rubrictable{margin-top:14px;}
+table.rubrictable td:last-child, table.rubrictable th:last-child{text-align:center;}
+.audiorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px;}
+.audiorow audio{margin:0;flex:1;min-width:220px;}
+.script-box{display:none;background:var(--cream);border:1px solid var(--creamborder);border-left:5px solid #3a6ea5;border-radius:0 6px 6px 0;padding:12px 16px;margin:0 0 14px;font-size:13px;line-height:1.65;max-height:360px;overflow-y:auto;}
+.script-box.shown{display:block;}
+.script-box p{margin:0 0 8px;}
+.script-box .sp{font-weight:800;color:var(--green-dark);}
+
+/* ===== Answer-lock modal ===== */
+#lockModal .modal-box{max-width:420px;}
+#lockModal h3{font-size:20px;display:block;}
+#lockModal p.lock-sub{font-size:13px;color:#666;margin:0 0 12px;}
+#lockRow{display:flex;gap:8px;align-items:center;}
+#lockInput{font-family:'Segoe UI',Arial,sans-serif;font-size:15px;padding:8px 12px;flex:1;border:1px solid #bbb;border-radius:8px;}
+#lockGo{background:var(--green-dark);color:#fff;border:none;padding:9px 18px;border-radius:16px;font-size:13.5px;cursor:pointer;font-weight:700;}
+#lockGo:hover{background:var(--green);color:var(--ink);}
+#lockMsg{color:var(--red);font-size:12.5px;min-height:1.2em;margin:8px 0 0;}
+
+/* answers = red, model/sample answers = blue (revealed one item per click) */
+.ans-ph{display:none;color:var(--red);font-weight:700;}
+.ans-ph.shown{display:inline;}
+.model-ans{display:none;color:var(--modelblue);font-weight:600;}
+.model-ans.shown{display:inline;}
+.blank-ph{display:inline-block;min-width:110px;border-bottom:2px solid #999;transition:min-width .15s, border-color .15s;}
+.blank-ph.shown{min-width:0;border-bottom-color:transparent;}
+
+table.simple{border-collapse:collapse;margin:10px 0;font-size:13.5px;}
+table.simple td,table.simple th{border:1px solid var(--line);padding:5px 10px;}
+table.simple th{background:var(--lav);color:var(--ink);}
+ol.qlist,ul.qlist{padding-left:22px;margin:6px 0;}
+ol.qlist li,ul.qlist li{margin-bottom:6px;}
+.chart{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px;}
+.chart th{background:var(--ink);color:#fff;padding:6px 10px;text-align:left;}
+.chart td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;}
+.vocabgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 20px;margin:10px 0;font-size:14px;}
+.wterm{color:var(--green-dark);font-weight:700;cursor:pointer;border-bottom:1px dotted var(--green-dark);}
+.wterm:hover{background:#eef6e0;}
+.pos{font-style:italic;color:#666;font-weight:400;font-size:12px;}
+.vocab-subhead{font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;letter-spacing:.4px;margin:14px 0 4px;}
+.vocab-subnote{font-size:12px;color:#777;margin:0 0 6px;}
+
+/* multiple-choice circled answers */
+.mcopt{display:inline-block;margin:2px 10px 2px 0;padding:2px 4px;border-radius:14px;border:2px solid transparent;}
+.mcopt.circled{border-color:var(--red);color:var(--red);font-weight:700;}
+
+/* notes box — nested list, tight spacing */
+.notesbox{background:#fdfdf8;border:1px solid var(--creamborder);border-radius:6px;padding:14px 18px;font-size:13.5px;line-height:1.5;color:#1d3557;}
+.notesbox b.notes-title{display:block;color:var(--ink);font-size:14.5px;margin-bottom:8px;}
+.notesbox p{margin:8px 0 4px;}
+.notes-list{margin:2px 0 8px;padding-left:22px;}
+.notes-list li{margin-bottom:4px;}
+.notes-sublist{margin:4px 0 4px;padding-left:20px;list-style:circle;}
+.notes-sublist li{margin-bottom:3px;}
+.ts-chip{display:none;background:var(--lav);color:var(--green-dark);border:1px solid #cfe3b3;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:6px;white-space:nowrap;}
+.ts-chip:hover{background:#dcefc4;}
+.exwrap.ts-visible .ts-chip{display:inline-block;}
+
+.smallbox{background:var(--cream);border:1px solid var(--creamborder);padding:10px 12px;border-radius:6px;font-size:12.5px;float:left;width:190px;margin:0 16px 10px 0;}
+.smallbox b.boxhead{display:block;color:var(--green-dark);font-size:12px;margin-bottom:4px;}
+.objbox{background:var(--ink);color:#fff;border-left:8px solid var(--green);padding:14px 18px;border-radius:4px;font-size:13.5px;line-height:1.55;margin:14px 0;}
+.objbox b{color:var(--lime);text-transform:uppercase;letter-spacing:.5px;font-size:12px;display:block;margin-bottom:4px;}
+.objbox .wterm{color:var(--lime);border-bottom-color:var(--lime);}
+.qicon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--ink);font-weight:800;font-size:16px;margin-right:8px;vertical-align:middle;}
+.unitq{font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.unitq-title{font-size:21px;font-weight:800;color:var(--ink);margin:0 0 12px;}
+
+.figrow{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;}
+.figrow figure{margin:0;text-align:center;}
+.figrow figcaption{font-size:12.5px;font-weight:700;margin-top:4px;color:#333;}
+
+/* Modals */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,20,26,.6);z-index:400;align-items:center;justify-content:center;}
+.modal-backdrop.open{display:flex;}
+.modal-box{background:#fff;border-radius:10px;max-width:640px;width:92%;max-height:82vh;overflow-y:auto;padding:22px 26px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.4);}
+#wordModal .modal-box{max-width:820px;}
+.modal-box .close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:22px;cursor:pointer;color:#888;}
+.modal-box h3{color:var(--green-dark);margin:0 4px 4px;font-size:32px;display:inline-block;}
+.mpos-row{display:flex;align-items:baseline;gap:12px;margin:0 4px 14px;flex-wrap:wrap;}
+.modal-box .mpos{color:#777;font-style:italic;font-size:19px;}
+.modal-box .mipa{color:#888;font-size:18px;font-family:'Segoe UI',Arial,sans-serif;}
+.modal-box .mdef{font-size:21px;line-height:1.5;margin:0 4px 10px;}
+.simplifybtn{position:absolute;top:12px;right:46px;background:var(--lav);color:var(--green-dark);border:1px solid #cfe3b3;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.simplifybtn:hover{background:#dcefc4;}
+.cambridgelink{color:var(--green-dark);font-size:13.5px;font-weight:700;text-decoration:none;border-bottom:1px dotted var(--green-dark);}
+.cambridgelink:hover{color:var(--modelblue);border-bottom-color:var(--modelblue);}
+.modal-box .mex{font-size:19px;line-height:1.6;margin:0 4px 10px;padding-left:18px;border-left:3px solid var(--lav);color:var(--modelblue);}
+#vocabListModal .modal-box{max-width:620px;}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;margin-bottom:14px;}
+.chip{background:var(--lav);color:var(--green-dark);border:1px solid #cfe3b3;padding:5px 12px;border-radius:14px;font-size:13px;cursor:pointer;font-weight:600;}
+.chip:hover{background:#dcefc4;}
+.vlgrouphead{font-size:12px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.4px;margin:12px 4px 2px;}
+mark.user-highlight{background:#fff176;padding:0 1px;}
+
+@media (max-width:720px){
+  #content{padding:22px 18px 40px;}
+  #rightctrl{right:6px;padding:8px 5px;}
+  .vocabgrid{grid-template-columns:1fr 1fr;}
+}
+
+
+/* ===== Unit 7 additions ===== */
+.vocabbox{background:var(--cream);border:1px solid var(--creamborder);border-radius:6px;padding:10px 18px;margin:6px 0 12px;}
+.vocabcols{display:flex;gap:26px;flex-wrap:wrap;font-size:14px;}
+.vocabcols>div{flex:1;min-width:150px;}
+.vocabcols>div>div{margin:3px 0;}
+
+body{padding-top:62px;}
+.blank-ph.shown{min-width:0 !important;}
+.blank-ph.tf{min-width:36px;text-align:center;}
+.blank-ph.line{min-width:150px;}
+.blank-ph.blank{min-width:210px;}
+.blank-ph.supp{display:inline-block;min-width:min(560px,75%);}
+.blank-ph.supp.shown{display:inline;}
+.blank-ph[data-n]{position:relative;min-width:120px;text-align:center;}
+.blank-ph[data-n]::after{content:attr(data-n);position:absolute;left:50%;bottom:-1.15em;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:#555;line-height:1;}
+.blank-ph[data-n].shown::after{display:none;}
+.cloze{line-height:2.25;}
+.cloze p{margin:0 0 12px;}
+.clozetitle{text-align:center;font-weight:800;font-size:16px;margin:6px 0 10px !important;}
+img.fig.floatr{float:right;margin:8px 0 8px 18px;}
+.exs{color:var(--modelblue);font-style:italic;font-weight:600;}
+.item{margin:9px 0;line-height:1.7;}
+.item .num{margin:0 6px 0 2px;font-weight:700;}
+.item .tf{display:inline-block;min-width:36px;text-align:center;border-bottom:2px solid #999;margin-right:4px;}
+.item .exs.tf{border-bottom-color:var(--modelblue);}
+.supp{margin:2px 0 6px 52px;font-size:14px;}
+.ans-ph.corr{display:none;}
+.ans-ph.corr.shown{display:inline;margin-left:4px;}
+.pair{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.pair .pl{flex:0 0 330px;}
+.pair .pr{flex:0 0 auto;}
+.defs .item{display:flex;align-items:baseline;gap:6px;}
+.defs .dd{flex:1;}
+.conv ol,.conv ul{padding-left:22px;}
+ul.checklist,.checkrow{list-style:none;padding:0;margin:8px 0 14px 4px;}
+ul.checklist li::before,.checkrow div::before{content:"\2610";margin-right:8px;font-size:18px;color:#444;}
+.checkrow{display:flex;flex-wrap:wrap;gap:8px 36px;}
+.objtable{margin:14px auto 4px;font-size:15px;}
+.objtable td{padding:6px 14px;}
+.objtable .olab{background:var(--ink);color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:.4px;text-align:right;font-size:12.5px;}
+.wordbox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 20px;border-top:2px solid var(--green);border-bottom:2px solid var(--green);padding:10px 14px;margin:10px 0 14px;font-size:14px;}
+.vocabgrid.two{display:flex;gap:70px;}
+.vocabgrid.two .vcol div{margin-bottom:6px;}
+.chartcap{text-align:center;font-weight:800;margin:4px 0;}
+.chartcols{display:flex;border:1px solid var(--line);border-top:none;}
+.chartcols .ccol{flex:1;min-height:120px;border-right:1px solid var(--line);}
+.chartcols .ccol:last-child{border-right:none;}
+.chartcols .chead{background:var(--green-dark);color:#fff;font-weight:700;text-align:center;padding:5px;}
+ul.nolist{list-style:disc;padding:8px 14px 8px 32px;margin:0;}
+ul.nolist li{margin-bottom:6px;}
+.bracketbox{border-left:2px solid #555;padding:2px 0 2px 12px;margin:8px 0 8px 6px;}
+.bracketbox p{margin:3px 0;}
+.signposts{display:flex;gap:60px;flex-wrap:wrap;}
+.signposts ul{list-style:none;margin:4px 0 0;padding:0;}
+.signposts .scol:first-child ul{border-left:2px solid #555;padding-left:10px;}
+.signposts li{margin-bottom:2px;}
+.sp{font-weight:800;color:var(--green-dark);}
+.deflist{list-style:none;padding:0 0 0 10px;margin:10px 0 14px;line-height:1.8;}
+video{width:100%;max-width:640px;display:block;margin:6px 0;border-radius:6px;background:#000;}
+.vchart td{height:46px;}
+.vchart th{background:var(--green-dark);}
+
+/* cause-effect chain (p. 159) */
+.chain{display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:auto auto auto;gap:10px 14px;align-items:center;max-width:780px;margin:14px auto;}
+.cbox{background:#dfe3f0;border-radius:3px;padding:12px 14px;text-align:center;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.cbox.dark{background:#4a4a63;color:#fff;text-align:left;align-items:flex-start;}
+.cbox.dark ul{margin:0;padding-left:18px;}
+.cbox .blank-ph{display:block;min-width:0;border-bottom:none;min-height:1.4em;}
+.carrow{font-size:34px;color:#4a4a63;text-align:center;line-height:1;}
+.c-top{grid-column:2;grid-row:1;}
+.c-ur{grid-column:3;grid-row:1;transform:rotate(35deg);}
+.c-ul{grid-column:1;grid-row:1;transform:rotate(-35deg);}
+.c-left{grid-column:1;grid-row:2;}
+.c-center{grid-column:2;grid-row:2;}
+.c-right{grid-column:3;grid-row:2;}
+.c-ll{grid-column:1;grid-row:3;transform:rotate(215deg);}
+.c-bottom{grid-column:2;grid-row:3;}
+.c-lr{grid-column:3;grid-row:3;transform:rotate(145deg);}
+.withside{display:flex;gap:18px;align-items:flex-start;}
+.withside>.smallbox{float:none;flex:0 0 190px;margin:0;}
+.withside>.main{flex:1;min-width:0;}
+.exblock:has(.chain){overflow:visible;}
+.chain{padding-bottom:16px;}
+ul.nolist{list-style:none;padding:8px 14px 8px 30px;}
+ul.nolist li{position:relative;min-height:1.8em;}
+ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;left:-14px;}
+
+</style>
+</head>
+<body>
+
+<div id="pagenav"><span class="lbl">PAGE:</span><a href="#p150" data-p="p150">150</a><a href="#p151" data-p="p151">151</a><a href="#p152" data-p="p152">152</a><a href="#p153" data-p="p153">153</a><a href="#p154" data-p="p154">154</a><a href="#p155" data-p="p155">155</a><a href="#p156" data-p="p156">156</a><a href="#p157" data-p="p157">157</a><a href="#p158" data-p="p158">158</a><a href="#p159" data-p="p159">159</a><a href="#p160" data-p="p160">160</a><a href="#p161" data-p="p161">161</a><a href="#p162" data-p="p162">162</a><a href="#p163" data-p="p163">163</a><a href="#p164" data-p="p164">164</a><a href="#p165" data-p="p165">165</a></div>
+
+<div id="rightctrl">
+  <button class="round" id="zoomIn" title="Zoom in">A+</button>
+  <div id="zoomlabel">100%</div>
+  <button class="round" id="zoomOut" title="Zoom out">A&minus;</button>
+  <div class="toolsep"></div>
+  <button class="tool" id="vocabListBtn" title="Vocabulary list">&#128214;</button>
+  <button class="tool" id="highlightBtn" title="Highlighter">&#9998;</button>
+  <button class="tool" id="eraseBtn" title="Eraser">&#9003;</button>
+</div>
+
+<div id="content">
+<div id="doctitle">Q: Skills for Success 3, Listening &amp; Speaking<br>Unit 7: Economics (pp. 150&ndash;165)</div>
+
+<div id="p150" class="page-anchor"></div>
+<div class="exblock" id="slide150">
+<div class="barhead">Unit 7</div>
+<h2 class="stitle" style="margin-top:8px;font-size:28px;">Economics</h2>
+<img class="fig center" src="media/p150_hero_house.jpg" alt="Aerial view of a large waterfront house with a pool and a white motor yacht at its dock" style="max-width:640px;">
+<table class="simple objtable">
+<tr><td class="olab">Listening</td><td>listening for signposts</td></tr>
+<tr><td class="olab">Critical Thinking</td><td>choosing between two or more options</td></tr>
+<tr><td class="olab">Vocabulary</td><td>idioms</td></tr>
+<tr><td class="olab">Grammar</td><td>types of sentences</td></tr>
+<tr><td class="olab">Pronunciation</td><td>intonation in different types of sentences</td></tr>
+<tr><td class="olab">Speaking</td><td>agreeing and disagreeing</td></tr>
+<tr><td class="olab">Note-taking</td><td>taking and organizing notes from a discussion</td></tr>
+</table>
+</div>
+
+<div class="page-divider"><span>PAGE 151</span></div>
+<div id="p151" class="page-anchor"></div>
+<div class="exblock" id="slide151a">
+<div class="unitq"><span class="qicon">?</span>Unit Question</div>
+<h2 class="unitq-title" style="font-size:28px;">Can money buy happiness?</h2>
+<h3 class="exline"><span class="exlabel">A.</span> Discuss these questions with your classmates.</h3>
+<div id="ex151a" class="exwrap">
+<ol class="qlist">
+<li>How much money do you think people really need in order to be happy? Explain.<br><span class="model-ans">Sample answer: I think people need enough money to cover their basic needs—food, a place to live, medical care, and education. After that, I don’t think more money makes much difference.</span></li>
+<li>Do you think more money would make you happier? Why or why not?<br><span class="model-ans">Sample answer: A little more money would make me happier because I would worry less about paying bills, but I don’t think a lot more would change how happy I am.</span></li>
+<li>Look at the photo. Would you be happier if you could buy a home like this? Why or why not?<br><span class="model-ans">Sample answer: Yes, I would be happier if I could buy a home like this. That would mean I had a lot of money and a beautiful place to live. OR No, being able to buy a home like this would not make me happier. I don’t need money and material items to be happier than I am.</span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn model" data-group="p151" onclick="toggleAnswers(this,'ex151a','p151')">Show Model Answers</button>
+</div></div>
+
+<div class="exblock" id="slide151b">
+<h3 class="exline"><span class="exlabel">B.</span> Listen to <i>The Q Classroom</i>. Then answer these questions.</h3>
+<div class="audiorow">
+<audio controls id="audio-151" src="media/Q3e_LS3_U07_01_QClassroom.mp3"></audio>
+<button class="revealbtn script" data-group="p151" onclick="toggleScript(this,'script-audio-151','p151')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-151" data-script="QC"></div>
+<div id="ex151b" class="exwrap">
+<ol class="qlist">
+<li>What things did the students mention they would do if they had more money?<span class="ts-chip" data-t="15" data-audio="audio-151" onclick="jumpTo(this)">&#9654; 0:15</span><span class="ts-chip" data-t="34" data-audio="audio-151" onclick="jumpTo(this)">&#9654; 0:34</span><br><span class="model-ans">Marcus would do things he likes all day. Yuna would help her family.</span></li>
+<li>According to Felix, what is something money can’t buy?<span class="ts-chip" data-t="42" data-audio="audio-151" onclick="jumpTo(this)">&#9654; 0:42</span><br><span class="model-ans">According to Felix, money cannot buy health, friends, or family.</span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex151b')">Show Timestamps</button>
+<button class="revealbtn model" data-group="p151" onclick="toggleAnswers(this,'ex151b','p151')">Show Model Answers</button>
+</div></div>
+
+<div class="objbox"><b>Unit Objective</b>Listen to a presentation and an interview and <span class="wterm" onclick="openWordModal('gather')">gather</span> information and ideas to participate in a group discussion <span class="wterm" onclick="openWordModal('evaluate')">evaluating</span> the <span class="wterm" onclick="openWordModal('influence')">influence</span> money has on happiness.</div>
+
+<div class="page-divider"><span>PAGE 152</span></div>
+<div id="p152" class="page-anchor"></div>
+<div class="exblock" id="slide152a">
+<div class="barhead">Listening</div>
+<h2 class="stitle" style="margin-top:8px;">Listening 1 &middot; Sudden Wealth</h2>
+<div class="tipbox"><b>Objective</b><br>You are going to listen to a presentation on how people can change when they suddenly become rich. As you listen to the presentation, <span class="wterm" onclick="openWordModal('gather')">gather</span> information and ideas about money and happiness.</div>
+<img class="fig center big" src="media/p152_car.jpg" alt="A red sports car parked on a city street in front of expensive shops" style="max-width:600px;">
+</div>
+
+<div class="exblock" id="slide152b">
+<h2 class="stitle" style="font-size:19px;">Preview the Listening</h2>
+<div class="withside">
+<div class="main">
+<h3 class="exline" style="margin-top:0;"><span class="exlabel">A. Preview</span> Which topics do you think will be presented? Check (&#10003;) your ideas.</h3>
+<ul class="checklist">
+<li>how sudden wealth makes people happy</li>
+<li>how sudden wealth causes problems</li>
+<li>the advantages and disadvantages of sudden wealth</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="exblock" id="slide152c">
+<h3 class="exline"><span class="exlabel">B. Vocabulary</span> Read aloud these words from Listening 1. Check (&#10003;) the ones you know. Use a dictionary to define any new or unknown words. Then discuss with a partner how the words will relate to the unit.</h3>
+<p style="font-size:12.5px;color:#777;">Click any word below to see its definition and an example from the listening.</p>
+<div class="vocabgrid">
+<div><span class="wterm" onclick="openWordModal('acquire')">acquire</span> <span class="pos">(v.)</span></div>
+<div><span class="wterm" onclick="openWordModal('destructive')">destructive</span> <span class="pos">(adj.)</span></div>
+<div><span class="wterm" onclick="openWordModal('immediate')">immediate</span> <span class="pos">(adj.)</span></div>
+<div><span class="wterm" onclick="openWordModal('circumstances')">circumstances</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('dramatic')">dramatic</span> <span class="pos">(adj.)</span></div>
+<div><span class="wterm" onclick="openWordModal('pleasure')">pleasure</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('complicated')">complicated</span> <span class="pos">(adj.)</span></div>
+<div><span class="wterm" onclick="openWordModal('get-used-to')">get used to</span> <span class="pos">(phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('wear-off')">wear off</span> <span class="pos">(v. phr.)</span></div>
+</div>
+</div>
+
+<div class="page-divider"><span>PAGE 153</span></div>
+<div id="p153" class="page-anchor"></div>
+<div class="exblock" id="slide153a">
+<div class="barhead dark">Work with the Listening</div>
+<h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Listen and Take Notes</span> Listen to the presentation about sudden wealth. Take notes in the chart as you listen.</h3>
+<div class="vocab-subhead">Useful chunks from the listening</div>
+<p class="vocab-subnote">These words and expressions aren&rsquo;t all in the printed word list, but they&rsquo;re useful for understanding the listening. Click any word to see its definition and an example.</p>
+<div class="vocabbox"><div class="vocabcols"><div><div><span class="wterm" onclick="openWordModal('acquire')">acquire</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('as-long-as')">as long as</span> <span class="pos">(conj. phr.)</span></div><div><span class="wterm" onclick="openWordModal('enormous')">enormous</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('fortune')">fortune</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('effect')">effect</span> <span class="pos">(n.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('affect')">affect</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('immediate')">immediate</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('respond')">respond</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('pleasure')">pleasure</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('similarly')">similarly</span> <span class="pos">(adv.)</span></div><div><span class="wterm" onclick="openWordModal('wear-off')">wear off</span> <span class="pos">(v. phr.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('financial-picture')">financial picture</span> <span class="pos">(n. phr.)</span></div><div><span class="wterm" onclick="openWordModal('lead-to')">lead to</span> <span class="pos">(v. phr.)</span></div><div><span class="wterm" onclick="openWordModal('complicated')">complicated</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('guilt')">guilt</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('get-along')">get along</span> <span class="pos">(v. phr.)</span></div></div></div></div>
+<div class="audiorow">
+<audio controls id="audio-153a" src="media/Q3e_LS3_U07_02_Listening1_ActivitiesA_C.mp3"></audio>
+<button class="revealbtn script" data-group="p153" onclick="toggleScript(this,'script-audio-153a','p153')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-153a" data-script="L1"></div>
+<div id="ex153a" class="exwrap">
+<div class="chartcap">Sudden Wealth</div>
+<div class="chartcols">
+<div class="ccol"><div class="chead">Positive effects</div>
+<ul class="notes-list nolist">
+<li><span class="model-ans">Immediate pleasure</span><span class="ts-chip" data-t="56" data-audio="audio-153a" onclick="jumpTo(this)">&#9654; 0:56</span></li>
+<li><span class="model-ans">Can buy needed health care</span><span class="ts-chip" data-t="215" data-audio="audio-153a" onclick="jumpTo(this)">&#9654; 3:35</span></li>
+<li><span class="model-ans">Can buy food and shelter</span><span class="ts-chip" data-t="219" data-audio="audio-153a" onclick="jumpTo(this)">&#9654; 3:39</span></li>
+</ul></div>
+<div class="ccol"><div class="chead">Negative effects</div>
+<ul class="notes-list nolist">
+<li><span class="model-ans">Stress</span><span class="ts-chip" data-t="29" data-audio="audio-153a" onclick="jumpTo(this)">&#9654; 0:29</span></li>
+<li><span class="model-ans">Pleasure of new things wears off</span><span class="ts-chip" data-t="83" data-audio="audio-153a" onclick="jumpTo(this)">&#9654; 1:23</span></li>
+<li><span class="model-ans">Affects social relationships</span><span class="ts-chip" data-t="105" data-audio="audio-153a" onclick="jumpTo(this)">&#9654; 1:45</span></li>
+<li><span class="model-ans">Can cause negative feelings</span><span class="ts-chip" data-t="163" data-audio="audio-153a" onclick="jumpTo(this)">&#9654; 2:43</span></li>
+</ul></div>
+</div>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex153a')">Show Timestamps</button>
+<button class="revealbtn model" data-group="p153" onclick="toggleAnswers(this,'ex153a','p153')">Show Model Answers</button>
+</div></div>
+
+<div class="exblock" id="slide153b">
+<h3 class="exline"><span class="exlabel">B. Categorize</span> Read the statements. Write <i>T</i> (true) or <i>F</i> (false). Explain your answer with information from the listening. Then correct each false statement to make it true.</h3>
+<div class="audiorow">
+<audio controls id="audio-153b" src="media/Q3e_LS3_U07_02_Listening1_ActivitiesA_C.mp3"></audio>
+<button class="revealbtn script" data-group="p153" onclick="toggleScript(this,'script-audio-153b','p153')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-153b" data-script="L1"></div>
+<div id="ex153b" class="exwrap">
+<div class="item"><span class="tf exs">F</span><span class="num">1.</span> Getting rich suddenly often <s>reduces</s> <span class="exs">causes</span> stress.<span class="ts-chip" data-t="23" data-audio="audio-153b" onclick="jumpTo(this)">&#9654; 0:23</span>
+<div class="supp">Supporting information: <span class="exs">People who acquire a sudden <span class="wterm" onclick="openWordModal('fortune')">fortune</span> . . . experience <span class="wterm" onclick="openWordModal('a-lot-of')">a lot of</span> stress.</span></div></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">T</span></span><span class="num">2.</span> At first, acquiring a lot of money has a positive effect on our brains.<span class="ts-chip" data-t="54" data-audio="audio-153b" onclick="jumpTo(this)">&#9654; 0:54</span>
+<div class="supp">Supporting information: <span class="blank-ph supp">&nbsp;<span class="ans-ph">Sure, if you give someone money, there will be an immediate effect on his brain . . . But that pleasure goes away quickly.</span></span></div></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">F</span></span><span class="num">3.</span> For most people, acquiring sudden wealth increases happiness. <span class="ans-ph corr">(Correct: For most people, acquiring sudden wealth <u>decreases</u> happiness.)</span><span class="ts-chip" data-t="167" data-audio="audio-153b" onclick="jumpTo(this)">&#9654; 2:47</span>
+<div class="supp">Supporting information: <span class="blank-ph supp">&nbsp;<span class="ans-ph">People who acquire huge amounts of cash very quickly can experience many negative emotions . . .</span></span></div></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">T</span></span><span class="num">4.</span> Sudden wealth can cause many different problems.<span class="ts-chip" data-t="43" data-audio="audio-153b" onclick="jumpTo(this)">&#9654; 0:43</span>
+<div class="supp">Supporting information: <span class="blank-ph supp">&nbsp;<span class="ans-ph">. . . a large quantity of money can have several destructive effects on our lives.</span></span></div></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">T</span></span><span class="num">5.</span> People can feel more alone after they become suddenly wealthy.<span class="ts-chip" data-t="143" data-audio="audio-153b" onclick="jumpTo(this)">&#9654; 2:23</span>
+<div class="supp">Supporting information: <span class="blank-ph supp">&nbsp;<span class="ans-ph">. . . a sudden change in your financial picture can make you feel alone.</span></span></div></div>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex153b')">Show Timestamps</button>
+<button class="revealbtn" data-group="p153" onclick="toggleAnswers(this,'ex153b','p153')">Show Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 154</span></div>
+<div id="p154" class="page-anchor"></div>
+<div class="exblock" id="slide154c">
+<h3 class="exline"><span class="exlabel">C. Identify</span> Listen again. Write two examples for each main point. Compare your ideas with a partner.</h3>
+<div class="audiorow">
+<audio controls id="audio-154c" src="media/Q3e_LS3_U07_02_Listening1_ActivitiesA_C.mp3"></audio>
+<button class="revealbtn script" data-group="p154" onclick="toggleScript(this,'script-audio-154c','p154')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-154c" data-script="L1"></div>
+<div id="ex154c" class="exwrap">
+<ul class="qlist">
+<li>Effect on our brains<span class="ts-chip" data-t="49" data-audio="audio-154c" onclick="jumpTo(this)">&#9654; 0:49</span><br><span class="model-ans">Immediate effect = pleasure; pleasure wears off, takes more spending to get the same feeling</span></li>
+<li>Effect on relationships<span class="ts-chip" data-t="105" data-audio="audio-154c" onclick="jumpTo(this)">&#9654; 1:45</span><br><span class="model-ans">Too many people want things from you; you won’t have your usual sources of support</span></li>
+<li>Effect on emotions<span class="ts-chip" data-t="163" data-audio="audio-154c" onclick="jumpTo(this)">&#9654; 2:43</span><br><span class="model-ans">How you get the money can leave you feeling sad or guilty; negative feelings can lead to bad decisions</span></li>
+</ul>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex154c')">Show Timestamps</button>
+<button class="revealbtn model" data-group="p154" onclick="toggleAnswers(this,'ex154c','p154')">Show Model Answers</button>
+</div></div>
+
+<div class="exblock" id="slide154d">
+<h3 class="exline"><span class="exlabel">D. Interpret</span> Read each situation. Based on the information in the listening, choose the best word or phrase to complete each sentence.</h3>
+<div class="audiorow">
+<audio controls id="audio-154d" src="media/Q3e_LS3_U07_02_Listening1_ActivitiesA_C.mp3"></audio>
+<button class="revealbtn script" data-group="p154" onclick="toggleScript(this,'script-audio-154d','p154')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-154d" data-script="L1"></div>
+<div id="ex154d" class="exwrap">
+<ol class="qlist">
+<li data-correct="c">Mark got a great deal of money from his grandfather, but they didn’t <span class="wterm" onclick="openWordModal('get-along')">get along</span>. Mark probably feels ___.<span class="ts-chip" data-t="186" data-audio="audio-154d" onclick="jumpTo(this)">&#9654; 3:06</span><br>
+<span class="mcopt" data-letter="a">a. happy</span><br>
+<span class="mcopt" data-letter="b">b. sad</span><br>
+<span class="mcopt" data-letter="c">c. guilty</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="a">Elena received a very large bonus from her job. She bought a new car. After a month, she ___.<span class="ts-chip" data-t="90" data-audio="audio-154d" onclick="jumpTo(this)">&#9654; 1:30</span><br>
+<span class="mcopt" data-letter="a">a. bought a new house</span><br>
+<span class="mcopt" data-letter="b">b. opened a savings account</span><br>
+<span class="mcopt" data-letter="c">c. gave the money away</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="b">Karen received millions of dollars. She bought a house in an expensive town. After six months, she ___.<span class="ts-chip" data-t="147" data-audio="audio-154d" onclick="jumpTo(this)">&#9654; 2:27</span><br>
+<span class="mcopt" data-letter="a">a. had all new friends</span><br>
+<span class="mcopt" data-letter="b">b. missed her old friends</span><br>
+<span class="mcopt" data-letter="c">c. felt supported in her new home</span>
+<span class="ans-ph mc-marker"></span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex154d')">Show Timestamps</button>
+<button class="revealbtn" data-group="p154" onclick="toggleAnswers(this,'ex154d','p154')">Circle Answers</button>
+</div></div>
+
+<div class="exblock" id="slide154e">
+<h3 class="exline"><span class="exlabel">E. Synthesize</span> Read about a Canadian couple that suddenly received a lot of money. Answer the questions according to what you learned in the listening. Discuss your answers with a partner.</h3>
+<p style="margin:8px 0 12px;line-height:1.7;">Allen and Violet Large received more than $11 million in 2010. The Larges were living in Nova Scotia, Canada, and were in their 70s. Violet was getting treatment for cancer at the time. They didn’t go on a <span class="wterm" onclick="openWordModal('spending-spree')">spending spree</span>. They decided to give their money away to family, charities, and even the hospital where Violet was being treated. Married for 36 years, the Larges didn’t need the money. Violet said, “What you never had, you never miss.” As Allen said, “We have each other.”</p>
+<div id="ex154e" class="exwrap">
+<ol class="qlist">
+<li>How do most people respond to receiving money? How did the Larges respond differently?<br><span class="model-ans">Most people respond negatively to receiving a lot of money. They might spend a lot of their money at once. Also, they often have negative feelings. The Larges responded differently by giving away and donating their money.</span></li>
+<li>Would the Larges be happier if they spent the money? Why or why not?<br><span class="model-ans">I don’t think the Larges would be happier if they spent the money because they seemed like they were already happy before they received it. They didn’t want anything more than they already had.</span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn model" data-group="p154" onclick="toggleAnswers(this,'ex154e','p154')">Show Model Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 155</span></div>
+<div id="p155" class="page-anchor"></div>
+<div class="exblock" id="slide155">
+<h3 class="exline"><span class="exlabel">F. Vocabulary</span> Use the new vocabulary from Listening 1. Read the paragraphs. Then fill in each blank with the correct word or phrase from the list.</h3>
+<div class="wordbox">
+<div>acquire <span class="pos">(v.)</span></div><div>destructive <span class="pos">(adj.)</span></div><div>immediate <span class="pos">(adj.)</span></div>
+<div>circumstances <span class="pos">(n.)</span></div><div>dramatic <span class="pos">(adj.)</span></div><div>pleasure <span class="pos">(n.)</span></div>
+<div>complicated <span class="pos">(adj.)</span></div><div>get used to <span class="pos">(phr.)</span></div><div>wear off <span class="pos">(v. phr.)</span></div>
+</div>
+<div id="ex155" class="exwrap cloze">
+<img class="fig floatr" src="media/p155_vase.jpg" alt="An antique vase decorated with flowers and two blue handles" style="max-width:150px;">
+<p class="clozetitle">A Success Story?</p>
+<p>Thomas Carter never believed that he would <span class="blank-ph" data-n="1">&nbsp;<span class="ans-ph">acquire</span></span> $12 million, but in 2004, that’s exactly what happened. He didn’t receive the money from his parents—he got it when he sold an <span class="wterm" onclick="openWordModal('antique')">antique</span> vase from his attic. At the time, he only had $213 in his bank account. Tom’s sudden wealth brought him <span class="wterm" onclick="openWordModal('a-lot-of')">a lot of</span> <span class="blank-ph" data-n="2">&nbsp;<span class="ans-ph">pleasure</span></span> because he could buy whatever he wanted. But this <span class="blank-ph" data-n="3">&nbsp;<span class="ans-ph">immediate</span></span> improvement did not <span class="wterm" onclick="openWordModal('last')">last</span> long. He started to change his life in <span class="wterm" onclick="openWordModal('significant')">significant</span> ways. These <span class="blank-ph" data-n="4">&nbsp;<span class="ans-ph">dramatic</span></span> changes were hard for Tom to deal with because everything in his life became so different. Within three months, Tom had spent almost all his millions on a restaurant, a used-car lot, and an airplane. His <span class="blank-ph" data-n="5">&nbsp;<span class="ans-ph">circumstances</span></span> had changed, but he still had trouble managing his money.</p>
+<p>Over the next eight years, many things started happening that Tom didn’t understand. His life, which had once seemed simple, was becoming more and more <span class="blank-ph" data-n="6">&nbsp;<span class="ans-ph">complicated</span></span>. The effects of his wealth soon became <span class="blank-ph" data-n="7">&nbsp;<span class="ans-ph">destructive</span></span>; it damaged many of his relationships with friends and family members. Like many people who <span class="blank-ph" data-n="8">&nbsp;<span class="ans-ph">get used to</span></span> spending a lot of money, Tom couldn’t stop even after he had lost so much of it. He continued to buy houses, cars, motorcycles, and boats. The good feeling he got from spending money started to <span class="blank-ph" data-n="9">&nbsp;<span class="ans-ph">wear off</span></span> as time passed. Tom told people later that he was happier before he had all that money.</p>
+<div class="clearfix"></div>
+</div>
+<div class="btnrow">
+<button class="revealbtn" data-group="p155" onclick="toggleAnswers(this,'ex155','p155')">Show Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 156</span></div>
+<div id="p156" class="page-anchor"></div>
+<div class="exblock" id="slide156a">
+<h2 class="stitle" style="font-size:19px;"><span class="qicon">?</span>Say What You Think</h2>
+<h3 class="exline"><span class="exlabel">Discuss</span> Discuss the questions in a group.</h3>
+<div id="ex156" class="exwrap">
+<ol class="qlist">
+<li>Which of the effects mentioned in Listening 1 do you think are the most difficult to deal with? Why?<br><span class="model-ans">Sample answer: I think the effects on our relationships are the most difficult because friendships are very important to us.</span></li>
+<li>Has sudden money made anyone you know about happier or unhappier? Explain.<br><span class="model-ans">Sample answer: A friend got a large gift of money and was able to pay off her loans. That made her happier.</span></li>
+<li>Under what circumstances do you think money could make someone happier?<br><span class="model-ans">Sample answer: Money could make someone happier if they are very poor and it helps them buy food, a safe home, and medical care.</span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn model" data-group="p156" onclick="toggleAnswers(this,'ex156','p156')">Show Model Answers</button>
+</div></div>
+
+<div class="exblock" id="slide156b">
+<div class="barhead dark">Listening Skill <span class="sub">Listening for signposts</span></div>
+<div class="tipbox" style="border-radius:0 0 6px 6px;">
+<p style="margin:0 0 8px;"><b>Signposts</b> are words and phrases that can tell you the order in which things happened. Listen for signposts to help you follow the order of events and the logic in a text.</p>
+<p style="margin:0 0 6px;">Listen to these examples of signposts from Listening 1.</p>
+<audio controls id="audio-156" src="media/Q3e_LS3_U07_03_ListeningSkill_Examples.mp3"></audio>
+<div class="bracketbox">
+<p><b>First,</b> it affects how our brains work, at least for a while.</p>
+<p><b>In the beginning,</b> when we get the money, our brain identifies it as pleasure.</p>
+<p><b>Then</b> that feeling wears off.</p>
+</div>
+<p style="margin:10px 0 6px;">Here are some words and phrases that are used as signposts.</p>
+<div class="signposts">
+<div class="scol"><b>At the start</b><ul><li>At first,</li><li>First,</li><li>In the beginning,</li></ul></div>
+<div class="scol"><b>In the middle</b><ul><li>After (that),</li><li>Before (that),</li><li>Later,</li><li>Next,</li><li>Second,</li><li>Then,</li></ul></div>
+<div class="scol"><b>At the end</b><ul><li>Finally,</li><li>In conclusion,</li><li>In summary,</li></ul></div>
+</div>
+</div>
+</div>
+
+<div class="page-divider"><span>PAGE 157</span></div>
+<div id="p157" class="page-anchor"></div>
+<div class="exblock" id="slide157">
+<h3 class="exline"><span class="exlabel">A. Identify</span> Listen to a reporter interview someone who suddenly acquired a lot of money. Complete the interview with the signposts you hear.</h3>
+<div class="audiorow">
+<audio controls id="audio-157" src="media/Q3e_LS3_U07_04_ListeningSkill_ActivityA.mp3"></audio>
+<button class="revealbtn script" data-group="p157" onclick="toggleScript(this,'script-audio-157','p157')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-157" data-script="LS"></div>
+<div id="ex157" class="exwrap cloze">
+<p><span class="sp">Reporter:</span> You are one of many people in this town who suddenly acquired a lot of wealth when your company was purchased by a large software company. How has that affected your life?</p>
+<p><span class="sp">Laura Green:</span> Well, <span class="blank-ph" data-n="1">&nbsp;<span class="ans-ph">in the beginning</span></span><span class="ts-chip" data-t="15" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 0:15</span>, it was pretty incredible. It took a while for me to believe it. But <span class="blank-ph" data-n="2">&nbsp;<span class="ans-ph">then</span></span><span class="ts-chip" data-t="21" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 0:21</span> I began to realize what it could actually do to my life. Things have changed dramatically.</p>
+<p><span class="sp">Reporter:</span> In what way?</p>
+<p><span class="sp">Laura:</span> I <span class="wterm" onclick="openWordModal('pay-off')">paid off</span> all of my credit card debt. And sent my son to college. Receiving this money was just fantastic! <span class="blank-ph" data-n="3">&nbsp;<span class="ans-ph">Before that</span></span><span class="ts-chip" data-t="37" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 0:37</span>, I was worried all the time.</p>
+<p><span class="sp">Reporter:</span> So your financial circumstances have improved. What else has changed?</p>
+<p><span class="sp">Laura:</span> You know, I was a secretary at that company for 20 years. I had gotten used to just working to pay the bills. I always wished I could do more with my life. <span class="blank-ph" data-n="4">&nbsp;<span class="ans-ph">Finally</span></span><span class="ts-chip" data-t="56" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 0:56</span>, I can do that.</p>
+<p><span class="sp">Reporter:</span> And what do you want to do?</p>
+<p><span class="sp">Laura:</span> <span class="blank-ph" data-n="5">&nbsp;<span class="ans-ph">First</span></span><span class="ts-chip" data-t="60" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 1:00</span>, I’m going to go to Paris. I’ve always dreamed of going there. <span class="blank-ph" data-n="6">&nbsp;<span class="ans-ph">Next</span></span><span class="ts-chip" data-t="66" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 1:06</span>, I’m thinking of going back to school. I’d like to study gardening. I love flowers. <span class="blank-ph" data-n="7">&nbsp;<span class="ans-ph">After that</span></span><span class="ts-chip" data-t="73" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 1:13</span>, maybe I will open my own business.</p>
+<p><span class="sp">Reporter:</span> We hear stories in the news all the time about people who get a lot of money suddenly and have many problems. How do you think those problems can be avoided?</p>
+<p><span class="sp">Laura:</span> It’s about staying true to your values and remembering what’s really important in life. You don’t need to let money complicate things.</p>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex157')">Show Timestamps</button>
+<button class="revealbtn" data-group="p157" onclick="toggleAnswers(this,'ex157','p157')">Show Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 158</span></div>
+<div id="p158" class="page-anchor"></div>
+<div class="exblock" id="slide158a">
+<h3 class="exline"><span class="exlabel">B. Compose</span> Answer the questions using signposts and complete sentences. Then take turns asking and answering the questions with a partner.</h3>
+<div class="audiorow">
+<audio controls id="audio-158" src="media/Q3e_LS3_U07_04_ListeningSkill_ActivityA.mp3"></audio>
+<button class="revealbtn script" data-group="p158" onclick="toggleScript(this,'script-audio-158','p158')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-158" data-script="LS"></div>
+<div id="ex158" class="exwrap">
+<ol class="qlist">
+<li>What did Laura do before she received the money?<span class="ts-chip" data-t="45" data-audio="audio-158" onclick="jumpTo(this)">&#9654; 0:45</span><br><span class="exs">Before that, she worked as a secretary.</span></li>
+<li>How did Laura feel about the money in the beginning?<span class="ts-chip" data-t="15" data-audio="audio-158" onclick="jumpTo(this)">&#9654; 0:15</span><br><span class="model-ans">In the beginning, she felt that having the money was pretty incredible.</span></li>
+<li>What is one of the first things she did with the money?<span class="ts-chip" data-t="29" data-audio="audio-158" onclick="jumpTo(this)">&#9654; 0:29</span><br><span class="model-ans">One of the first things she did was pay off her credit card debt.</span></li>
+<li>What is Laura going to do in the immediate future?<span class="ts-chip" data-t="60" data-audio="audio-158" onclick="jumpTo(this)">&#9654; 1:00</span><br><span class="model-ans">In the immediate future, Laura is going to go to Paris.</span></li>
+<li>What will she do next?<span class="ts-chip" data-t="66" data-audio="audio-158" onclick="jumpTo(this)">&#9654; 1:06</span><br><span class="model-ans">Next, she might go back to school.</span></li>
+<li>What is the last plan for the future that Laura mentions?<span class="ts-chip" data-t="73" data-audio="audio-158" onclick="jumpTo(this)">&#9654; 1:13</span><br><span class="model-ans">She might open a business.</span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex158')">Show Timestamps</button>
+<button class="revealbtn model" data-group="p158" onclick="toggleAnswers(this,'ex158','p158')">Show Model Answers</button>
+</div></div>
+
+<div class="exblock" id="slide158b">
+<div class="barhead">Listening</div>
+<h2 class="stitle" style="margin-top:8px;">Listening 2 &middot; Happiness <span class="wterm" onclick="openWordModal('breed')">Breeds</span> Success . . . and Money!</h2>
+<div class="tipbox"><b>Objective</b><br>You are going to listen to an interview with Sonja Lyubomirsky, a <span class="wterm" onclick="openWordModal('psychologist')">psychologist</span> who does research on happiness. As you listen to the interview, <span class="wterm" onclick="openWordModal('gather')">gather</span> information and ideas about money and happiness.</div>
+<img class="fig center big" src="media/p158_woman_drawing.jpg" alt="A woman in a pink sweater drawing at a workbench in a workshop" style="max-width:600px;">
+</div>
+
+<div class="page-divider"><span>PAGE 159</span></div>
+<div id="p159" class="page-anchor"></div>
+<div class="exblock" id="slide159a">
+<h2 class="stitle" style="font-size:19px;">Preview the Listening</h2>
+<div class="figrow" style="align-items:flex-start;">
+<figure><img class="fig" src="media/p159_sonja.jpg" alt="Portrait of Sonja Lyubomirsky" style="max-width:150px;"><figcaption>Sonja Lyubomirsky</figcaption></figure></div>
+<h3 class="exline"><span class="exlabel">A. Preview</span> Which topics do you think psychologist Sonja Lyubomirsky will discuss?</h3>
+<div class="checkrow"><div>hobbies</div><div>relationships</div><div>travel</div><div>income</div><div>where people live</div><div>work</div></div>
+</div>
+
+<div class="exblock" id="slide159b">
+<h3 class="exline"><span class="exlabel">B. Vocabulary</span> Read aloud these words from Listening 2. Check (&#10003;) the ones you know. Use a dictionary to define any new or unknown words. Then discuss with a partner how the words will relate to the unit.</h3>
+<p style="font-size:12.5px;color:#777;">Click any word below to see its definition and an example from the listening.</p>
+<div class="vocabgrid two">
+<div class="vcol">
+<div><span class="wterm" onclick="openWordModal('analysis')">analysis</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('associated-with')">associated with</span> <span class="pos">(adj. phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('burn-out')">burn out</span> <span class="pos">(v. phr.)</span></div>
+<div><span class="wterm" onclick="openWordModal('conduct')">conduct</span> <span class="pos">(v.)</span></div>
+<div><span class="wterm" onclick="openWordModal('demonstrate')">demonstrate</span> <span class="pos">(v.)</span></div>
+</div>
+<div class="vcol">
+<div><span class="wterm" onclick="openWordModal('independence')">independence</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('outcome')">outcome</span> <span class="pos">(n.)</span></div>
+<div><span class="wterm" onclick="openWordModal('persuasive')">persuasive</span> <span class="pos">(adj.)</span></div>
+<div><span class="wterm" onclick="openWordModal('somewhat')">somewhat</span> <span class="pos">(adv.)</span></div>
+<div><span class="wterm" onclick="openWordModal('wholly')">wholly</span> <span class="pos">(adv.)</span></div>
+</div>
+</div>
+</div>
+
+<div class="exblock" id="slide159c">
+<div class="barhead dark">Work with the Listening</div>
+<h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Listen and Take Notes</span> Listen to the interview. Write the phrases in the correct boxes to complete the cause-effect chain.</h3>
+<div class="vocab-subhead">Useful chunks from the listening</div>
+<p class="vocab-subnote">These words and expressions aren&rsquo;t all in the printed word list, but they&rsquo;re useful for understanding the listening. Click any word to see its definition and an example.</p>
+<div class="vocabbox"><div class="vocabcols"><div><div><span class="wterm" onclick="openWordModal('obvious')">obvious</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('conduct')">conduct</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('analysis')">analysis</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('wholly')">wholly</span> <span class="pos">(adv.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('impact')">impact</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('a-sense-of-identity')">a sense of identity</span> <span class="pos">(n. phr.)</span></div><div><span class="wterm" onclick="openWordModal('reveal')">reveal</span> <span class="pos">(v.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('burn-out')">burn out</span> <span class="pos">(v. phr.)</span></div><div><span class="wterm" onclick="openWordModal('persuasive')">persuasive</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('regarding')">regarding</span> <span class="pos">(prep.)</span></div></div></div></div>
+<div class="audiorow">
+<audio controls id="audio-159" src="media/Q3e_LS3_U07_05_Listening2_ActivitiesA_B.mp3"></audio>
+<button class="revealbtn script" data-group="p159" onclick="toggleScript(this,'script-audio-159','p159')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-159" data-script="L2"></div>
+<div id="ex159" class="exwrap">
+<div class="chain">
+<div class="cbox given c-top">more successful at job</div>
+<div class="carrow c-ur">&#10142;</div>
+<div class="cbox c-right"><span class="blank-ph">&nbsp;<span class="ans-ph">higher income</span></span><span class="ts-chip" data-t="233" data-audio="audio-159" onclick="jumpTo(this)">&#9654; 3:53</span></div>
+<div class="cbox c-bottom"><span class="blank-ph">&nbsp;<span class="ans-ph">better work environment</span></span><span class="ts-chip" data-t="237" data-audio="audio-159" onclick="jumpTo(this)">&#9654; 3:57</span></div>
+<div class="cbox c-left"><span class="blank-ph">&nbsp;<span class="ans-ph">the happier we are</span></span><span class="ts-chip" data-t="239" data-audio="audio-159" onclick="jumpTo(this)">&#9654; 3:59</span></div>
+<div class="cbox dark c-center"><ul><li>better work environment</li><li>the happier we are</li><li>higher income</li></ul></div>
+<div class="carrow c-lr">&#10142;</div>
+<div class="carrow c-ll">&#10142;</div>
+<div class="carrow c-ul">&#10142;</div>
+</div>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex159')">Show Timestamps</button>
+<button class="revealbtn" data-group="p159" onclick="toggleAnswers(this,'ex159','p159')">Show Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 160</span></div>
+<div id="p160" class="page-anchor"></div>
+<div class="exblock" id="slide160b">
+<h3 class="exline"><span class="exlabel">B. Identify</span> Listen to the interview again. Circle the best answer to the questions.</h3>
+<div class="audiorow">
+<audio controls id="audio-160b" src="media/Q3e_LS3_U07_05_Listening2_ActivitiesA_B.mp3"></audio>
+<button class="revealbtn script" data-group="p160" onclick="toggleScript(this,'script-audio-160b','p160')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-160b" data-script="L2"></div>
+<div id="ex160b" class="exwrap">
+<ol class="qlist">
+<li data-correct="b">How did Lyubomirsky’s research <span class="wterm" onclick="openWordModal('influence')">influence</span> her ideas about happiness?<span class="ts-chip" data-t="73" data-audio="audio-160b" onclick="jumpTo(this)">&#9654; 1:13</span><br>
+<span class="mcopt" data-letter="a">a. Her research proved that our personal relationships have the greatest influence on our happiness.</span><br>
+<span class="mcopt" data-letter="b">b. Although she expected relationships to influence our happiness, her research showed that work was more important.</span><br>
+<span class="mcopt" data-letter="c">c. Her research showed that wealth influenced happiness more than work.</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="a">What qualities in a job are <span class="wterm" onclick="openWordModal('associated-with')">associated with</span> greater happiness?<span class="ts-chip" data-t="96" data-audio="audio-160b" onclick="jumpTo(this)">&#9654; 1:36</span><br>
+<span class="mcopt" data-letter="a">a. productivity, creativity, and independence</span><br>
+<span class="mcopt" data-letter="b">b. structure, routine, and a pleasant environment</span><br>
+<span class="mcopt" data-letter="c">c. friends, a high income, and good benefits</span>
+<span class="ans-ph mc-marker"></span></li>
+<li data-correct="c">What is the relationship between happiness and income?<span class="ts-chip" data-t="233" data-audio="audio-160b" onclick="jumpTo(this)">&#9654; 3:53</span><br>
+<span class="mcopt" data-letter="a">a. The more money we have, the happier we will be.</span><br>
+<span class="mcopt" data-letter="b">b. The happier we are, the less we care about money.</span><br>
+<span class="mcopt" data-letter="c">c. Happiness, job <span class="wterm" onclick="openWordModal('satisfaction')">satisfaction</span>, and income influence each other in a positive way.</span>
+<span class="ans-ph mc-marker"></span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex160b')">Show Timestamps</button>
+<button class="revealbtn" data-group="p160" onclick="toggleAnswers(this,'ex160b','p160')">Circle Answers</button>
+</div></div>
+
+<div class="exblock" id="slide160c">
+<h3 class="exline"><span class="exlabel">C. Categorize</span> Read the statements. Write <i>T</i> (true) or <i>F</i> (false). Then correct each false statement to make it true.</h3>
+<div class="audiorow">
+<audio controls id="audio-160c" src="media/Q3e_LS3_U07_05_Listening2_ActivitiesA_B.mp3"></audio>
+<button class="revealbtn script" data-group="p160" onclick="toggleScript(this,'script-audio-160c','p160')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-160c" data-script="L2"></div>
+<div id="ex160c" class="exwrap">
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">F</span></span><span class="num">1.</span> Lyubomirsky and her <span class="wterm" onclick="openWordModal('colleague')">colleagues</span> looked at the research from 300 studies. <span class="ans-ph corr">(Correct: . . . from <u>225</u> studies.)</span><span class="ts-chip" data-t="69" data-audio="audio-160c" onclick="jumpTo(this)">&#9654; 1:09</span></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">T</span></span><span class="num">2.</span> Lyubomirsky has changed her ideas about what makes us happy.<span class="ts-chip" data-t="47" data-audio="audio-160c" onclick="jumpTo(this)">&#9654; 0:47</span></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">T</span></span><span class="num">3.</span> Our jobs have more of an effect on happiness than our personal relationships do.<span class="ts-chip" data-t="86" data-audio="audio-160c" onclick="jumpTo(this)">&#9654; 1:26</span></div>
+<div class="page-divider"><span>PAGE 161</span></div>
+<div id="p161" class="page-anchor"></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">T</span></span><span class="num">4.</span> Happy people take fewer sick days than unhappy people.<span class="ts-chip" data-t="154" data-audio="audio-160c" onclick="jumpTo(this)">&#9654; 2:34</span></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">F</span></span><span class="num">5.</span> People who are happy when they are young will have lower salaries when they are older. <span class="ans-ph corr">(Correct: People who are happy when they are young will have <u>higher incomes</u> when they are older.)</span><span class="ts-chip" data-t="218" data-audio="audio-160c" onclick="jumpTo(this)">&#9654; 3:38</span></div>
+<div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">T</span></span><span class="num">6.</span> Creativity and productivity at work leads to happier workers.<span class="ts-chip" data-t="146" data-audio="audio-160c" onclick="jumpTo(this)">&#9654; 2:26</span></div>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex160c')">Show Timestamps</button>
+<button class="revealbtn" data-group="p160" onclick="toggleAnswers(this,'ex160c','p160')">Show Answers</button>
+</div></div>
+
+<div class="exblock" id="slide161d">
+<h3 class="exline"><span class="exlabel">D. Analyze</span> Show the relationship between each pair. Use a plus sign (+) if there is a positive relationship, or a minus sign (&minus;) if there is a negative relationship. Use &Oslash; if there is no relationship between the two.</h3>
+<div class="audiorow">
+<audio controls id="audio-161d" src="media/Q3e_LS3_U07_05_Listening2_ActivitiesA_B.mp3"></audio>
+<button class="revealbtn script" data-group="p161" onclick="toggleScript(this,'script-audio-161d','p161')">Show Script</button>
+</div>
+<div class="script-box" id="script-audio-161d" data-script="L2"></div>
+<div id="ex161d" class="exwrap">
+<div class="item pair"><span class="pl">1. high creativity in a job</span><span class="exs tf">+</span><span class="pr">job satisfaction</span><span class="ts-chip" data-t="98" data-audio="audio-161d" onclick="jumpTo(this)">&#9654; 1:38</span></div>
+<div class="item pair"><span class="pl">2. a job that’s the same every day</span><span class="blank-ph tf">&nbsp;<span class="ans-ph">&minus;</span></span><span class="pr">job satisfaction</span><span class="ts-chip" data-t="100" data-audio="audio-161d" onclick="jumpTo(this)">&#9654; 1:40</span></div>
+<div class="item pair"><span class="pl">3. higher income</span><span class="blank-ph tf">&nbsp;<span class="ans-ph">+</span></span><span class="pr">happiness</span><span class="ts-chip" data-t="109" data-audio="audio-161d" onclick="jumpTo(this)">&#9654; 1:49</span></div>
+<div class="item pair"><span class="pl">4. happiness</span><span class="blank-ph tf">&nbsp;<span class="ans-ph">&minus;</span></span><span class="pr">sick days</span><span class="ts-chip" data-t="154" data-audio="audio-161d" onclick="jumpTo(this)">&#9654; 2:34</span></div>
+<div class="item pair"><span class="pl">5. happiness</span><span class="blank-ph tf">&nbsp;<span class="ans-ph">&minus;</span></span><span class="pr">burn out</span><span class="ts-chip" data-t="157" data-audio="audio-161d" onclick="jumpTo(this)">&#9654; 2:37</span></div>
+<div class="item pair"><span class="pl">6. happiness at 18</span><span class="blank-ph tf">&nbsp;<span class="ans-ph">+</span></span><span class="pr">quality of job at 26</span><span class="ts-chip" data-t="172" data-audio="audio-161d" onclick="jumpTo(this)">&#9654; 2:52</span></div>
+<div class="item pair"><span class="pl">7. happiness at 18</span><span class="blank-ph tf">&nbsp;<span class="ans-ph">&Oslash;</span></span><span class="pr">size of apartment at 30</span></div>
+<div class="item pair"><span class="pl">8. happiness at 21</span><span class="blank-ph tf">&nbsp;<span class="ans-ph">+</span></span><span class="pr">higher income at 37</span><span class="ts-chip" data-t="218" data-audio="audio-161d" onclick="jumpTo(this)">&#9654; 3:38</span></div>
+</div>
+<div class="btnrow">
+<button class="revealbtn ts" onclick="toggleTimestamps(this,'ex161d')">Show Timestamps</button>
+<button class="revealbtn" data-group="p161" onclick="toggleAnswers(this,'ex161d','p161')">Show Answers</button>
+</div></div>
+
+<div class="exblock" id="slide161e">
+<div class="tipbox" style="border-left-color:#3a6ea5;">
+<b>Critical Thinking Strategy</b>
+<p style="margin:10px 0 4px;font-weight:800;color:var(--ink);font-size:14px;">Choosing between two or more options</p>
+<p style="margin:0 0 10px;">To <b>choose</b> between two or more things, you need to <span class="wterm" onclick="openWordModal('evaluate')">evaluate</span> your choices using <span class="wterm" onclick="openWordModal('a-variety-of')">a variety of</span> factors, including your own knowledge and experience. Frequently when you make a choice or indicate a <span class="wterm" onclick="openWordModal('preference')">preference</span>, you will have to explain <i>why</i>.</p>
+<table class="simple" style="width:100%;">
+<tr><th>Choice</th><th>Reason (<i>Why?</i>)</th></tr>
+<tr><td>I would rather have a job that paid more.</td><td>I could pay off all my bills immediately.</td></tr>
+<tr><td>I prefer having a job I enjoy even if I make less money.</td><td>If I enjoy the job, I will be happier. And if I’m happier, I may do better work.</td></tr>
+</table>
+</div>
+<h3 class="exline"><span class="exlabel">E. Discuss</span> Discuss the questions in a group.</h3>
+<div id="ex161e" class="exwrap">
+<ol class="qlist">
+<li>Choose which you think comes first, happiness or money. Explain.<br><span class="model-ans">Sample answer: I think happiness comes first. Happy people tend to work better and get better jobs, and that leads to more money.</span></li>
+<li>What qualities of a happy person do you think lead to better employment and financial outcomes?<br><span class="model-ans">Sample answer: Happy people are often more creative and productive, and they take fewer sick days. Employers like that, so they are more likely to get and keep good jobs.</span></li>
+<li>Would you choose a job that paid more money but wasn’t very enjoyable, or a job that you loved but didn’t pay very much? Explain.<br><span class="model-ans">Sample answer: I would choose the job I love. If I enjoy my work, I will be happier, and being happier may help me do better work.</span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn model" data-group="p161" onclick="toggleAnswers(this,'ex161e','p161')">Show Model Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 162</span></div>
+<div id="p162" class="page-anchor"></div>
+<div class="exblock" id="slide162">
+<div class="tipbox"><b>Vocabulary Skill Review</b><br>In Unit 1, you learned that suffixes help you recognize parts of speech. Look at the sentences in Activity F. Underline the common suffixes that indicate nouns, verbs, adjectives, and adverbs.</div>
+<h3 class="exline"><span class="exlabel">F. Vocabulary</span> Use the new vocabulary from Listening 2. Read the sentences. Then write each bold word or phrase next to the correct definition.</h3>
+<ol class="qlist" style="line-height:1.7;">
+<li>The <b>analysis</b> of the research shows that money doesn’t make people happier.</li>
+<li>Sudden wealth is <b>associated with</b> stress. Many people who become rich quickly experience a lot of stress.</li>
+<li>I have been working too much lately. I’m afraid I’m going to <b>burn out</b>.</li>
+<li>The researchers are going to <b>conduct</b> a study on money and happiness. The study will involve 50 people.</li>
+<li>Mia likes a job with <b>independence</b>. She doesn’t like someone telling her what to do.</li>
+<li>Researchers used the results of their study to <b>demonstrate</b> that more money does not make people happier.</li>
+<li>One <b>outcome</b> of sudden wealth is a change in relationships. Others include stress and loneliness.</li>
+<li>The salesman was very <b>persuasive</b>. I bought the first car he showed me!</li>
+<li>I’m <b>somewhat</b> unhappy at work, but not so much that I plan to quit my job.</li>
+<li>I was <b>wholly</b> to blame for the argument. You did nothing wrong.</li>
+</ol>
+<div id="ex162" class="exwrap defs">
+<div class="item"><span class="num">a.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">independence</span></span> <span class="dd">(n.) the state of being free and not controlled by another person</span></div>
+<div class="item"><span class="num">b.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">wholly</span></span> <span class="dd">(adv.) completely; fully</span></div>
+<div class="item"><span class="num">c.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">demonstrate</span></span> <span class="dd">(v.) to show clearly that something exists or is true; to prove something</span></div>
+<div class="item"><span class="num">d.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">analysis</span></span> <span class="dd">(n.) the careful examination of something</span></div>
+<div class="item"><span class="num">e.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">burn out</span></span> <span class="dd">(v. phr.) to become very tired through overwork</span></div>
+<div class="item"><span class="num">f.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">conduct</span></span> <span class="dd">(v.) to do, carry out, or organize something</span></div>
+<div class="item"><span class="num">g.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">associated with</span></span> <span class="dd">(adj. phr.) connected to; involved with</span></div>
+<div class="item"><span class="num">h.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">outcome</span></span> <span class="dd">(n.) a result or effect of an action or event</span></div>
+<div class="item"><span class="num">i.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">persuasive</span></span> <span class="dd">(adj.) able to make someone do or believe something</span></div>
+<div class="item"><span class="num">j.</span><span class="blank-ph line">&nbsp;<span class="ans-ph">somewhat</span></span> <span class="dd">(adv.) a little</span></div>
+</div>
+<div class="btnrow">
+<button class="revealbtn" data-group="p162" onclick="toggleAnswers(this,'ex162','p162')">Show Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 163</span></div>
+<div id="p163" class="page-anchor"></div>
+<div class="exblock" id="slide163a">
+<div class="barhead dark">Work with the Video</div>
+<h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Preview</span> Do you think it’s difficult to have a relationship with someone who has much more or much less money than you do? Why?</h3>
+<div class="figrow" style="align-items:flex-start;flex-wrap:nowrap;">
+<img class="fig" src="media/p163_brothers.jpg" alt="Two men, the brothers Ivan and David, talking in a wood-paneled room" style="max-width:640px;margin:0;">
+</div>
+<div id="ex163a" class="exwrap"><span class="model-ans">Sample answer: Yes, I think it can be difficult. People with very different amounts of money live very different lives, so they may not have much in common, and one of them may feel uncomfortable or jealous.</span></div>
+<div class="btnrow">
+<button class="revealbtn model" data-group="p163" onclick="toggleAnswers(this,'ex163a','p163')">Show Model Answers</button>
+</div></div>
+
+<div class="exblock" id="slide163v">
+<div class="vocab-subhead">Useful chunks from the video</div>
+<p class="vocab-subnote">These words and expressions are useful for understanding the video. Click any word to see its definition and an example.</p>
+<div class="vocabbox"><div class="vocabcols"><div><div><span class="wterm" onclick="openWordModal('estate-agent')">estate agent</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('barista')">barista</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('reunion')">reunion</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('hippie')">hippie</span> <span class="pos">(n.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('scruffy')">scruffy</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('let-someone-in')">let someone in</span> <span class="pos">(v. phr.)</span></div><div><span class="wterm" onclick="openWordModal('own')">own</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('glamorous')">glamorous</span> <span class="pos">(adj.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('art-exhibition')">art exhibition</span> <span class="pos">(n. phr.)</span></div><div><span class="wterm" onclick="openWordModal('seem-to-be')">seem to be</span> <span class="pos">(v. phr.)</span></div><div><span class="wterm" onclick="openWordModal('despite')">despite</span> <span class="pos">(prep.)</span></div></div></div></div>
+<p style="margin:0 0 6px;font-weight:700;">Unit Video &middot; two brothers</p>
+<video controls preload="metadata" id="video-163" src="media/L3-U7-1.mp4"></video>
+<div class="btnrow" style="justify-content:flex-start;"><button class="revealbtn script" data-group="p163" onclick="toggleScript(this,'script-video-163','p163')">Show Script</button></div>
+<div class="script-box" id="script-video-163">
+<p><span class="sp">Narrator:</span> Two brothers. They may be related but they couldn’t be more different. Ivan is a millionaire who is also a politician and a businessman. Ivan <span class="wterm" onclick="openWordModal('own')">owns</span> a number of big companies and has three houses. David, Ivan’s brother, lives a very different life. He lives in a van and has worked as an <span class="wterm" onclick="openWordModal('estate-agent')">estate agent</span>, a teacher, and a <span class="wterm" onclick="openWordModal('barista')">barista</span>. He has travelled in South America and India but now he’s doing some work as a builder. Because of their different lives, and different opinions, the brothers have argued a lot over the years. They haven’t spent more than a day together in over 25 years. Now, David is going to spend four days living with Ivan in London.</p>
+<p><span class="sp">David:</span> I must admit I’m quite anxious. I’m looking forward to it as well, but anxious.</p>
+<p><span class="sp">Ivan:</span> I don’t really know what to do? What do you talk about?</p>
+<p><span class="sp">Narrator:</span> Will Ivan and David enjoy being brothers again after all these years?</p>
+<p><span class="sp">Ivan:</span> Hello David.</p>
+<p><span class="sp">David:</span> Hello! Oh my goodness me!</p>
+<p><span class="sp">Producer:</span> Looks like a happy <span class="wterm" onclick="openWordModal('reunion')">reunion</span>, you two.</p>
+<p><span class="sp">Ivan:</span> David actually looks really well.</p>
+<p><span class="sp">David:</span> I’ve got me new . . .</p>
+<p><span class="sp">Ivan:</span> I was gonna say, is it a new jacket?</p>
+<p><span class="sp">Narrator:</span> Ivan and David are going to an event which Ivan has organized.</p>
+<p><span class="sp">Ivan:</span> I think it’s quite <span class="wterm" onclick="openWordModal('glamorous')">glamorous</span> having a <span class="wterm" onclick="openWordModal('hippie')">hippie</span> brother, to be honest. With his little beard and his <span class="wterm" onclick="openWordModal('scruffy')">scruffy</span> hair . . .</p>
+<p><span class="sp">David:</span> We used to have this much better relationship, when he was about 19 and I was about 18. Then he reached about 21, 22 and . . . he was super successful and I was going in the opposite direction, and that’s where it kind of, that’s where it kind of separated.</p>
+<p><span class="sp">Narrator:</span> Although the evening went well, Ivan and David don’t feel they’ve been able to connect as brothers. The following day, Ivan takes David to an <span class="wterm" onclick="openWordModal('art-exhibition')">art exhibition</span> which he thinks he will like. Finally, the brothers <span class="wterm" onclick="openWordModal('seem-to-be')">seem to be</span> enjoying themselves.</p>
+<p><span class="sp">Ivan:</span> David, you should make this . . . Well done, David.</p>
+<p><span class="sp">David:</span> Oh, look at that!</p>
+<p><span class="sp">Woman:</span> Well done!</p>
+<p><span class="sp">David:</span> Thanking you.</p>
+<p><span class="sp">Ivan:</span> Miss, we’ve done it!</p>
+<p><span class="sp">David:</span> I just feel as if we have been brothers for a little bit, he’s really kind of <span class="wterm" onclick="openWordModal('let-someone-in')">let me in</span> and I really appreciate that. I just feel as if we’ve had a little bit of fun tonight.</p>
+<p><span class="sp">Ivan:</span> I’ve had the best evening with David, I really do enjoy seeing him, and I feel . . . sort of . . . both love and also I’m proud of him.</p>
+<p><span class="sp">Narrator:</span> <span class="wterm" onclick="openWordModal('despite')">Despite</span> their differences, the brothers have found a way to have fun together.</p>
+</div>
+</div>
+
+<div class="exblock" id="slide163b">
+<h3 class="exline"><span class="exlabel">B. Categorize</span> Watch the video two or three times. Take notes in the first four rows of the chart.</h3>
+<div id="ex163b" class="exwrap">
+<table class="chart vchart">
+<tr><th style="width:24%;"></th><th>Ivan</th><th>David</th></tr>
+<tr><td>Income level/wealth</td><td><span class="model-ans">Millionaire</span></td><td><span class="model-ans">Homeless</span></td></tr>
+<tr><td>Job</td><td><span class="model-ans">Owns several businesses and is a politician</span></td><td><span class="model-ans">Works many different jobs</span></td></tr>
+<tr><td>Housing</td><td><span class="model-ans">Has three homes</span></td><td><span class="model-ans">Lives in a van</span></td></tr>
+<tr><td>Lifestyle</td><td><span class="model-ans">Wealthy lifestyle, with multiple homes</span></td><td><span class="model-ans">Travels; Ivan calls him a “hippie.”</span></td></tr>
+</table>
+</div>
+<div class="btnrow">
+<button class="revealbtn model" data-group="p163" onclick="toggleAnswers(this,'ex163b','p163')">Show Model Answers</button>
+</div></div>
+
+<div class="exblock" id="slide163c">
+<h3 class="exline"><span class="exlabel">C. Extend</span> Think about other ways that Ivan’s and David’s lives are different. Write your ideas in the chart. Who do you think is happier? Why?</h3>
+<div id="ex163c" class="exwrap">
+<table class="chart vchart">
+<tr><th style="width:24%;"></th><th>Ivan</th><th>David</th></tr>
+<tr><td>Your ideas</td><td><span class="model-ans">Has more security and comfort, but probably a busier, more stressful life.</span></td><td><span class="model-ans">Has very little money and no permanent home, but a lot of freedom and free time.</span></td></tr>
+</table>
+<p style="margin:8px 0 0;"><span class="model-ans">Sample answer: I think David may be happier because he has freedom and does not worry about owning things. But Ivan may be just as happy because he has security and a comfortable life.</span></p>
+</div>
+<div class="btnrow">
+<button class="revealbtn model" data-group="p163" onclick="toggleAnswers(this,'ex163c','p163')">Show Model Answers</button>
+</div></div>
+
+<div class="page-divider"><span>PAGE 164</span></div>
+<div id="p164" class="page-anchor"></div>
+<div class="exblock" id="slide164a">
+<h2 class="stitle" style="font-size:19px;"><span class="qicon">?</span>Say What You Think</h2>
+<h3 class="exline"><span class="exlabel">Synthesize</span> Think about Listening 1, Listening 2, and the unit video as you discuss the questions.</h3>
+<div id="ex164a" class="exwrap">
+<ol class="qlist">
+<li>What is the difference between sudden wealth and earning more money from a better job? Which would you prefer? Why?<br><span class="model-ans">Sample answer: Sudden wealth is immediate and happens only one time, while earning more money from a better job is long-term. I’d prefer earning more money because I wouldn’t have the emotional problems of sudden wealth, and I would still have money coming in the future.</span></li>
+<li>Who do you think is more responsible for <span class="wterm" onclick="openWordModal('poverty')">poverty</span>—the wealthy or the poor themselves? Why do you think so?<br><span class="model-ans">Sample answer: Some rich people make their own money, but many get their money from their parents. People who are born poor have more difficulty trying to have a better life. I think the rich should help the poor because they can.</span></li>
+<li>How does wealth, whether you earn it, get it from family, or receive it suddenly, separate people?<br><span class="model-ans">Sample answer: Others may feel jealous of the person who has wealth, or they might want the person to buy them things. People who get sudden wealth might move to a more expensive area or do different things with their time than they used to. This can separate people.</span></li>
+</ol>
+</div>
+<div class="btnrow">
+<button class="revealbtn model" data-group="p164" onclick="toggleAnswers(this,'ex164a','p164')">Show Model Answers</button>
+</div></div>
+
+<div class="exblock" id="slide164b">
+<div class="barhead">Vocabulary Skill <span class="sub">Idioms</span></div>
+<div class="tipbox" style="border-radius:0 0 6px 6px;">
+<p style="margin:0 0 8px;"><b>Idioms</b> are phrases that have a different meaning than the <span class="wterm" onclick="openWordModal('literal')">literal</span> meanings of the individual words. Look at these examples.</p>
+<div class="bracketbox"><p><b>Out of the blue,</b> Pauline found a plastic bottle.</p></div>
+<p style="margin:6px 0 10px;"><i>Out of the blue</i> means “unexpectedly.” For example, storms appearing in a clear blue sky are unexpected.</p>
+<div class="bracketbox"><p>Communicating with a new friend from another state <b>is a snap</b> these days, thanks to the Internet and email.</p></div>
+<p style="margin:6px 0 10px;"><i>To be a snap</i> means “to be really easy.” For example, making a <i>snapping</i> noise with your fingers is really easy.</p>
+<p style="margin:0;">Learning idioms is an important way to increase your vocabulary. English speakers use them often. As you become more familiar with idioms, you will be able to understand conversations, television programs, and radio broadcasts better.</p>
+</div>
+</div>
+
+<div class="exblock" id="slide164c">
+<h3 class="exline"><span class="exlabel">A. Identify</span> Work with a partner. Read the sentences. Then match each bold phrase with the correct definition on the next page.</h3>
+<div id="ex164c" class="exwrap">
+<div class="item"><span class="blank-ph line">&nbsp;<span class="ans-ph">e</span></span><span class="num">1.</span> I hope you have a great summer. <b>Drop me a line</b> sometime and tell me how you are doing.</div>
+<div class="item"><span class="blank-ph line">&nbsp;<span class="ans-ph">d</span></span><span class="num">2.</span> Mark seems very upset. I think he has something he needs to <b>get off his chest</b>.</div>
+<div class="item"><span class="blank-ph line">&nbsp;<span class="ans-ph">b</span></span><span class="num">3.</span> <b>Off the top of my head</b>, I don’t have any ideas about what we should do.</div>
+<div class="item"><span class="blank-ph line">&nbsp;<span class="ans-ph">c</span></span><span class="num">4.</span> Sometimes I can’t <b>hold my tongue</b>. I always want to say what I’m feeling.</div>
+<div class="item"><span class="blank-ph line">&nbsp;<span class="ans-ph">a</span></span><span class="num">5.</span> I’m <b>all ears</b>. How did your conversation with Professor Elliot go? I want to hear every detail!</div>
+</div>
+<div class="page-divider"><span>PAGE 165</span></div>
+<div id="p165" class="page-anchor"></div>
+<ul class="deflist">
+<li><b>a.</b> listening carefully</li>
+<li><b>b.</b> without thinking first</li>
+<li><b>c.</b> to keep quiet; not to say anything</li>
+<li><b>d.</b> to talk about a problem</li>
+<li><b>e.</b> to write someone a short letter or email</li>
+</ul>
+<div class="btnrow">
+<button class="revealbtn" data-group="p164" onclick="toggleAnswers(this,'ex164c','p164')">Show Answers</button>
+</div></div>
+
+<div class="exblock" id="slide165b">
+<div class="withside">
+<div class="main">
+<h3 class="exline" style="margin-top:0;"><span class="exlabel">B. Apply</span> Complete the conversations with the idioms from Activity A. Then practice the conversations with a partner.</h3>
+<div id="ex165b" class="exwrap conv">
+<ol class="qlist">
+<li><b>A:</b> I have to do a report. Where can I find out about languages that are dying out?<br>
+<b>B:</b> Hmm. I don’t know <span class="blank-ph blank">&nbsp;<span class="ans-ph">off the top of my head</span></span>, but we can look online.</li>
+<li><b>A:</b> I can’t <span class="blank-ph blank">&nbsp;<span class="ans-ph">hold my tongue</span></span> anymore. I just have to say something.<br>
+<b>B:</b> That’s probably not a good idea. I think you should keep quiet for a while.</li>
+<li><b>A:</b> I can’t wait for my vacation. I’ve never been to Australia.<br>
+<b>B:</b> Oh, you’ll have a great time. <span class="blank-ph blank">&nbsp;<span class="ans-ph">Drop me a line</span></span> when you can, so I know how your trip is going.</li>
+<li><b>A:</b> I have something really interesting to tell you.<br>
+<b>B:</b> What is it? I’m <span class="blank-ph blank">&nbsp;<span class="ans-ph">all ears</span></span>.</li>
+<li><b>A:</b> Listen, I’ve got something I’ve got to <span class="blank-ph blank">&nbsp;<span class="ans-ph">get off my chest</span></span>. I’m really upset about it.<br>
+<b>B:</b> What is it? Tell me what’s wrong.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="btnrow">
+<button class="revealbtn" data-group="p165" onclick="toggleAnswers(this,'ex165b','p165')">Show Answers</button>
+</div></div>
+
+</div>
+
+<!-- Word popup modal -->
+<div class="modal-backdrop" id="wordModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('wordModal')">&times;</button>
+    <button class="simplifybtn" id="wm-simplify-btn" onclick="toggleSimple()">Show simplified definition</button>
+    <h3 id="wm-word"></h3>
+    <div class="mpos-row">
+      <span class="mpos" id="wm-pos"></span>
+      <span class="mipa" id="wm-ipa"></span>
+    </div>
+    <div class="mdef" id="wm-def"></div>
+    <div id="wm-examples"></div>
+    <div style="margin:14px 4px 0;">
+      <a id="wm-cambridge" class="cambridgelink" href="#" target="_blank" rel="noopener">Look up definition &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<!-- Vocab list modal -->
+<div class="modal-backdrop" id="vocabListModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('vocabListModal')">&times;</button>
+    <h3 style="font-size:20px;display:block;">Unit 7 Vocabulary (pp. 150&ndash;165)</h3>
+    <div id="vocabGroups"></div>
+  </div>
+</div>
+
+<!-- Answer-lock modal -->
+<div class="modal-backdrop" id="lockModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('lockModal')">&times;</button>
+    <h3 id="lockTitle">&#128274; Answers locked</h3>
+    <p class="lock-sub">Enter the class code for this page to see the answers.</p>
+    <div id="lockRow">
+      <input type="password" id="lockInput" placeholder="class code" autocomplete="off">
+      <button type="button" id="lockGo">Unlock</button>
+    </div>
+    <p id="lockMsg"></p>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   WORD DEFINITIONS
+   ===================================================================== */
+const WORD_DEFS = {
+/* ---------- Listening 1 Target Vocabulary (p. 152) ---------- */
+"acquire":{group:"Listening 1 Target Vocabulary",ipa:"/əˈkwaɪər/",pos:"(v.)",def:"If you acquire something, you get it, for example by buying it, earning it, or being given it.",simple:"To get something.",examples:[
+ "She acquired a large collection of stamps over the years.",
+ "The company wants to acquire two smaller businesses.",
+ "From the listening: &ldquo;People who <b>acquire</b> a sudden fortune, whether they earn it or are given it, experience a lot of stress.&rdquo;"]},
+"circumstances":{group:"Listening 1 Target Vocabulary",ipa:"/ˈsɜrkəmˌstænsəz/",pos:"(n.)",def:"The circumstances of a situation are the facts, conditions, and events that affect it.",simple:"The conditions and facts around a situation.",examples:[
+ "Under normal circumstances, the bus comes every ten minutes.",
+ "Her circumstances changed when she lost her job.",
+ "From the listening: &ldquo;It&rsquo;s the dramatic change in <b>circumstances</b> that causes the problems.&rdquo;"]},
+"complicated":{group:"Listening 1 Target Vocabulary",ipa:"/ˈkɑmplɪˌkeɪtɪd/",pos:"(adj.)",def:"Something that is complicated has many parts and is difficult to understand or deal with.",simple:"Hard to understand because it has many parts.",examples:[
+ "The rules of the game are too complicated to explain quickly.",
+ "It's a complicated situation, and there's no easy answer.",
+ "From the listening: &ldquo;If someone dies and leaves you a fortune, the relationship you had with that person can make things more <b>complicated</b>.&rdquo;"]},
+"destructive":{group:"Listening 1 Target Vocabulary",ipa:"/dɪˈstrʌktɪv/",pos:"(adj.)",def:"Something that is destructive causes great damage or harm.",simple:"Causing damage or harm.",examples:[
+ "The storm was the most destructive in ten years.",
+ "Anger can be destructive to friendships.",
+ "From the listening: &ldquo;It&rsquo;s easy to forget that a large quantity of money can have several <b>destructive</b> effects on our lives.&rdquo;"]},
+"dramatic":{group:"Listening 1 Target Vocabulary",ipa:"/drəˈmætɪk/",pos:"(adj.)",def:"A dramatic change or event is sudden, very noticeable, and often surprising.",simple:"Sudden and very noticeable.",examples:[
+ "There was a dramatic drop in temperature overnight.",
+ "She made a dramatic improvement in her English.",
+ "From the listening: &ldquo;It&rsquo;s the <b>dramatic</b> change in circumstances that causes the problems.&rdquo;"]},
+"get-used-to":{group:"Listening 1 Target Vocabulary",ipa:"/gɛt ˈjust tu/",pos:"(phr.)",def:"If you get used to something, you become familiar with it, so that it no longer seems strange or difficult.",simple:"To become familiar with something new.",examples:[
+ "It took me a month to get used to the cold weather.",
+ "She's still getting used to her new job.",
+ "From the listening: &ldquo;The problem is that our brains <b>get used to</b> positive experiences.&rdquo;"]},
+"immediate":{group:"Listening 1 Target Vocabulary",ipa:"/ɪˈmidiət/",pos:"(adj.)",def:"An immediate result or action happens at once, without any delay.",simple:"Happening right away.",examples:[
+ "The medicine had an immediate effect.",
+ "We need an immediate answer.",
+ "From the listening: &ldquo;If you give someone money, there will be an <b>immediate</b> effect on his brain.&rdquo;"]},
+"pleasure":{group:"Listening 1 Target Vocabulary",ipa:"/ˈplɛʒər/",pos:"(n.)",def:"Pleasure is a feeling of happiness, enjoyment, or satisfaction.",simple:"A feeling of enjoyment or happiness.",examples:[
+ "She reads for pleasure every evening.",
+ "It gave him great pleasure to see his family again.",
+ "From the listening: &ldquo;But that <b>pleasure</b> goes away quickly.&rdquo;"]},
+"wear-off":{group:"Listening 1 Target Vocabulary",ipa:"/wɛr ɔf/",pos:"(v. phr.)",def:"If a feeling or effect wears off, it gradually becomes weaker and then disappears.",simple:"To slowly fade away and stop.",examples:[
+ "The excitement of the new phone wore off after a week.",
+ "The medicine will wear off in a few hours.",
+ "From the listening: &ldquo;Then that feeling <b>wears off</b>.&rdquo;"]},
+
+/* ---------- Listening 2 Target Vocabulary (p. 159) ---------- */
+"analysis":{group:"Listening 2 Target Vocabulary",ipa:"/əˈnælɪsɪs/",pos:"(n.)",def:"An analysis is a careful examination of something in order to understand it or explain it.",simple:"A careful study of something.",examples:[
+ "The analysis showed a clear pattern in the data.",
+ "She wrote an analysis of the company's sales.",
+ "From the listening: &ldquo;...two other researchers and I conducted an <b>analysis</b> of 225 studies of happiness.&rdquo;"]},
+"associated-with":{group:"Listening 2 Target Vocabulary",ipa:"/əˈsoʊʃiˌeɪtɪd wɪð/",pos:"(adj. phr.)",def:"If one thing is associated with another, the two are connected in some way.",simple:"Connected to or linked with something.",examples:[
+ "Smoking is associated with many health problems.",
+ "Summer is associated with long days and warm weather.",
+ "From the listening: &ldquo;...the income that a job provides is also <b>associated with</b> happiness.&rdquo;"]},
+"burn-out":{group:"Listening 2 Target Vocabulary",ipa:"/bɜrn aʊt/",pos:"(v. phr.)",def:"If you burn out, you become extremely tired and unable to continue, usually because you have worked too hard for too long.",simple:"To become very tired from working too much.",examples:[
+ "Doctors who work long shifts can burn out quickly.",
+ "I'm afraid I'll burn out if I keep working this hard.",
+ "From the listening: &ldquo;And they are less likely to take sick days, to quit, or to <b>burn out</b>.&rdquo;"]},
+"conduct":{group:"Listening 2 Target Vocabulary",ipa:"/kənˈdʌkt/",pos:"(v.)",def:"If you conduct a study, test, or survey, you organize it and carry it out.",simple:"To do or carry out something, such as a study.",examples:[
+ "Scientists conducted a survey of 1,000 workers.",
+ "The police are conducting an investigation.",
+ "From the listening: &ldquo;...two other researchers and I <b>conducted</b> an analysis of 225 studies of happiness.&rdquo;"]},
+"demonstrate":{group:"Listening 2 Target Vocabulary",ipa:"/ˈdɛmənˌstreɪt/",pos:"(v.)",def:"To demonstrate something is to show clearly that it exists or is true.",simple:"To show clearly that something is true.",examples:[
+ "The experiment demonstrates how plants grow toward light.",
+ "She demonstrated her skills during the interview.",
+ "From the listening: &ldquo;The evidence, for example, <b>demonstrates</b> that people who have jobs with independence and some variety...are significantly happier than those who don&rsquo;t.&rdquo;"]},
+"independence":{group:"Listening 2 Target Vocabulary",ipa:"/ˌɪndɪˈpɛndəns/",pos:"(n.)",def:"Independence is the state of being free and not controlled by another person or by other people.",simple:"Being free and not controlled by others.",examples:[
+ "Learning to drive gave her a feeling of independence.",
+ "The country gained its independence in 1960.",
+ "From the listening: &ldquo;...people who have jobs with <b>independence</b> and some variety...&rdquo;"]},
+"outcome":{group:"Listening 2 Target Vocabulary",ipa:"/ˈaʊtˌkʌm/",pos:"(n.)",def:"The outcome of an action or event is the result or effect of it.",simple:"A result.",examples:[
+ "We're waiting for the outcome of the election.",
+ "The outcome of the meeting surprised everyone.",
+ "From the listening: &ldquo;The most persuasive data regarding the effects of happiness on positive work <b>outcomes</b>...&rdquo;"]},
+"persuasive":{group:"Listening 2 Target Vocabulary",ipa:"/pərˈsweɪsɪv/",pos:"(adj.)",def:"Someone or something that is persuasive is able to make people do or believe something.",simple:"Good at making people agree or believe.",examples:[
+ "She gave a persuasive speech and won many votes.",
+ "The ad was so persuasive that I bought the product.",
+ "From the listening: &ldquo;The most <b>persuasive</b> data regarding the effects of happiness on positive work outcomes...&rdquo;"]},
+"somewhat":{group:"Listening 2 Target Vocabulary",ipa:"/ˈsʌmˌwʌt/",pos:"(adv.)",def:"Somewhat means to a limited degree; a little.",simple:"A little; to some degree.",examples:[
+ "I was somewhat surprised by the news.",
+ "The test was somewhat harder than I expected.",
+ "From the listening: &ldquo;...not only does greater wealth make people <b>somewhat</b> happy...&rdquo;"]},
+"wholly":{group:"Listening 2 Target Vocabulary",ipa:"/ˈhoʊli/",pos:"(adv.)",def:"Wholly means completely or entirely.",simple:"Completely.",examples:[
+ "I wholly agree with you.",
+ "The accident was not wholly his fault.",
+ "From the listening: &ldquo;I <b>wholly</b> expected to discover that social relationships...would be both causes and consequences of being happy.&rdquo;"]},
+
+/* ---------- Useful Chunks from the Listening ---------- */
+"pay-off":{group:"Useful Chunks from the Listening",ipa:"/peɪ ɔf/",pos:"(v. phr.)",def:"If you pay off a debt, you finish paying all the money that you owe.",simple:"To pay back all the money you owe.",examples:[
+ "He worked two jobs to pay off his student loans.",
+ "We finally paid off the car.",
+ "From the text: &ldquo;I <b>paid off</b> all of my credit card debt.&rdquo;"]},
+"get-along":{group:"Useful Chunks from the Listening",ipa:"/gɛt əˈlɔŋ/",pos:"(v. phr.)",def:"If two people get along, they have a friendly relationship and like each other.",simple:"To have a good, friendly relationship.",examples:[
+ "My brother and I get along well.",
+ "They didn't get along, so they rarely spoke.",
+ "From the listening: &ldquo;If you didn&rsquo;t <b>get along</b>, you may feel uncomfortable.&rdquo;"]},
+"spending-spree":{group:"Useful Chunks from the Listening",ipa:"/ˈspɛndɪŋ spri/",pos:"(n. phr.)",def:"A spending spree is a short period of time when you spend a lot of money, often on things you do not need.",simple:"A short time of buying lots of things.",examples:[
+ "After getting her bonus, she went on a shopping spending spree.",
+ "He went on a spending spree and bought three jackets.",
+ "From the text: &ldquo;They didn&rsquo;t go on a <b>spending spree</b>.&rdquo;"]},
+"take-sick-days":{group:"Useful Chunks from the Listening",ipa:"/teɪk sɪk deɪz/",pos:"(v. phr.)",def:"If you take sick days, you stay away from work because you are ill.",simple:"To miss work because you are sick.",examples:[
+ "She rarely takes sick days.",
+ "Many employees get five paid sick days a year.",
+ "From the listening: &ldquo;And they are less likely to <b>take sick days</b>, to quit, or to burn out.&rdquo;"]},
+
+/* ---------- Additional Vocabulary (footnoted words in the audio scripts) ---------- */
+"fortune":{group:"Additional Vocabulary",ipa:"/ˈfɔrtʃən/",pos:"(n.)",def:"A fortune is a very large amount of money.",simple:"A very large amount of money.",examples:[
+ "She made a fortune selling her software company.",
+ "That watch must have cost a fortune.",
+ "From the text: &ldquo;People who acquire a sudden <b>fortune</b> . . . experience a lot of stress.&rdquo;"]},
+"handle":{group:"Additional Vocabulary",ipa:"/ˈhændəl/",pos:"(v.)",def:"If you handle a problem, a situation, or a feeling, you deal with it or control it.",simple:"To deal with or control something.",examples:[
+ "She handled the stress very well.",
+ "Can you handle this by yourself?",
+ "From the listening: &ldquo;Who would believe that an enormous amount of cash would be hard to <b>handle</b>?&rdquo;"]},
+"shame":{group:"Additional Vocabulary",ipa:"/ʃeɪm/",pos:"(n.)",def:"Shame is the strong, uncomfortable feeling of embarrassment or worthlessness you have when you think you have done something wrong.",simple:"A bad feeling of embarrassment about something you did.",examples:[
+ "He felt shame about lying to his friends.",
+ "She couldn't hide her shame.",
+ "From the listening: &ldquo;...many negative emotions, such as fear, <b>shame</b>, guilt, and anxiety.&rdquo;"]},
+"guilt":{group:"Additional Vocabulary",ipa:"/gɪlt/",pos:"(n.)",def:"Guilt is the unhappy feeling you have when you know you have done something wrong.",simple:"A bad feeling because you did something wrong.",examples:[
+ "She felt guilt after forgetting her friend's birthday.",
+ "He was full of guilt about leaving early.",
+ "From the listening: &ldquo;If you never visited her, you may feel <b>guilt</b>.&rdquo;"]},
+"contribute":{group:"Additional Vocabulary",ipa:"/kənˈtrɪbjut/",pos:"(v.)",def:"If something contributes to a situation or event, it is one of the causes of it.",simple:"To be one of the causes of something.",examples:[
+ "Lack of sleep contributes to many health problems.",
+ "Pollution contributes to climate change.",
+ "From the listening: &ldquo;How you get the money can also <b>contribute</b> to negative feelings.&rdquo;"]},
+"shelter":{group:"Additional Vocabulary",ipa:"/ˈʃɛltər/",pos:"(n.)",def:"Shelter is protection from danger or bad weather; it can also be a place that gives this protection.",simple:"A safe place to live or stay; protection.",examples:[
+ "The hikers found shelter from the rain under a rock.",
+ "Food, water, and shelter are basic needs.",
+ "From the listening: &ldquo;...it provides you with food and <b>shelter</b>.&rdquo;"]},
+"experimental":{group:"Additional Vocabulary",ipa:"/ɪkˌspɛrəˈmɛntəl/",pos:"(adj.)",def:"Experimental means connected with experiments, or using new ideas and methods that have not been tried before.",simple:"Connected with experiments or new ideas.",examples:[
+ "The school is trying an experimental teaching method.",
+ "She studies experimental psychology.",
+ "From the listening: &ldquo;...Sonja Lyubomirsky, an <b>experimental</b> social psychologist who has been studying the causes of happiness for almost 20 years.&rdquo;"]},
+"productivity":{group:"Additional Vocabulary",ipa:"/ˌproʊdʌkˈtɪvəti/",pos:"(n.)",def:"Productivity is the rate at which a worker, a company, or a country produces goods or gets work done.",simple:"How much work a person or company gets done.",examples:[
+ "The new software improved our productivity.",
+ "Productivity goes down when people are tired.",
+ "From the listening: &ldquo;...people who have jobs with independence and some variety&mdash;and who show creativity and <b>productivity</b>&mdash;are significantly happier than those who don&rsquo;t.&rdquo;"]},
+/* ---------- added on request (p. 153 A script) ---------- */
+"as-long-as":{group:"Useful Chunks from the Listening",ipa:"/æz lɔŋ æz/",pos:"(conj. phr.)",def:"You use ‘as long as’ to say that something will happen or is true only if a particular condition is met.",simple:"If; only if.",examples:["You can borrow my car as long as you bring it back tonight.","I don't mind where we eat, as long as the food is good.","From the listening: &ldquo;Me, I don&rsquo;t really care where the money comes from, <b>as long as</b> it comes...&rdquo;"]},
+"enormous":{group:"Additional Vocabulary",ipa:"/ɪˈnɔrməs/",pos:"(adj.)",def:"Something that is enormous is extremely large in size, amount, or degree.",simple:"Extremely big.",examples:["They live in an enormous house by the sea.","Winning the prize was an enormous surprise.","From the listening: &ldquo;Who would believe that an <b>enormous</b> amount of cash would be hard to handle?&rdquo;"]},
+"sudden":{group:"Additional Vocabulary",ipa:"/ˈsʌdn/",pos:"(adj.)",def:"A sudden event happens quickly and unexpectedly.",simple:"Happening quickly and without warning.",examples:["There was a sudden noise outside the window.","His sudden decision to quit surprised everyone.","From the listening: &ldquo;...people who acquire a <b>sudden</b> fortune, whether they earn it or are given it, experience a lot of stress.&rdquo;"]},
+"effect":{group:"Additional Vocabulary",ipa:"/ɪˈfɛkt/",pos:"(n.)",def:"An effect is a change that is caused by something; a result.",simple:"A change or result caused by something.",examples:["The medicine had a strong effect on her.","Lack of sleep has a bad effect on your health.","Tip: <b>effect</b> is usually a noun; <b>affect</b> is usually a verb.","From the listening: &ldquo;...a large quantity of money can have several destructive <b>effects</b> on our lives.&rdquo;"]},
+"affect":{group:"Additional Vocabulary",ipa:"/əˈfɛkt/",pos:"(v.)",def:"If something affects a person or thing, it influences them or causes them to change.",simple:"To influence or change something.",examples:["The weather affects my mood.","Stress can affect your sleep.","Tip: <b>affect</b> is usually a verb; <b>effect</b> is usually a noun.","From the listening: &ldquo;First, it <b>affects</b> how our brains work, at least for a while.&rdquo;"]},
+"respond":{group:"Additional Vocabulary",ipa:"/rɪˈspɑnd/",pos:"(v.)",def:"If you respond to something, you react to it by saying or doing something.",simple:"To react to something.",examples:["She didn't respond to my email.","Dogs respond to their names.","From the listening: &ldquo;...similar to the way his brain would <b>respond</b> to food or medication.&rdquo;"]},
+"similarly":{group:"Additional Vocabulary",ipa:"/ˈsɪməlɚli/",pos:"(adv.)",def:"You use ‘similarly’ to say that something is like, or is true in the same way as, something you have just mentioned.",simple:"In the same way.",examples:["Cats are popular pets. Similarly, many people keep dogs.","Eating well helps your health. Similarly, exercise matters.","From the listening: &ldquo;<b>Similarly</b>, people think they will enjoy something they buy much longer than they actually do.&rdquo;"]},
+"financial-picture":{group:"Useful Chunks from the Listening",ipa:"/faɪˈnænʃəl ˈpɪktʃɚ/",pos:"(n. phr.)",def:"Your financial picture is the overall state of your money situation, including how much you earn, own, and owe.",simple:"How you are doing with money overall.",examples:["Our financial picture improved after she got a new job.","The bank asked about my financial picture before the loan.","From the listening: &ldquo;...a sudden change in your <b>financial picture</b> can make you feel alone.&rdquo;"]},
+"lead-to":{group:"Useful Chunks from the Listening",ipa:"/lid tu/",pos:"(v. phr.)",def:"If one thing leads to another, it causes it or results in it.",simple:"To cause something to happen.",examples:["Too little sleep can lead to mistakes.","The argument led to a big fight.","From the listening: &ldquo;These feelings can <b>lead to</b> making bad decisions.&rdquo;"]},
+/* ---------- added on request (pp. 151-165) ---------- */
+"antique":{group:"Additional Vocabulary",ipa:"/ænˈtik/",pos:"(n.)",def:"An antique is an old object, such as furniture or jewelry, that is valuable because of its age.",simple:"An old object that is valuable.",examples:["She bought an antique clock at the market.","They sell antiques in that little shop.","From the text: &ldquo;...he got it when he sold an <b>antique</b> vase from his attic.&rdquo;"]},
+"last":{group:"Additional Vocabulary",ipa:"/læst/",pos:"(v.)",def:"If something lasts, it continues to exist or happen for a period of time.",simple:"To continue for a period of time.",examples:["The meeting lasted two hours.","Their good mood didn't last long.","From the text: &ldquo;...improvement did not <b>last</b> long.&rdquo;"]},
+"significant":{group:"Additional Vocabulary",ipa:"/sɪɡˈnɪfɪkənt/",pos:"(adj.)",def:"Significant means large or important enough to be noticed or to have an effect.",simple:"Large or important.",examples:["There was a significant change in her health.","The two cities have some significant differences.","From the text: &ldquo;He started to change his life in <b>significant</b> ways.&rdquo;"]},
+"a-lot-of":{group:"Useful Chunks from the Listening",ipa:"/ə lɑt əv/",pos:"(det. phr.)",def:"A lot of means a large number or amount of something.",simple:"Many or much.",examples:["She has a lot of friends.","It takes a lot of time to learn a language.","From the text: &ldquo;...experience <b>a lot of</b> stress.&rdquo;"]},
+"breed":{group:"Additional Vocabulary",ipa:"/brid/",pos:"(v.)",def:"If something breeds a particular thing, it causes that thing to develop or increase.",simple:"To cause something to grow or develop.",examples:["Poor living conditions can breed disease.","Success breeds confidence.","From the title: &ldquo;Happiness <b>Breeds</b> Success . . . and Money!&rdquo;"]},
+"psychologist":{group:"Additional Vocabulary",ipa:"/saɪˈkɑlədʒɪst/",pos:"(n.)",def:"A psychologist is a person who studies the mind and how people think, feel, and behave.",simple:"A scientist who studies the mind and behavior.",examples:["The school psychologist talked with the students.","A psychologist studied how music affects mood.","From the text: &ldquo;...Sonja Lyubomirsky, a <b>psychologist</b> who does research on happiness.&rdquo;"]},
+"gather":{group:"Additional Vocabulary",ipa:"/ˈɡæðɚ/",pos:"(v.)",def:"If you gather information, you collect it from different places or sources.",simple:"To collect things or information.",examples:["Reporters gather facts before they write a story.","She gathered her books and left the room.","From the text: &ldquo;As you listen to the interview, <b>gather</b> information and ideas about money and happiness.&rdquo;"]},
+"influence":{group:"Additional Vocabulary",ipa:"/ˈɪnfluəns/",pos:"(v.)",def:"To influence someone or something is to affect how they think, behave, or develop.",simple:"To change or affect someone or something.",examples:["Friends can influence the choices you make.","The weather influences my mood.","From the text: &ldquo;How did Lyubomirsky&rsquo;s research <b>influence</b> her ideas about happiness?&rdquo;"]},
+"colleague":{group:"Additional Vocabulary",ipa:"/ˈkɑliɡ/",pos:"(n.)",def:"A colleague is a person you work with, especially in a professional job.",simple:"A person you work with.",examples:["I had lunch with a colleague.","Her colleagues gave her a gift when she retired.","From the listening: &ldquo;...it provides us with close <b>colleagues</b>, friends, and even marriage partners.&rdquo;"]},
+"satisfaction":{group:"Additional Vocabulary",ipa:"/ˌsætɪsˈfækʃən/",pos:"(n.)",def:"Satisfaction is the pleasant feeling you get when you have done something well or got what you wanted.",simple:"A good feeling when you get what you want or need.",examples:["She felt great satisfaction after finishing the marathon.","Customer satisfaction is important to the company.","From the text: &ldquo;Happiness, job <b>satisfaction</b>, and income influence each other in a positive way.&rdquo;"]},
+"evaluate":{group:"Additional Vocabulary",ipa:"/ɪˈvæljuˌeɪt/",pos:"(v.)",def:"If you evaluate something, you carefully judge how good, useful, or important it is.",simple:"To judge how good something is.",examples:["Teachers evaluate students' work every week.","We need to evaluate the plan before we start.","From the text: &ldquo;...you need to <b>evaluate</b> your choices using a variety of factors...&rdquo;"]},
+"a-variety-of":{group:"Useful Chunks from the Listening",ipa:"/ə vəˈraɪəti əv/",pos:"(det. phr.)",def:"A variety of things is a number of different kinds of things.",simple:"Many different kinds of something.",examples:["The café serves a variety of teas.","She has a variety of hobbies.","From the text: &ldquo;...using <b>a variety of</b> factors, including your own knowledge and experience.&rdquo;"]},
+"preference":{group:"Additional Vocabulary",ipa:"/ˈprɛfərəns/",pos:"(n.)",def:"If you have a preference for something, you like it more than something else.",simple:"Liking one thing more than another.",examples:["Do you have a preference for tea or coffee?","My preference is to travel by train.","From the text: &ldquo;...when you make a choice or indicate a <b>preference</b>, you will have to explain why.&rdquo;"]},
+"poverty":{group:"Additional Vocabulary",ipa:"/ˈpɑvɚti/",pos:"(n.)",def:"Poverty is the condition of being extremely poor.",simple:"Having very little money.",examples:["Many families in the region live in poverty.","The charity works to end poverty.","From the text: &ldquo;Who do you think is more responsible for <b>poverty</b>&mdash;the wealthy or the poor themselves?&rdquo;"]},
+"literal":{group:"Additional Vocabulary",ipa:"/ˈlɪtərəl/",pos:"(adj.)",def:"The literal meaning of a word or phrase is its basic, exact meaning, not an imaginary or figurative one.",simple:"Exact; the basic meaning of the words.",examples:["The literal meaning of &lsquo;break a leg&rsquo; is to hurt your leg, but people say it to mean &lsquo;good luck.&rsquo;","Don't take it literally; he was joking.","From the text: &ldquo;Idioms are phrases that have a different meaning than the <b>literal</b> meanings of the individual words.&rdquo;"]},
+/* ---------- added on request (p. 163 video) ---------- */
+"estate-agent":{group:"Video Vocabulary",ipa:"/ɪˈsteɪt ˌeɪdʒənt/",pos:"(n.)",def:"An estate agent is a person whose job is to sell houses and land for people.",simple:"A person who sells houses for other people.",examples:["We talked to an estate agent about selling our flat.","The estate agent showed us three houses.","In American English, this job is usually called a real estate agent.","From the video: &ldquo;He lives in a van and has worked as an <b>estate agent</b>, a teacher, and a barista.&rdquo;"]},
+"barista":{group:"Video Vocabulary",ipa:"/bəˈristə/",pos:"(n.)",def:"A barista is a person who works in a coffee bar, making and serving coffee.",simple:"A person who makes coffee in a coffee shop.",examples:["The barista made me a large cappuccino.","She works as a barista at a café near the station.","From the video: &ldquo;He lives in a van and has worked as an estate agent, a teacher, and a <b>barista</b>.&rdquo;"]},
+"reunion":{group:"Video Vocabulary",ipa:"/riˈjunjən/",pos:"(n.)",def:"A reunion is a meeting of people who have not seen each other for a long time; a coming together again after a separation.",simple:"A meeting of people who have been apart for a long time.",examples:["The whole family came to the reunion.","We had a happy reunion at the airport.","From the video: &ldquo;Looks like a happy <b>reunion</b>, you two.&rdquo;"]},
+"hippie":{group:"Video Vocabulary",ipa:"/ˈhɪpi/",pos:"(n.)",def:"A hippie is a person who rejects the way most people live, often with long hair and relaxed, unusual clothes.",simple:"A person who lives in an unusual, relaxed way.",examples:["My uncle was a hippie in the 1960s.","The hippie wore a colorful shirt and sandals.","From the video: &ldquo;I think it&rsquo;s quite glamorous having a <b>hippie</b> brother, to be honest.&rdquo;"]},
+"scruffy":{group:"Video Vocabulary",ipa:"/ˈskrʌfi/",pos:"(adj.)",def:"Someone or something that is scruffy is dirty and messy.",simple:"Dirty and messy.",examples:["He looked scruffy in his old jacket and torn jeans.","The scruffy little dog ran down the street.","From the video: &ldquo;With his little beard and his <b>scruffy</b> hair...&rdquo;"]},
+"let-someone-in":{group:"Video Vocabulary",ipa:"/lɛt ˈsʌmwʌn ɪn/",pos:"(v. phr.)",def:"If you let someone in, you allow them to get close to you and share your feelings.",simple:"To allow someone to get close to you.",examples:["It took her a long time to let anyone in after her divorce.","He is shy and doesn't let people in easily.","From the video: &ldquo;...he&rsquo;s really kind of <b>let me in</b> and I really appreciate that.&rdquo;"]},
+"own":{group:"Useful Chunks from the Video",ipa:"/oʊn/",pos:"(v.)",def:"If you own something, it belongs to you.",simple:"To have something that is yours.",examples:["She owns two restaurants in the city.","Do you own a car?","From the video: &ldquo;Ivan <b>owns</b> a number of big companies and has three houses.&rdquo;"]},
+"glamorous":{group:"Useful Chunks from the Video",ipa:"/ˈɡlæmərəs/",pos:"(adj.)",def:"Someone or something that is glamorous is attractive and exciting, often in a way that seems rich or fashionable.",simple:"Exciting and attractive, often connected with money or fame.",examples:["She led a glamorous life as a film star.","They went to a glamorous party at a fancy hotel.","From the video: &ldquo;I think it&rsquo;s quite <b>glamorous</b> having a hippie brother, to be honest.&rdquo;"]},
+"art-exhibition":{group:"Useful Chunks from the Video",ipa:"/ɑrt ˌɛksɪˈbɪʃən/",pos:"(n. phr.)",def:"An art exhibition is a public show where paintings, sculptures, or other works of art are displayed.",simple:"A show of paintings or other art.",examples:["We visited an art exhibition on Saturday.","Her photographs will be in an art exhibition next month.","From the video: &ldquo;...Ivan takes David to an <b>art exhibition</b> which he thinks he will like.&rdquo;"]},
+"seem-to-be":{group:"Useful Chunks from the Video",ipa:"/sim tu bi/",pos:"(v. phr.)",def:"If someone or something seems to be a certain way, they appear that way, although you may not be completely sure.",simple:"To appear to be something.",examples:["She seems to be happy in her new job.","The store seems to be closed today.","From the video: &ldquo;Finally, the brothers <b>seem to be</b> enjoying themselves.&rdquo;"]},
+"despite":{group:"Useful Chunks from the Video",ipa:"/dɪˈspaɪt/",pos:"(prep.)",def:"You use ‘despite’ to say that something happens or is true although something else might have prevented it.",simple:"Even though; in spite of.",examples:["Despite the rain, we had a great picnic.","He went to work despite feeling sick.","From the video: &ldquo;<b>Despite</b> their differences, the brothers have found a way to have fun together.&rdquo;"]},
+/* ---------- added on request (p. 159 A) ---------- */
+"obvious":{group:"Additional Vocabulary",ipa:"/ˈɑbviəs/",pos:"(adj.)",def:"Something that is obvious is easy to see or understand; it is clear to everyone.",simple:"Easy to see or understand.",examples:["It was obvious that she was tired.","The answer seems obvious now.","From the listening: &ldquo;Now, Sonja, let me ask you the <b>obvious</b> question first...&rdquo;"]},
+"impact":{group:"Additional Vocabulary",ipa:"/ˈɪmpækt/",pos:"(n.)",def:"The impact of something is the strong effect it has on a person, thing, or situation.",simple:"A strong effect.",examples:["The new law had a big impact on small businesses.","Social media has a large impact on young people.","From the listening: &ldquo;...money has more of an <b>impact</b> when we don&rsquo;t have very much.&rdquo;"]},
+"a-sense-of-identity":{group:"Useful Chunks from the Listening",ipa:"/ə sɛns əv aɪˈdɛntəti/",pos:"(n. phr.)",def:"A sense of identity is the feeling of knowing who you are and what makes you the person you are.",simple:"A feeling of knowing who you are.",examples:["Belonging to a team gave him a sense of identity.","Language gives many people a sense of identity.","From the listening: &ldquo;Because work provides us <b>a sense of identity</b>, structure to our days, and important goals in life.&rdquo;"]},
+"reveal":{group:"Additional Vocabulary",ipa:"/rɪˈvil/",pos:"(v.)",def:"To reveal something is to show it or make it known, especially something that was hidden or unknown.",simple:"To show or make something known.",examples:["The study revealed a surprising result.","She refused to reveal her secret.","From the listening: &ldquo;Studies <b>reveal</b> that the relationship between happiness and work goes both ways.&rdquo;"]},
+"regarding":{group:"Additional Vocabulary",ipa:"/rɪˈɡɑrdɪŋ/",pos:"(prep.)",def:"You use ‘regarding’ to introduce the subject or topic that you are talking or writing about.",simple:"About; concerning.",examples:["I have a question regarding the homework.","She sent a letter regarding the delay.","From the listening: &ldquo;The most persuasive data <b>regarding</b> the effects of happiness on positive work outcomes...&rdquo;"]}
+};
+
+const VOCAB_GROUP_ORDER = ["Listening 1 Target Vocabulary","Listening 2 Target Vocabulary","Video Vocabulary","Useful Chunks from the Listening","Useful Chunks from the Video","Additional Vocabulary"];
+
+const SCRIPTS = {
+QC: `
+<p><span class="sp">Teacher:</span> Unit 7’s question is, “Can money buy happiness?” What do you think, Marcus? Would you be happier with more money?</p>
+<p><span class="sp">Marcus:</span> Yes. If I had lots of money, I wouldn’t have to worry about getting a job. I could just do the things I like to do all day, so of course I would be happy.</p>
+<p><span class="sp">Teacher:</span> What about you, Yuna? Would you be happy with more money?</p>
+<p><span class="sp">Yuna:</span> Yes, I would.</p>
+<p><span class="sp">Teacher:</span> Why?</p>
+<p><span class="sp">Yuna:</span> I could help my family.</p>
+<p><span class="sp">Teacher:</span> So Yuna and Marcus want more money. Does this mean money can buy happiness?</p>
+<p><span class="sp">Felix:</span> No, it doesn’t. Money can’t buy health. And being healthy is the first step to being happy. No matter how rich you are, you won’t be happy if you’re sick. And money can’t buy friends and family, either, and you can’t be happy without good relationships in your life.</p>
+<p><span class="sp">Teacher:</span> What do you think, Sophy?</p>
+<p><span class="sp">Sophy:</span> Well, I couldn’t be happy with no money, but being rich doesn’t mean you will be happy. There are lots of rich people who are unhappy. I think some people are just unhappy no matter what they have, and some people are just happy.</p>`,
+
+L1: `
+<p><span class="sp">Speaker:</span> Have you ever dreamed of earning a large amount of money, or being given millions? Me, I don’t really care where the money comes from, <span class="wterm" onclick="openWordModal('as-long-as')">as long as</span> it comes, because the money will solve all my problems, right? The reality is that people who <span class="wterm" onclick="openWordModal('acquire')">acquire</span> a <span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="wterm" onclick="openWordModal('fortune')">fortune</span>, whether they earn it or are given it, experience <span class="wterm" onclick="openWordModal('a-lot-of')">a lot of</span> stress. I know. It doesn’t make sense. Who would believe that an <span class="wterm" onclick="openWordModal('enormous')">enormous</span> amount of cash would be hard to <span class="wterm" onclick="openWordModal('handle')">handle</span>? But sudden money is not always a good thing. It’s easy to forget that a large quantity of money can have several destructive <span class="wterm" onclick="openWordModal('effect')">effects</span> on our lives. First, it <span class="wterm" onclick="openWordModal('affect')">affects</span> how our brains work, at least for a while. Sure, if you give someone money, there will be an <span class="wterm" onclick="openWordModal('immediate')">immediate</span> effect on his brain, similar to the way his brain would <span class="wterm" onclick="openWordModal('respond')">respond</span> to food or medication. But that <span class="wterm" onclick="openWordModal('pleasure')">pleasure</span> goes away quickly. <span class="wterm" onclick="openWordModal('similarly')">Similarly</span>, people think they will enjoy something they buy much longer than they actually do. The problem is that our brains get used to positive experiences. In the beginning, when we get the money, our brain identifies it as pleasure. Then that feeling <span class="wterm" onclick="openWordModal('wear-off')">wears off</span>. The same thing happens when we spend the money on something we think we really want. And to get the same amount of pleasure the next time, we need to buy something even bigger and better. It’s not a surprise that many people who acquire a lot of money they didn’t expect lose it all within a few years. Second, sudden wealth can also affect our social relationships. Interestingly, sudden wealth and the sudden loss of money can have quite similar effects. It’s the dramatic change in circumstances that causes the problems. In the case of sudden wealth, too many other people want something from their newly rich friend or relative. And they may not understand the stress the rich person is experiencing, thinking, “Oh, too bad. I wish I had your problems.” Most people get a lot of pleasure from being with other people, but a sudden change in your <span class="wterm" onclick="openWordModal('financial-picture')">financial picture</span> can make you feel alone. If you move because of changing circumstances, you won’t have your usual sources of support. That expensive house on a private island somewhere may not be quite as wonderful as it sounds if no one is with you. A third effect of sudden wealth is emotional. People who acquire huge amounts of cash very quickly can experience many negative emotions, such as fear, <span class="wterm" onclick="openWordModal('shame')">shame</span>, <span class="wterm" onclick="openWordModal('guilt')">guilt</span>, and anxiety. These feelings can <span class="wterm" onclick="openWordModal('lead-to')">lead to</span> making bad decisions. How you get the money can also <span class="wterm" onclick="openWordModal('contribute')">contribute</span> to negative feelings. If someone dies and leaves you a fortune, the relationship you had with that person can make things more <span class="wterm" onclick="openWordModal('complicated')">complicated</span>. If you loved him, you may feel sadness. If you never visited her, you may feel guilt. If you didn’t <span class="wterm" onclick="openWordModal('get-along')">get along</span>, you may feel uncomfortable. And none of these feelings will make you happy. So if sudden wealth buys just as much stress as it does happiness, what good is it? Probably not much, unless you are very sick and it buys you needed health care. Or you are very poor and it provides you with food and <span class="wterm" onclick="openWordModal('shelter')">shelter</span>. For most of the rest of us, people who are getting along OK without it, sudden wealth is often more trouble than it’s worth.</p>`,
+
+LS: `
+<p><span class="sp">Reporter:</span> You are one of many people in this town who suddenly acquired a lot of wealth when your company was purchased by a large software company. How has that affected your life?</p>
+<p><span class="sp">Laura Green:</span> Well, in the beginning, it was pretty incredible. It took a while for me to believe it. But then I began to realize what it could actually do to my life. Things have changed dramatically.</p>
+<p><span class="sp">Reporter:</span> In what way?</p>
+<p><span class="sp">Laura Green:</span> I paid off all of my credit card debt. And sent my son to college. Receiving this money was just fantastic! Before that, I was worried all the time.</p>
+<p><span class="sp">Reporter:</span> So your financial circumstances have improved. What else has changed?</p>
+<p><span class="sp">Laura Green:</span> You know, I was a secretary at that company for 20 years. I had gotten used to just working to pay the bills. I always wished I could do more with my life. Finally, I can do that.</p>
+<p><span class="sp">Reporter:</span> And what do you want to do?</p>
+<p><span class="sp">Laura Green:</span> First, I’m going to go to Paris. I’ve always dreamed of going there. Next, I’m thinking of going back to school. I’d like to study gardening. I love flowers. After that, maybe I will open my own business.</p>
+<p><span class="sp">Reporter:</span> We hear stories in the news all the time about people who get a lot of money suddenly and have many problems. How do you think those problems can be avoided?</p>
+<p><span class="sp">Laura Green:</span> It’s about staying true to your values and remembering what’s really important in life. You don’t need to let money complicate things.</p>`,
+
+L2: `
+<p><span class="sp">Host:</span> Welcome back. You’re listening to <i>Pause for Thought</i> with Brian Thompson. Today’s subject is money, money, money, and in this next part of the show, I’m going to be talking to Sonja Lyubomirsky, an <span class="wterm" onclick="openWordModal('experimental')">experimental</span> social <span class="wterm" onclick="openWordModal('psychologist')">psychologist</span> who has been studying the causes of happiness for almost 20 years. It’s wonderful to have you in the studio, Sonja.</p>
+<p><span class="sp">Sonja Lyubomirsky:</span> Thanks, Brian, it’s a pleasure to be here.</p>
+<p><span class="sp">Host:</span> Now, Sonja, let me ask you the <span class="wterm" onclick="openWordModal('obvious')">obvious</span> question first: What have you discovered in all those years of research? What is it that makes people happy. Could it be money?</p>
+<p><span class="sp">Sonja Lyubomirsky:</span> Well, Brian, not money exactly, but I’ll get to that in a minute. Until a few years ago, if you had asked me what makes people happy, my answer would have been, “It’s relationships, stupid.” That is, I always responded that our personal relationships—the strength of our friendships, family, and other close connections—have the greatest <span class="wterm" onclick="openWordModal('influence')">influence</span> on happiness. So, I was very surprised when two other researchers and I <span class="wterm" onclick="openWordModal('conduct')">conducted</span> an <span class="wterm" onclick="openWordModal('analysis')">analysis</span> of 225 studies of happiness. I <span class="wterm" onclick="openWordModal('wholly')">wholly</span> expected to discover that social relationships, more than anything else, would be both causes and consequences of being happy. However, what I found was something rather different. There is something much more important than relationships—work.</p>
+<p><span class="sp">Host:</span> Work makes us happy? That is surprising. How?</p>
+<p><span class="sp">Sonja Lyubomirsky:</span> The evidence, for example, demonstrates that people who have jobs with independence and some variety—and who show creativity and <span class="wterm" onclick="openWordModal('productivity')">productivity</span>—are significantly happier than those who don’t. And, of course, the income that a job provides is also <span class="wterm" onclick="openWordModal('associated-with')">associated with</span> happiness. However, we all know that money has more of an <span class="wterm" onclick="openWordModal('impact')">impact</span> when we don’t have very much.</p>
+<p><span class="sp">Host:</span> OK, so work—at least some kinds of work—can make us happy. Why?</p>
+<p><span class="sp">Sonja Lyubomirsky:</span> Because work provides us <span class="wterm" onclick="openWordModal('a-sense-of-identity')">a sense of identity</span>, structure to our days, and important goals in life. Perhaps even more importantly, it provides us with close <span class="wterm" onclick="openWordModal('colleague')">colleagues</span>, friends, and even marriage partners. But that’s not all. Studies <span class="wterm" onclick="openWordModal('reveal')">reveal</span> that the relationship between happiness and work goes both ways. Not only do creativity and productivity at work make people happy, but happier people are better workers. And they are less likely to <span class="wterm" onclick="openWordModal('take-sick-days')">take sick days</span>, to quit, or to <span class="wterm" onclick="openWordModal('burn-out')">burn out</span>. The most <span class="wterm" onclick="openWordModal('persuasive')">persuasive</span> data <span class="wterm" onclick="openWordModal('regarding')">regarding</span> the effects of happiness on positive work outcomes come from scientific studies that follow the same people over a long period of time. These studies are great. For example, people who report that they are happy at age 18 have better jobs by age 26. And the happier a person is, the more likely she will get a job offer, keep her job, and get a new job if she ever loses it. The same people who are happy at age 18 have more financial independence later in life also.</p>
+<p><span class="sp">Host:</span> Could you tell us more about the financial side of happiness?</p>
+<p><span class="sp">Sonja Lyubomirsky:</span> Well, not only does greater wealth make people somewhat happy, but happy people appear more likely to acquire greater wealth in life. For example, research has demonstrated that the happier a person is at one point in his life, the higher income he will earn at a later point. In one of my favorite studies, researchers showed that those who were happy at age 21 had higher incomes 16 years later, when they were about 37! But before we find yet another reason to wish we were very happy, consider what the research on happiness and work suggests. The more successful we are at our jobs, the higher income we make, and the better work environment we have, the happier we will be. This increased happiness will contribute to greater success, more money, and an improved work environment, which will lead to greater happiness, and so on, and so on.</p>
+<p><span class="sp">Host:</span> So what you’re saying, Sonja, is that if we are happy, we are more likely to get a job we like, and if we have a job we like, we are likely to make more money. I wonder if our listeners find that to be true in their own lives? Let’s go to our first caller this evening and find out: Joanna in Chicago. Joanna, welcome to <i>Pause for Thought</i>.</p>`
+};
+
+let currentWordKey = null;
+let showingSimple = false;
+
+function renderWordModal(){
+  const d = WORD_DEFS[currentWordKey];
+  if(!d) return;
+  document.getElementById('wm-word').textContent = currentWordKey.replace(/-/g,' ');
+  document.getElementById('wm-pos').textContent = d.pos;
+  document.getElementById('wm-ipa').textContent = d.ipa;
+  document.getElementById('wm-def').textContent = showingSimple ? d.simple : d.def;
+  document.getElementById('wm-simplify-btn').textContent = showingSimple ? 'Show standard definition' : 'Show simplified definition';
+  document.getElementById('wm-examples').innerHTML = d.examples.map(e=>'<div class="mex">'+e+'</div>').join('');
+  document.getElementById('wm-cambridge').href = 'https://www.google.com/search?q=' + encodeURIComponent(currentWordKey.replace(/-/g,' ') + ' ' + d.pos + " meaning '" + d.simple + "'. define this specific meaning in simple language suitable for A2 level. make it brief and to the point with at least 5 examples matching this meaning") + '&newwindow=1';
+}
+function openWordModal(key){
+  if(!WORD_DEFS[key]) return;
+  currentWordKey = key;
+  showingSimple = false;
+  renderWordModal();
+  document.getElementById('wordModal').classList.add('open');
+}
+function toggleSimple(){
+  showingSimple = !showingSimple;
+  renderWordModal();
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function buildVocabChips(){
+  const box = document.getElementById('vocabGroups');
+  const byGroup = {};
+  Object.keys(WORD_DEFS).forEach(k=>{
+    const g = WORD_DEFS[k].group || 'Additional Vocabulary';
+    (byGroup[g] = byGroup[g] || []).push(k);
+  });
+  let html = '';
+  VOCAB_GROUP_ORDER.forEach(g=>{
+    if(!byGroup[g]) return;
+    html += '<div class="vlgrouphead">'+g+'</div><div class="chiprow">';
+    html += byGroup[g].map(k=>'<div class="chip" onclick="closeModal(\'vocabListModal\');openWordModal(\''+k+'\')">'+k.replace(/-/g,' ')+'</div>').join('');
+    html += '</div>';
+  });
+  box.innerHTML = html;
+}
+document.getElementById('vocabListBtn').addEventListener('click', ()=>{ buildVocabChips(); document.getElementById('vocabListModal').classList.add('open'); });
+document.querySelectorAll('.modal-backdrop').forEach(m=>{
+  m.addEventListener('click', (e)=>{ if(e.target===m) m.classList.remove('open'); });
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open')); }
+});
+
+/* =====================================================================
+   Answer lock — one passcode per page, plus a master code for the
+   teacher. Nothing is remembered between visits (resets on reload).
+   To change codes, just edit the values below.
+   ===================================================================== */
+const PAGES = {
+  p151: { label:'Page 151', code:'classroom' },
+  p153: { label:'Page 153', code:'sudden' },
+  p154: { label:'Page 154', code:'fortune' },
+  p155: { label:'Page 155', code:'vase' },
+  p156: { label:'Page 156', code:'discuss' },
+  p157: { label:'Page 157', code:'reporter' },
+  p158: { label:'Page 158', code:'laura' },
+  p159: { label:'Page 159', code:'chain' },
+  p160: { label:'Page 160', code:'research' },
+  p161: { label:'Page 161', code:'choice' },
+  p162: { label:'Page 162', code:'dictionary' },
+  p163: { label:'Page 163', code:'brothers' },
+  p164: { label:'Page 164', code:'idioms' },
+  p165: { label:'Page 165', code:'snap' }
+};
+const MASTER_CODE = 'robot234';
+const unlockedPages = new Set();
+
+function isUnlocked(page){ return !page || unlockedPages.has(page); }
+
+function tryUnlock(page, code){
+  if(code === MASTER_CODE){
+    Object.keys(PAGES).forEach(p=>{ unlockedPages.add(p); refreshLockUI(p); });
+    return true;
+  }
+  if(PAGES[page] && code === PAGES[page].code){
+    unlockedPages.add(page);
+    refreshLockUI(page);
+    return true;
+  }
+  return false;
+}
+
+function refreshLockUI(page){
+  document.querySelectorAll('.revealbtn[data-group="'+page+'"]').forEach(b=>{
+    b.classList.remove('locked');
+  });
+}
+
+let pendingUnlock = null; // { page, onSuccess }
+function openLockModal(page, onSuccess){
+  pendingUnlock = { page: page, onSuccess: onSuccess };
+  document.getElementById('lockTitle').innerHTML = '&#128274; ' + (PAGES[page] ? PAGES[page].label : 'Answers') + ' is locked';
+  document.getElementById('lockMsg').textContent = '';
+  const input = document.getElementById('lockInput');
+  input.value = '';
+  document.getElementById('lockModal').classList.add('open');
+  setTimeout(()=>input.focus(), 50);
+}
+function submitLockCode(){
+  if(!pendingUnlock) return;
+  const input = document.getElementById('lockInput');
+  const val = (input.value || '').trim();
+  if(tryUnlock(pendingUnlock.page, val)){
+    const cb = pendingUnlock.onSuccess;
+    pendingUnlock = null;
+    closeModal('lockModal');
+    if(cb) cb();
+  } else {
+    document.getElementById('lockMsg').textContent = 'Incorrect code. Try again.';
+    input.value = '';
+    input.focus();
+  }
+}
+document.getElementById('lockGo').addEventListener('click', submitLockCode);
+document.getElementById('lockInput').addEventListener('keydown', e=>{ if(e.key==='Enter') submitLockCode(); });
+
+/* =====================================================================
+   Reveal-answers, one item per click. Locked pages open the passcode
+   modal first; the reveal resumes automatically once unlocked.
+   ===================================================================== */
+function toggleAnswers(btn, wrapId, page){
+  if(page && !isUnlocked(page)){
+    openLockModal(page, ()=> toggleAnswers(btn, wrapId, page));
+    return;
+  }
+  const wrap = document.getElementById(wrapId);
+  const items = Array.from(wrap.querySelectorAll('.ans-ph, .model-ans'));
+  const total = items.length;
+  const isModel = btn.classList.contains('model');
+  const baseLabel = btn.dataset.label;
+  const hideLabel = isModel ? (total>1?'Hide Sample Answers':'Hide Sample Answer') : (total>1?'Hide Answers':'Hide Answer');
+  let count = parseInt(wrap.dataset.revealed || '0', 10);
+
+  if(count < total){
+    const item = items[count];
+    item.classList.add('shown');
+    const bp = item.closest('.blank-ph');
+    if(bp) bp.classList.add('shown');
+    if(item.classList.contains('mc-marker')){
+      const li = item.closest('li');
+      const letter = li && li.dataset.correct;
+      if(li && letter){
+        const opt = li.querySelector('.mcopt[data-letter="'+letter+'"]');
+        if(opt) opt.classList.add('circled');
+      }
+    }
+    count++;
+    wrap.dataset.revealed = count;
+    btn.textContent = (count < total) ? baseLabel+' ('+count+'/'+total+')' : hideLabel;
+  } else {
+    items.forEach(it=>{
+      it.classList.remove('shown');
+      const bp = it.closest('.blank-ph');
+      if(bp) bp.classList.remove('shown');
+    });
+    wrap.querySelectorAll('.mcopt.circled').forEach(o=>o.classList.remove('circled'));
+    wrap.dataset.revealed = 0;
+    btn.textContent = baseLabel;
+  }
+}
+document.querySelectorAll('.revealbtn:not(.ts)').forEach(b=>{ b.dataset.label = b.textContent; });
+
+/* Lock every answer button whose page hasn't been unlocked yet (i.e. all of them, on load) */
+document.querySelectorAll('.revealbtn[data-group]').forEach(b=>{
+  if(!isUnlocked(b.getAttribute('data-group'))) b.classList.add('locked');
+});
+
+/* =====================================================================
+   Script reveal — shows the full audio transcript. Gated behind the
+   same page passcode as the answers, since the script gives them away.
+   ===================================================================== */
+/* =====================================================================
+   Timestamps — show/hide clickable time chips; clicking one jumps the
+   linked audio player to that point and plays it.
+   ===================================================================== */
+function toggleTimestamps(btn, wrapId){
+  const wrap = document.getElementById(wrapId);
+  const on = wrap.classList.toggle('ts-visible');
+  btn.textContent = on ? 'Hide Timestamps' : 'Show Timestamps';
+}
+function jumpTo(el){
+  const t = parseFloat(el.dataset.t);
+  const audioId = el.dataset.audio;
+  const audio = document.getElementById(audioId);
+  if(audio && !isNaN(t)){
+    audio.currentTime = t;
+    audio.play();
+  }
+}
+
+function toggleScript(btn, boxId, page){
+  if(page && !isUnlocked(page)){
+    openLockModal(page, ()=> toggleScript(btn, boxId, page));
+    return;
+  }
+  const box = document.getElementById(boxId);
+  const on = box.classList.toggle('shown');
+  btn.textContent = on ? 'Hide Script' : 'Show Script';
+}
+
+/* =====================================================================
+   Extra Option panels — plain show/hide toggle, never gated behind an
+   answer-lock code (these are task instructions/rubrics, not answers).
+   ===================================================================== */
+function toggleExtra(btn, boxId){
+  const box = document.getElementById(boxId);
+  const on = box.classList.toggle('shown');
+  btn.innerHTML = on ? '&#127908; Hide Extra Option' : '&#127908; Extra Option: Speaking Test';
+}
+
+/* =====================================================================
+   Highlighter / eraser tool
+   ===================================================================== */
+let highlightMode=false, eraseMode=false;
+const hlBtn=document.getElementById('highlightBtn'), erBtn=document.getElementById('eraseBtn');
+hlBtn.addEventListener('click', ()=>{
+  highlightMode=!highlightMode; eraseMode=false;
+  hlBtn.classList.toggle('on',highlightMode); erBtn.classList.remove('on');
+});
+erBtn.addEventListener('click', ()=>{
+  eraseMode=!eraseMode; highlightMode=false;
+  erBtn.classList.toggle('on',eraseMode); hlBtn.classList.remove('on');
+});
+document.addEventListener('mouseup', (e)=>{
+  if(!highlightMode) return;
+  if(e.target.closest('#pagenav')||e.target.closest('#rightctrl')||e.target.closest('.modal-backdrop')) return;
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed) return;
+  const range = sel.getRangeAt(0);
+  if(range.collapsed) return;
+  const mark = document.createElement('mark');
+  mark.className='user-highlight';
+  try{
+    range.surroundContents(mark);
+  }catch(err){
+    const frag = range.extractContents();
+    mark.appendChild(frag);
+    range.insertNode(mark);
+  }
+  sel.removeAllRanges();
+});
+document.addEventListener('click', (e)=>{
+  if(!eraseMode) return;
+  const mk = e.target.closest('mark.user-highlight');
+  if(mk){
+    const parent = mk.parentNode;
+    while(mk.firstChild) parent.insertBefore(mk.firstChild, mk);
+    parent.removeChild(mk);
+  }
+});
+
+/* =====================================================================
+   Zoom control — scales the whole continuous document at once
+   ===================================================================== */
+const BASE_ZOOM = 1.2;
+let relScale = 1.0;
+const contentEl = document.getElementById('content');
+function applyZoom(){
+  const doc = document.documentElement;
+  const maxScrollBefore = Math.max(1, doc.scrollHeight - window.innerHeight);
+  const scrollFrac = doc.scrollTop / maxScrollBefore;
+  const prevBehavior = doc.style.scrollBehavior;
+  doc.style.scrollBehavior = 'auto';
+
+  contentEl.style.transform = 'scale(' + (relScale*BASE_ZOOM) + ')';
+  contentEl.style.width = (100/(relScale*BASE_ZOOM)) + '%';
+  document.getElementById('zoomlabel').textContent = Math.round(relScale*100) + '%';
+
+  requestAnimationFrame(()=>{
+    const maxScrollAfter = Math.max(1, doc.scrollHeight - window.innerHeight);
+    doc.scrollTop = scrollFrac * maxScrollAfter;
+    doc.style.scrollBehavior = prevBehavior;
+  });
+}
+document.getElementById('zoomIn').addEventListener('click', ()=>{ relScale = Math.min(relScale+0.1, 1.8); applyZoom(); });
+document.getElementById('zoomOut').addEventListener('click', ()=>{ relScale = Math.max(relScale-0.1, 0.6); applyZoom(); });
+applyZoom();
+
+/* =====================================================================
+   Active page-number highlighting while scrolling
+   ===================================================================== */
+const pageAnchors = ['p150','p151','p152','p153','p154','p155','p156','p157','p158','p159','p160','p161','p162','p163','p164','p165'].map(id=>document.getElementById(id)).filter(Boolean);
+const pagenavLinks = {};
+document.querySelectorAll('#pagenav a').forEach(a=> pagenavLinks[a.getAttribute('data-p')] = a);
+function updateActivePage(){
+  let current = pageAnchors[0];
+  const refY = 90;
+  for(const a of pageAnchors){
+    const rect = a.getBoundingClientRect();
+    if(rect.top - refY <= 0) current = a; else break;
+  }
+  Object.values(pagenavLinks).forEach(a=>a.classList.remove('active'));
+  if(current && pagenavLinks[current.id]) pagenavLinks[current.id].classList.add('active');
+}
+window.addEventListener('scroll', updateActivePage, {passive:true});
+window.addEventListener('resize', updateActivePage);
+setTimeout(updateActivePage, 300);
+
+
+/* =====================================================================
+   Audio scripts — one transcript per recording, shared by every exercise
+   block that uses it. Word pop-ups are wrapped only at a word's first
+   occurrence in the deck, so later copies of the same script are plain.
+   ===================================================================== */
+(function fillScripts(){
+  const seen = {};
+  document.querySelectorAll('.script-box[data-script]').forEach(box=>{
+    const key = box.getAttribute('data-script');
+    let html = SCRIPTS[key] || '';
+    if(seen[key]) html = html.replace(/<span class="wterm"[^>]*>([\s\S]*?)<\/span>/g, '$1');
+    seen[key] = true;
+    box.innerHTML = html;
+  });
+})();
+</script>
+</body>
+</html>

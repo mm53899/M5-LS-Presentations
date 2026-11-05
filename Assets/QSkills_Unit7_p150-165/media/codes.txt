@@ -1,0 +1,35 @@
+Q: Skills for Success 3 — Unit 7, pp. 150–165 — Answer-lock class codes
+========================================================================
+
+Page 150 ......... (no code — title/objectives page, nothing to reveal)
+Page 151 ......... classroom
+Page 152 ......... (no code — Preview and Vocabulary have no answer key entry,
+                    so there is no reveal button on this page)
+Page 153 ......... sudden
+Page 154 ......... fortune
+Page 155 ......... vase
+Page 156 ......... discuss
+Page 157 ......... reporter
+Page 158 ......... laura
+Page 159 ......... chain
+Page 160 ......... research
+Page 161 ......... choice
+Page 162 ......... dictionary
+Page 163 ......... brothers
+Page 164 ......... idioms
+Page 165 ......... snap
+
+MASTER CODE (unlocks every page on this deck at once, for the teacher):
+robot234
+
+Notes:
+- Codes reset every time the page is reloaded — nothing is saved/remembered
+  in the browser (no login, no localStorage).
+- To change a code, open index.html, find the PAGES object near the bottom of
+  the "<script>" block, and edit the "code:" value for that page.
+- Show Script buttons use the same code as the answers on their page.
+  Show Timestamps and the highlighter are not locked.
+- Exercises that start on one page and continue on the next use the code of
+  the page where they start:
+    * Page 160 Exercise C (items 4-6 appear under the Page 161 heading) -> "research"
+    * Page 164 Exercise A (definitions a-e appear under the Page 165 heading) -> "idioms"
