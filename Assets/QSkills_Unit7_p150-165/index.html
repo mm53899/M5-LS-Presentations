@@ -201,6 +201,11 @@ mark.user-highlight{background:#fff176;padding:0 1px;}
 
 
 /* ===== Unit 7 additions ===== */
+.slot{display:inline-block;background:#f1e4f8;color:#5e2d75;border:1px dashed #8e44ad;border-radius:5px;padding:0 8px;font-weight:700;font-size:.92em;}
+.usewith{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#5e2d75;background:#f1e4f8;border-radius:10px;padding:1px 9px;white-space:nowrap;}
+.blank-ph.own{min-width:130px;}
+.extra-panel .wordbox{border-color:#8e44ad;background:#fff;}
+.extra-panel ol.qlist li{margin-bottom:12px;line-height:1.9;}
 .vocabbox{background:var(--cream);border:1px solid var(--creamborder);border-radius:6px;padding:10px 18px;margin:6px 0 12px;}
 .vocabcols{display:flex;gap:26px;flex-wrap:wrap;font-size:14px;}
 .vocabcols>div{flex:1;min-width:150px;}
@@ -291,7 +296,7 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 </head>
 <body>
 
-<div id="pagenav"><span class="lbl">PAGE:</span><a href="#p150" data-p="p150">150</a><a href="#p151" data-p="p151">151</a><a href="#p152" data-p="p152">152</a><a href="#p153" data-p="p153">153</a><a href="#p154" data-p="p154">154</a><a href="#p155" data-p="p155">155</a><a href="#p156" data-p="p156">156</a><a href="#p157" data-p="p157">157</a><a href="#p158" data-p="p158">158</a><a href="#p159" data-p="p159">159</a><a href="#p160" data-p="p160">160</a><a href="#p161" data-p="p161">161</a><a href="#p162" data-p="p162">162</a><a href="#p163" data-p="p163">163</a><a href="#p164" data-p="p164">164</a><a href="#p165" data-p="p165">165</a></div>
+<div id="pagenav"><span class="lbl">PAGE:</span><a href="#p150" data-p="p150">150</a><a href="#p151" data-p="p151">151</a><a href="#p152" data-p="p152">152</a><a href="#practice152" data-p="practice152">Practice</a><a href="#p153" data-p="p153">153</a><a href="#p154" data-p="p154">154</a><a href="#p155" data-p="p155">155</a><a href="#p156" data-p="p156">156</a><a href="#p157" data-p="p157">157</a><a href="#p158" data-p="p158">158</a><a href="#p159" data-p="p159">159</a><a href="#p160" data-p="p160">160</a><a href="#p161" data-p="p161">161</a><a href="#p162" data-p="p162">162</a><a href="#p163" data-p="p163">163</a><a href="#p164" data-p="p164">164</a><a href="#p165" data-p="p165">165</a></div>
 
 <div id="rightctrl">
   <button class="round" id="zoomIn" title="Zoom in">A+</button>
@@ -363,8 +368,8 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <div id="p152" class="page-anchor"></div>
 <div class="exblock" id="slide152a">
 <div class="barhead">Listening</div>
-<h2 class="stitle" style="margin-top:8px;">Listening 1 &middot; Sudden Wealth</h2>
-<div class="tipbox"><b>Objective</b><br>You are going to listen to a presentation on how people can change when they suddenly become rich. As you listen to the presentation, <span class="wterm" onclick="openWordModal('gather')">gather</span> information and ideas about money and happiness.</div>
+<h2 class="stitle" style="margin-top:8px;">Listening 1 &middot; <span class="wterm" onclick="openWordModal('sudden')">Sudden</span> <span class="wterm" onclick="openWordModal('wealth')">Wealth</span></h2>
+<div class="tipbox"><b>Objective</b><br>You are going to listen to a presentation on how people can change when they <span class="wterm" onclick="openWordModal('suddenly')">suddenly</span> become rich. As you listen to the presentation, <span class="wterm" onclick="openWordModal('gather')">gather</span> information and ideas about money and happiness.</div>
 <img class="fig center big" src="media/p152_car.jpg" alt="A red sports car parked on a city street in front of expensive shops" style="max-width:600px;">
 </div>
 
@@ -398,11 +403,59 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 </div>
 </div>
 
+
+<div id="practice152" class="page-anchor"></div>
+<div class="exblock" id="slide152d">
+<div class="btnrow" style="justify-content:flex-start;">
+<button class="revealbtn extra" onclick="togglePanel(this,'panel-quiz152')">Quiz</button>
+<button class="revealbtn extra" onclick="togglePanel(this,'panel-sent152')">Sentence practice</button>
+</div>
+
+<div class="extra-panel" id="panel-quiz152">
+<span class="extra-title">Vocabulary Quiz &mdash; Fill in the Gap</span><span class="extra-badge">Extra Option</span>
+<p style="margin:10px 0 8px;">Choose the correct word or phrase from the box to complete each sentence. Use each one once.</p>
+<div class="wordbox"><div>dramatic</div><div>wear off</div><div>acquire</div><div>pleasure</div><div>complicated</div><div>immediate</div><div>get used to</div><div>destructive</div><div>circumstances</div></div>
+<div id="ex152q" class="exwrap">
+<ol class="qlist quiz">
+<li>She hopes to <span class="blank-ph line">&nbsp;<span class="ans-ph">acquire</span></span> some work experience before she applies for the job.</li>
+<li>Under the right <span class="blank-ph line">&nbsp;<span class="ans-ph">circumstances</span></span>, even a small amount of money can change someone’s life.</li>
+<li>The rules of the game were so <span class="blank-ph line">&nbsp;<span class="ans-ph">complicated</span></span> that nobody understood them.</li>
+<li>The storm was very <span class="blank-ph line">&nbsp;<span class="ans-ph">destructive</span></span>. It knocked down trees and damaged many homes.</li>
+<li>There has been a <span class="blank-ph line">&nbsp;<span class="ans-ph">dramatic</span></span> change in his life since he won the prize.</li>
+<li>The excitement of getting a new phone will <span class="blank-ph line">&nbsp;<span class="ans-ph">wear off</span></span> after a few weeks.</li>
+<li>The medicine had an <span class="blank-ph line">&nbsp;<span class="ans-ph">immediate</span></span> effect. I felt better in ten minutes.</li>
+<li>Spending time with my family gives me great <span class="blank-ph line">&nbsp;<span class="ans-ph">pleasure</span></span>.</li>
+<li>It takes time to <span class="blank-ph line">&nbsp;<span class="ans-ph">get used to</span></span> living in a new city.</li>
+</ol>
+</div>
+<div class="btnrow"><button class="revealbtn" onclick="toggleAnswers(this,'ex152q','')">Show Answers</button></div>
+</div>
+
+<div class="extra-panel" id="panel-sent152">
+<span class="extra-title">Sentence Practice &mdash; Use the Patterns</span><span class="extra-badge">Extra Option</span>
+<p style="margin:10px 0 8px;">Make your own sentences. Use the highlighted word in each pattern, and finish each sentence with your own ideas. Say your sentences to a partner.</p>
+<div class="wordbox"><div>acquire</div><div>circumstances</div><div>complicated</div><div>destructive</div><div>dramatic</div><div>get used to</div><div>immediate</div><div>pleasure</div><div>wear off</div></div>
+<div id="ex152s" class="exwrap">
+<ol class="qlist patterns">
+<li>I would like to <span class="slot">acquire</span> <span class="blank-ph own">&nbsp;</span> because <span class="blank-ph own">&nbsp;</span>.<br><span class="model-ans">Example: I would like to acquire good English skills because I want to study abroad.</span></li>
+<li>It is difficult to <span class="slot">get used to</span> <span class="blank-ph own">&nbsp;</span> at first, but <span class="blank-ph own">&nbsp;</span>.<br><span class="model-ans">Example: It is difficult to get used to living in a new city at first, but you make friends quickly.</span></li>
+<li>Under the right <span class="slot">circumstances</span>, <span class="blank-ph own">&nbsp;</span> can <span class="blank-ph own">&nbsp;</span>.<br><span class="model-ans">Example: Under the right circumstances, money can make people happier.</span></li>
+<li><span class="blank-ph own">&nbsp;</span> is <span class="slot">complicated / destructive</span> because <span class="blank-ph own">&nbsp;</span>.<br><span class="model-ans">Example: Moving to another country is complicated because there are many documents to prepare.</span></li>
+<li>There was a <span class="slot">dramatic</span> change in <span class="blank-ph own">&nbsp;</span> after <span class="blank-ph own">&nbsp;</span>.<br><span class="model-ans">Example: There was a dramatic change in my life after I started university.</span></li>
+<li>Winning a lot of money can have a(n) <span class="slot">immediate / dramatic / destructive</span> effect on <span class="blank-ph own">&nbsp;</span>.<br><span class="model-ans">Example: Winning a lot of money can have a destructive effect on friendships.</span></li>
+<li><span class="blank-ph own">&nbsp;</span> gives me great <span class="slot">pleasure</span>.<br><span class="model-ans">Example: Cooking for my family gives me great pleasure.</span></li>
+<li>At first I loved <span class="blank-ph own">&nbsp;</span>, but the excitement began to <span class="slot">wear off</span> when <span class="blank-ph own">&nbsp;</span>.<br><span class="model-ans">Example: At first I loved my new phone, but the excitement began to wear off when the battery kept dying.</span></li>
+</ol>
+</div>
+<div class="btnrow"><button class="revealbtn model" onclick="toggleAnswers(this,'ex152s','')">Show Example Sentences</button></div>
+</div>
+</div>
+
 <div class="page-divider"><span>PAGE 153</span></div>
 <div id="p153" class="page-anchor"></div>
 <div class="exblock" id="slide153a">
 <div class="barhead dark">Work with the Listening</div>
-<h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Listen and Take Notes</span> Listen to the presentation about sudden wealth. Take notes in the chart as you listen.</h3>
+<h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Listen and Take Notes</span> Listen to the presentation about <span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="wterm" onclick="openWordModal('wealth')">wealth</span>. Take notes in the chart as you listen.</h3>
 <div class="vocab-subhead">Useful chunks from the listening</div>
 <p class="vocab-subnote">These words and expressions aren&rsquo;t all in the printed word list, but they&rsquo;re useful for understanding the listening. Click any word to see its definition and an example.</p>
 <div class="vocabbox"><div class="vocabcols"><div><div><span class="wterm" onclick="openWordModal('acquire')">acquire</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('as-long-as')">as long as</span> <span class="pos">(conj. phr.)</span></div><div><span class="wterm" onclick="openWordModal('enormous')">enormous</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('fortune')">fortune</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('effect')">effect</span> <span class="pos">(n.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('affect')">affect</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('immediate')">immediate</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('respond')">respond</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('pleasure')">pleasure</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('similarly')">similarly</span> <span class="pos">(adv.)</span></div><div><span class="wterm" onclick="openWordModal('wear-off')">wear off</span> <span class="pos">(v. phr.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('financial-picture')">financial picture</span> <span class="pos">(n. phr.)</span></div><div><span class="wterm" onclick="openWordModal('lead-to')">lead to</span> <span class="pos">(v. phr.)</span></div><div><span class="wterm" onclick="openWordModal('complicated')">complicated</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('guilt')">guilt</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('get-along')">get along</span> <span class="pos">(v. phr.)</span></div></div></div></div>
@@ -442,7 +495,7 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 </div>
 <div class="script-box" id="script-audio-153b" data-script="L1"></div>
 <div id="ex153b" class="exwrap">
-<div class="item"><span class="tf exs">F</span><span class="num">1.</span> Getting rich suddenly often <s>reduces</s> <span class="exs">causes</span> stress.<span class="ts-chip" data-t="23" data-audio="audio-153b" onclick="jumpTo(this)">&#9654; 0:23</span>
+<div class="item"><span class="tf exs">F</span><span class="num">1.</span> Getting rich <span class="wterm" onclick="openWordModal('suddenly')">suddenly</span> often <s>reduces</s> <span class="exs">causes</span> stress.<span class="ts-chip" data-t="23" data-audio="audio-153b" onclick="jumpTo(this)">&#9654; 0:23</span>
 <div class="supp">Supporting information: <span class="exs">People who acquire a sudden <span class="wterm" onclick="openWordModal('fortune')">fortune</span> . . . experience <span class="wterm" onclick="openWordModal('a-lot-of')">a lot of</span> stress.</span></div></div>
 <div class="item"><span class="blank-ph tf">&nbsp;<span class="ans-ph">T</span></span><span class="num">2.</span> At first, acquiring a lot of money has a positive effect on our brains.<span class="ts-chip" data-t="54" data-audio="audio-153b" onclick="jumpTo(this)">&#9654; 0:54</span>
 <div class="supp">Supporting information: <span class="blank-ph supp">&nbsp;<span class="ans-ph">Sure, if you give someone money, there will be an immediate effect on his brain . . . But that pleasure goes away quickly.</span></span></div></div>
@@ -511,7 +564,7 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 </div></div>
 
 <div class="exblock" id="slide154e">
-<h3 class="exline"><span class="exlabel">E. Synthesize</span> Read about a Canadian couple that suddenly received a lot of money. Answer the questions according to what you learned in the listening. Discuss your answers with a partner.</h3>
+<h3 class="exline"><span class="exlabel">E. Synthesize</span> Read about a Canadian couple that <span class="wterm" onclick="openWordModal('suddenly')">suddenly</span> received a lot of money. Answer the questions according to what you learned in the listening. Discuss your answers with a partner.</h3>
 <p style="margin:8px 0 12px;line-height:1.7;">Allen and Violet Large received more than $11 million in 2010. The Larges were living in Nova Scotia, Canada, and were in their 70s. Violet was getting treatment for cancer at the time. They didn’t go on a <span class="wterm" onclick="openWordModal('spending-spree')">spending spree</span>. They decided to give their money away to family, charities, and even the hospital where Violet was being treated. Married for 36 years, the Larges didn’t need the money. Violet said, “What you never had, you never miss.” As Allen said, “We have each other.”</p>
 <div id="ex154e" class="exwrap">
 <ol class="qlist">
@@ -535,7 +588,7 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <div id="ex155" class="exwrap cloze">
 <img class="fig floatr" src="media/p155_vase.jpg" alt="An antique vase decorated with flowers and two blue handles" style="max-width:150px;">
 <p class="clozetitle">A Success Story?</p>
-<p>Thomas Carter never believed that he would <span class="blank-ph" data-n="1">&nbsp;<span class="ans-ph">acquire</span></span> $12 million, but in 2004, that’s exactly what happened. He didn’t receive the money from his parents—he got it when he sold an <span class="wterm" onclick="openWordModal('antique')">antique</span> vase from his attic. At the time, he only had $213 in his bank account. Tom’s sudden wealth brought him <span class="wterm" onclick="openWordModal('a-lot-of')">a lot of</span> <span class="blank-ph" data-n="2">&nbsp;<span class="ans-ph">pleasure</span></span> because he could buy whatever he wanted. But this <span class="blank-ph" data-n="3">&nbsp;<span class="ans-ph">immediate</span></span> improvement did not <span class="wterm" onclick="openWordModal('last')">last</span> long. He started to change his life in <span class="wterm" onclick="openWordModal('significant')">significant</span> ways. These <span class="blank-ph" data-n="4">&nbsp;<span class="ans-ph">dramatic</span></span> changes were hard for Tom to deal with because everything in his life became so different. Within three months, Tom had spent almost all his millions on a restaurant, a used-car lot, and an airplane. His <span class="blank-ph" data-n="5">&nbsp;<span class="ans-ph">circumstances</span></span> had changed, but he still had trouble managing his money.</p>
+<p>Thomas Carter never believed that he would <span class="blank-ph" data-n="1">&nbsp;<span class="ans-ph">acquire</span></span> $12 million, but in 2004, that’s exactly what happened. He didn’t receive the money from his parents—he got it when he sold an <span class="wterm" onclick="openWordModal('antique')">antique</span> vase from his attic. At the time, he only had $213 in his bank account. Tom’s <span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="wterm" onclick="openWordModal('wealth')">wealth</span> brought him <span class="wterm" onclick="openWordModal('a-lot-of')">a lot of</span> <span class="blank-ph" data-n="2">&nbsp;<span class="ans-ph">pleasure</span></span> because he could buy whatever he wanted. But this <span class="blank-ph" data-n="3">&nbsp;<span class="ans-ph">immediate</span></span> improvement did not <span class="wterm" onclick="openWordModal('last')">last</span> long. He started to change his life in <span class="wterm" onclick="openWordModal('significant')">significant</span> ways. These <span class="blank-ph" data-n="4">&nbsp;<span class="ans-ph">dramatic</span></span> changes were hard for Tom to deal with because everything in his life became so different. Within three months, Tom had spent almost all his millions on a restaurant, a used-car lot, and an airplane. His <span class="blank-ph" data-n="5">&nbsp;<span class="ans-ph">circumstances</span></span> had changed, but he still had trouble managing his money.</p>
 <p>Over the next eight years, many things started happening that Tom didn’t understand. His life, which had once seemed simple, was becoming more and more <span class="blank-ph" data-n="6">&nbsp;<span class="ans-ph">complicated</span></span>. The effects of his wealth soon became <span class="blank-ph" data-n="7">&nbsp;<span class="ans-ph">destructive</span></span>; it damaged many of his relationships with friends and family members. Like many people who <span class="blank-ph" data-n="8">&nbsp;<span class="ans-ph">get used to</span></span> spending a lot of money, Tom couldn’t stop even after he had lost so much of it. He continued to buy houses, cars, motorcycles, and boats. The good feeling he got from spending money started to <span class="blank-ph" data-n="9">&nbsp;<span class="ans-ph">wear off</span></span> as time passed. Tom told people later that he was happier before he had all that money.</p>
 <div class="clearfix"></div>
 </div>
@@ -551,7 +604,7 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <div id="ex156" class="exwrap">
 <ol class="qlist">
 <li>Which of the effects mentioned in Listening 1 do you think are the most difficult to deal with? Why?<br><span class="model-ans">Sample answer: I think the effects on our relationships are the most difficult because friendships are very important to us.</span></li>
-<li>Has sudden money made anyone you know about happier or unhappier? Explain.<br><span class="model-ans">Sample answer: A friend got a large gift of money and was able to pay off her loans. That made her happier.</span></li>
+<li>Has <span class="wterm" onclick="openWordModal('sudden')">sudden</span> money made anyone you know about happier or unhappier? Explain.<br><span class="model-ans">Sample answer: A friend got a large gift of money and was able to pay off her loans. That made her happier.</span></li>
 <li>Under what circumstances do you think money could make someone happier?<br><span class="model-ans">Sample answer: Money could make someone happier if they are very poor and it helps them buy food, a safe home, and medical care.</span></li>
 </ol>
 </div>
@@ -582,14 +635,14 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <div class="page-divider"><span>PAGE 157</span></div>
 <div id="p157" class="page-anchor"></div>
 <div class="exblock" id="slide157">
-<h3 class="exline"><span class="exlabel">A. Identify</span> Listen to a reporter interview someone who suddenly acquired a lot of money. Complete the interview with the signposts you hear.</h3>
+<h3 class="exline"><span class="exlabel">A. Identify</span> Listen to a reporter interview someone who <span class="wterm" onclick="openWordModal('suddenly')">suddenly</span> acquired a lot of money. Complete the interview with the signposts you hear.</h3>
 <div class="audiorow">
 <audio controls id="audio-157" src="media/Q3e_LS3_U07_04_ListeningSkill_ActivityA.mp3"></audio>
 <button class="revealbtn script" data-group="p157" onclick="toggleScript(this,'script-audio-157','p157')">Show Script</button>
 </div>
 <div class="script-box" id="script-audio-157" data-script="LS"></div>
 <div id="ex157" class="exwrap cloze">
-<p><span class="sp">Reporter:</span> You are one of many people in this town who suddenly acquired a lot of wealth when your company was purchased by a large software company. How has that affected your life?</p>
+<p><span class="sp">Reporter:</span> You are one of many people in this town who suddenly acquired a lot of <span class="wterm" onclick="openWordModal('wealth')">wealth</span> when your company was purchased by a large software company. How has that affected your life?</p>
 <p><span class="sp">Laura Green:</span> Well, <span class="blank-ph" data-n="1">&nbsp;<span class="ans-ph">in the beginning</span></span><span class="ts-chip" data-t="15" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 0:15</span>, it was pretty incredible. It took a while for me to believe it. But <span class="blank-ph" data-n="2">&nbsp;<span class="ans-ph">then</span></span><span class="ts-chip" data-t="21" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 0:21</span> I began to realize what it could actually do to my life. Things have changed dramatically.</p>
 <p><span class="sp">Reporter:</span> In what way?</p>
 <p><span class="sp">Laura:</span> I <span class="wterm" onclick="openWordModal('pay-off')">paid off</span> all of my credit card debt. And sent my son to college. Receiving this money was just fantastic! <span class="blank-ph" data-n="3">&nbsp;<span class="ans-ph">Before that</span></span><span class="ts-chip" data-t="37" data-audio="audio-157" onclick="jumpTo(this)">&#9654; 0:37</span>, I was worried all the time.</p>
@@ -710,7 +763,7 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <li data-correct="b">How did Lyubomirsky’s research <span class="wterm" onclick="openWordModal('influence')">influence</span> her ideas about happiness?<span class="ts-chip" data-t="73" data-audio="audio-160b" onclick="jumpTo(this)">&#9654; 1:13</span><br>
 <span class="mcopt" data-letter="a">a. Her research proved that our personal relationships have the greatest influence on our happiness.</span><br>
 <span class="mcopt" data-letter="b">b. Although she expected relationships to influence our happiness, her research showed that work was more important.</span><br>
-<span class="mcopt" data-letter="c">c. Her research showed that wealth influenced happiness more than work.</span>
+<span class="mcopt" data-letter="c">c. Her research showed that <span class="wterm" onclick="openWordModal('wealth')">wealth</span> influenced happiness more than work.</span>
 <span class="ans-ph mc-marker"></span></li>
 <li data-correct="a">What qualities in a job are <span class="wterm" onclick="openWordModal('associated-with')">associated with</span> greater happiness?<span class="ts-chip" data-t="96" data-audio="audio-160b" onclick="jumpTo(this)">&#9654; 1:36</span><br>
 <span class="mcopt" data-letter="a">a. productivity, creativity, and independence</span><br>
@@ -803,7 +856,7 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <h3 class="exline"><span class="exlabel">F. Vocabulary</span> Use the new vocabulary from Listening 2. Read the sentences. Then write each bold word or phrase next to the correct definition.</h3>
 <ol class="qlist" style="line-height:1.7;">
 <li>The <b>analysis</b> of the research shows that money doesn’t make people happier.</li>
-<li>Sudden wealth is <b>associated with</b> stress. Many people who become rich quickly experience a lot of stress.</li>
+<li><span class="wterm" onclick="openWordModal('sudden')">Sudden</span> <span class="wterm" onclick="openWordModal('wealth')">wealth</span> is <b>associated with</b> stress. Many people who become rich quickly experience a lot of stress.</li>
 <li>I have been working too much lately. I’m afraid I’m going to <b>burn out</b>.</li>
 <li>The researchers are going to <b>conduct</b> a study on money and happiness. The study will involve 50 people.</li>
 <li>Mia likes a job with <b>independence</b>. She doesn’t like someone telling her what to do.</li>
@@ -880,7 +933,7 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <div id="ex163b" class="exwrap">
 <table class="chart vchart">
 <tr><th style="width:24%;"></th><th>Ivan</th><th>David</th></tr>
-<tr><td>Income level/wealth</td><td><span class="model-ans">Millionaire</span></td><td><span class="model-ans">Homeless</span></td></tr>
+<tr><td>Income level/<span class="wterm" onclick="openWordModal('wealth')">wealth</span></td><td><span class="model-ans">Millionaire</span></td><td><span class="model-ans">Homeless</span></td></tr>
 <tr><td>Job</td><td><span class="model-ans">Owns several businesses and is a politician</span></td><td><span class="model-ans">Works many different jobs</span></td></tr>
 <tr><td>Housing</td><td><span class="model-ans">Has three homes</span></td><td><span class="model-ans">Lives in a van</span></td></tr>
 <tr><td>Lifestyle</td><td><span class="model-ans">Wealthy lifestyle, with multiple homes</span></td><td><span class="model-ans">Travels; Ivan calls him a “hippie.”</span></td></tr>
@@ -910,9 +963,9 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <h3 class="exline"><span class="exlabel">Synthesize</span> Think about Listening 1, Listening 2, and the unit video as you discuss the questions.</h3>
 <div id="ex164a" class="exwrap">
 <ol class="qlist">
-<li>What is the difference between sudden wealth and earning more money from a better job? Which would you prefer? Why?<br><span class="model-ans">Sample answer: Sudden wealth is immediate and happens only one time, while earning more money from a better job is long-term. I’d prefer earning more money because I wouldn’t have the emotional problems of sudden wealth, and I would still have money coming in the future.</span></li>
+<li>What is the difference between <span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="wterm" onclick="openWordModal('wealth')">wealth</span> and earning more money from a better job? Which would you prefer? Why?<br><span class="model-ans">Sample answer: Sudden wealth is immediate and happens only one time, while earning more money from a better job is long-term. I’d prefer earning more money because I wouldn’t have the emotional problems of sudden wealth, and I would still have money coming in the future.</span></li>
 <li>Who do you think is more responsible for <span class="wterm" onclick="openWordModal('poverty')">poverty</span>—the wealthy or the poor themselves? Why do you think so?<br><span class="model-ans">Sample answer: Some rich people make their own money, but many get their money from their parents. People who are born poor have more difficulty trying to have a better life. I think the rich should help the poor because they can.</span></li>
-<li>How does wealth, whether you earn it, get it from family, or receive it suddenly, separate people?<br><span class="model-ans">Sample answer: Others may feel jealous of the person who has wealth, or they might want the person to buy them things. People who get sudden wealth might move to a more expensive area or do different things with their time than they used to. This can separate people.</span></li>
+<li>How does wealth, whether you earn it, get it from family, or receive it <span class="wterm" onclick="openWordModal('suddenly')">suddenly</span>, separate people?<br><span class="model-ans">Sample answer: Others may feel jealous of the person who has wealth, or they might want the person to buy them things. People who get sudden wealth might move to a more expensive area or do different things with their time than they used to. This can separate people.</span></li>
 </ol>
 </div>
 <div class="btnrow">
@@ -1182,6 +1235,9 @@ const WORD_DEFS = {
 "preference":{group:"Additional Vocabulary",ipa:"/ˈprɛfərəns/",pos:"(n.)",def:"If you have a preference for something, you like it more than something else.",simple:"Liking one thing more than another.",examples:["Do you have a preference for tea or coffee?","My preference is to travel by train.","From the text: &ldquo;...when you make a choice or indicate a <b>preference</b>, you will have to explain why.&rdquo;"]},
 "poverty":{group:"Additional Vocabulary",ipa:"/ˈpɑvɚti/",pos:"(n.)",def:"Poverty is the condition of being extremely poor.",simple:"Having very little money.",examples:["Many families in the region live in poverty.","The charity works to end poverty.","From the text: &ldquo;Who do you think is more responsible for <b>poverty</b>&mdash;the wealthy or the poor themselves?&rdquo;"]},
 "literal":{group:"Additional Vocabulary",ipa:"/ˈlɪtərəl/",pos:"(adj.)",def:"The literal meaning of a word or phrase is its basic, exact meaning, not an imaginary or figurative one.",simple:"Exact; the basic meaning of the words.",examples:["The literal meaning of &lsquo;break a leg&rsquo; is to hurt your leg, but people say it to mean &lsquo;good luck.&rsquo;","Don't take it literally; he was joking.","From the text: &ldquo;Idioms are phrases that have a different meaning than the <b>literal</b> meanings of the individual words.&rdquo;"]},
+/* ---------- added on request (suddenly, wealth) ---------- */
+"suddenly":{group:"Additional Vocabulary",ipa:"/ˈsʌdnli/",pos:"(adv.)",def:"If something happens suddenly, it happens quickly and unexpectedly.",simple:"Quickly and without warning.",examples:["The lights suddenly went out.","She suddenly realized she had left her keys at home.","From the text: &ldquo;Read about a Canadian couple that <b>suddenly</b> received a lot of money.&rdquo;"]},
+"wealth":{group:"Additional Vocabulary",ipa:"/wɛlθ/",pos:"(n.)",def:"Wealth is a large amount of money, property, or other valuable things that a person, family, or country owns.",simple:"A lot of money and valuable things.",examples:["He used his wealth to help the community.","The country's wealth comes mainly from oil.","From the listening: &ldquo;Second, sudden <b>wealth</b> can also affect our social relationships.&rdquo;"]},
 /* ---------- added on request (p. 163 video) ---------- */
 "estate-agent":{group:"Video Vocabulary",ipa:"/ɪˈsteɪt ˌeɪdʒənt/",pos:"(n.)",def:"An estate agent is a person whose job is to sell houses and land for people.",simple:"A person who sells houses for other people.",examples:["We talked to an estate agent about selling our flat.","The estate agent showed us three houses.","In American English, this job is usually called a real estate agent.","From the video: &ldquo;He lives in a van and has worked as an <b>estate agent</b>, a teacher, and a barista.&rdquo;"]},
 "barista":{group:"Video Vocabulary",ipa:"/bəˈristə/",pos:"(n.)",def:"A barista is a person who works in a coffee bar, making and serving coffee.",simple:"A person who makes coffee in a coffee shop.",examples:["The barista made me a large cappuccino.","She works as a barista at a café near the station.","From the video: &ldquo;He lives in a van and has worked as an estate agent, a teacher, and a <b>barista</b>.&rdquo;"]},
@@ -1218,10 +1274,10 @@ QC: `
 <p><span class="sp">Sophy:</span> Well, I couldn’t be happy with no money, but being rich doesn’t mean you will be happy. There are lots of rich people who are unhappy. I think some people are just unhappy no matter what they have, and some people are just happy.</p>`,
 
 L1: `
-<p><span class="sp">Speaker:</span> Have you ever dreamed of earning a large amount of money, or being given millions? Me, I don’t really care where the money comes from, <span class="wterm" onclick="openWordModal('as-long-as')">as long as</span> it comes, because the money will solve all my problems, right? The reality is that people who <span class="wterm" onclick="openWordModal('acquire')">acquire</span> a <span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="wterm" onclick="openWordModal('fortune')">fortune</span>, whether they earn it or are given it, experience <span class="wterm" onclick="openWordModal('a-lot-of')">a lot of</span> stress. I know. It doesn’t make sense. Who would believe that an <span class="wterm" onclick="openWordModal('enormous')">enormous</span> amount of cash would be hard to <span class="wterm" onclick="openWordModal('handle')">handle</span>? But sudden money is not always a good thing. It’s easy to forget that a large quantity of money can have several destructive <span class="wterm" onclick="openWordModal('effect')">effects</span> on our lives. First, it <span class="wterm" onclick="openWordModal('affect')">affects</span> how our brains work, at least for a while. Sure, if you give someone money, there will be an <span class="wterm" onclick="openWordModal('immediate')">immediate</span> effect on his brain, similar to the way his brain would <span class="wterm" onclick="openWordModal('respond')">respond</span> to food or medication. But that <span class="wterm" onclick="openWordModal('pleasure')">pleasure</span> goes away quickly. <span class="wterm" onclick="openWordModal('similarly')">Similarly</span>, people think they will enjoy something they buy much longer than they actually do. The problem is that our brains get used to positive experiences. In the beginning, when we get the money, our brain identifies it as pleasure. Then that feeling <span class="wterm" onclick="openWordModal('wear-off')">wears off</span>. The same thing happens when we spend the money on something we think we really want. And to get the same amount of pleasure the next time, we need to buy something even bigger and better. It’s not a surprise that many people who acquire a lot of money they didn’t expect lose it all within a few years. Second, sudden wealth can also affect our social relationships. Interestingly, sudden wealth and the sudden loss of money can have quite similar effects. It’s the dramatic change in circumstances that causes the problems. In the case of sudden wealth, too many other people want something from their newly rich friend or relative. And they may not understand the stress the rich person is experiencing, thinking, “Oh, too bad. I wish I had your problems.” Most people get a lot of pleasure from being with other people, but a sudden change in your <span class="wterm" onclick="openWordModal('financial-picture')">financial picture</span> can make you feel alone. If you move because of changing circumstances, you won’t have your usual sources of support. That expensive house on a private island somewhere may not be quite as wonderful as it sounds if no one is with you. A third effect of sudden wealth is emotional. People who acquire huge amounts of cash very quickly can experience many negative emotions, such as fear, <span class="wterm" onclick="openWordModal('shame')">shame</span>, <span class="wterm" onclick="openWordModal('guilt')">guilt</span>, and anxiety. These feelings can <span class="wterm" onclick="openWordModal('lead-to')">lead to</span> making bad decisions. How you get the money can also <span class="wterm" onclick="openWordModal('contribute')">contribute</span> to negative feelings. If someone dies and leaves you a fortune, the relationship you had with that person can make things more <span class="wterm" onclick="openWordModal('complicated')">complicated</span>. If you loved him, you may feel sadness. If you never visited her, you may feel guilt. If you didn’t <span class="wterm" onclick="openWordModal('get-along')">get along</span>, you may feel uncomfortable. And none of these feelings will make you happy. So if sudden wealth buys just as much stress as it does happiness, what good is it? Probably not much, unless you are very sick and it buys you needed health care. Or you are very poor and it provides you with food and <span class="wterm" onclick="openWordModal('shelter')">shelter</span>. For most of the rest of us, people who are getting along OK without it, sudden wealth is often more trouble than it’s worth.</p>`,
+<p><span class="sp">Speaker:</span> Have you ever dreamed of earning a large amount of money, or being given millions? Me, I don’t really care where the money comes from, <span class="wterm" onclick="openWordModal('as-long-as')">as long as</span> it comes, because the money will solve all my problems, right? The reality is that people who <span class="wterm" onclick="openWordModal('acquire')">acquire</span> a <span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="wterm" onclick="openWordModal('fortune')">fortune</span>, whether they earn it or are given it, experience <span class="wterm" onclick="openWordModal('a-lot-of')">a lot of</span> stress. I know. It doesn’t make sense. Who would believe that an <span class="wterm" onclick="openWordModal('enormous')">enormous</span> amount of cash would be hard to <span class="wterm" onclick="openWordModal('handle')">handle</span>? But sudden money is not always a good thing. It’s easy to forget that a large quantity of money can have several destructive <span class="wterm" onclick="openWordModal('effect')">effects</span> on our lives. First, it <span class="wterm" onclick="openWordModal('affect')">affects</span> how our brains work, at least for a while. Sure, if you give someone money, there will be an <span class="wterm" onclick="openWordModal('immediate')">immediate</span> effect on his brain, similar to the way his brain would <span class="wterm" onclick="openWordModal('respond')">respond</span> to food or medication. But that <span class="wterm" onclick="openWordModal('pleasure')">pleasure</span> goes away quickly. <span class="wterm" onclick="openWordModal('similarly')">Similarly</span>, people think they will enjoy something they buy much longer than they actually do. The problem is that our brains get used to positive experiences. In the beginning, when we get the money, our brain identifies it as pleasure. Then that feeling <span class="wterm" onclick="openWordModal('wear-off')">wears off</span>. The same thing happens when we spend the money on something we think we really want. And to get the same amount of pleasure the next time, we need to buy something even bigger and better. It’s not a surprise that many people who acquire a lot of money they didn’t expect lose it all within a few years. Second, sudden <span class="wterm" onclick="openWordModal('wealth')">wealth</span> can also affect our social relationships. Interestingly, sudden wealth and the sudden loss of money can have quite similar effects. It’s the dramatic change in circumstances that causes the problems. In the case of sudden wealth, too many other people want something from their newly rich friend or relative. And they may not understand the stress the rich person is experiencing, thinking, “Oh, too bad. I wish I had your problems.” Most people get a lot of pleasure from being with other people, but a sudden change in your <span class="wterm" onclick="openWordModal('financial-picture')">financial picture</span> can make you feel alone. If you move because of changing circumstances, you won’t have your usual sources of support. That expensive house on a private island somewhere may not be quite as wonderful as it sounds if no one is with you. A third effect of sudden wealth is emotional. People who acquire huge amounts of cash very quickly can experience many negative emotions, such as fear, <span class="wterm" onclick="openWordModal('shame')">shame</span>, <span class="wterm" onclick="openWordModal('guilt')">guilt</span>, and anxiety. These feelings can <span class="wterm" onclick="openWordModal('lead-to')">lead to</span> making bad decisions. How you get the money can also <span class="wterm" onclick="openWordModal('contribute')">contribute</span> to negative feelings. If someone dies and leaves you a fortune, the relationship you had with that person can make things more <span class="wterm" onclick="openWordModal('complicated')">complicated</span>. If you loved him, you may feel sadness. If you never visited her, you may feel guilt. If you didn’t <span class="wterm" onclick="openWordModal('get-along')">get along</span>, you may feel uncomfortable. And none of these feelings will make you happy. So if sudden wealth buys just as much stress as it does happiness, what good is it? Probably not much, unless you are very sick and it buys you needed health care. Or you are very poor and it provides you with food and <span class="wterm" onclick="openWordModal('shelter')">shelter</span>. For most of the rest of us, people who are getting along OK without it, sudden wealth is often more trouble than it’s worth.</p>`,
 
 LS: `
-<p><span class="sp">Reporter:</span> You are one of many people in this town who suddenly acquired a lot of wealth when your company was purchased by a large software company. How has that affected your life?</p>
+<p><span class="sp">Reporter:</span> You are one of many people in this town who <span class="wterm" onclick="openWordModal('suddenly')">suddenly</span> acquired a lot of <span class="wterm" onclick="openWordModal('wealth')">wealth</span> when your company was purchased by a large software company. How has that affected your life?</p>
 <p><span class="sp">Laura Green:</span> Well, in the beginning, it was pretty incredible. It took a while for me to believe it. But then I began to realize what it could actually do to my life. Things have changed dramatically.</p>
 <p><span class="sp">Reporter:</span> In what way?</p>
 <p><span class="sp">Laura Green:</span> I paid off all of my credit card debt. And sent my son to college. Receiving this money was just fantastic! Before that, I was worried all the time.</p>
@@ -1242,7 +1298,7 @@ L2: `
 <p><span class="sp">Host:</span> OK, so work—at least some kinds of work—can make us happy. Why?</p>
 <p><span class="sp">Sonja Lyubomirsky:</span> Because work provides us <span class="wterm" onclick="openWordModal('a-sense-of-identity')">a sense of identity</span>, structure to our days, and important goals in life. Perhaps even more importantly, it provides us with close <span class="wterm" onclick="openWordModal('colleague')">colleagues</span>, friends, and even marriage partners. But that’s not all. Studies <span class="wterm" onclick="openWordModal('reveal')">reveal</span> that the relationship between happiness and work goes both ways. Not only do creativity and productivity at work make people happy, but happier people are better workers. And they are less likely to <span class="wterm" onclick="openWordModal('take-sick-days')">take sick days</span>, to quit, or to <span class="wterm" onclick="openWordModal('burn-out')">burn out</span>. The most <span class="wterm" onclick="openWordModal('persuasive')">persuasive</span> data <span class="wterm" onclick="openWordModal('regarding')">regarding</span> the effects of happiness on positive work outcomes come from scientific studies that follow the same people over a long period of time. These studies are great. For example, people who report that they are happy at age 18 have better jobs by age 26. And the happier a person is, the more likely she will get a job offer, keep her job, and get a new job if she ever loses it. The same people who are happy at age 18 have more financial independence later in life also.</p>
 <p><span class="sp">Host:</span> Could you tell us more about the financial side of happiness?</p>
-<p><span class="sp">Sonja Lyubomirsky:</span> Well, not only does greater wealth make people somewhat happy, but happy people appear more likely to acquire greater wealth in life. For example, research has demonstrated that the happier a person is at one point in his life, the higher income he will earn at a later point. In one of my favorite studies, researchers showed that those who were happy at age 21 had higher incomes 16 years later, when they were about 37! But before we find yet another reason to wish we were very happy, consider what the research on happiness and work suggests. The more successful we are at our jobs, the higher income we make, and the better work environment we have, the happier we will be. This increased happiness will contribute to greater success, more money, and an improved work environment, which will lead to greater happiness, and so on, and so on.</p>
+<p><span class="sp">Sonja Lyubomirsky:</span> Well, not only does greater <span class="wterm" onclick="openWordModal('wealth')">wealth</span> make people somewhat happy, but happy people appear more likely to acquire greater wealth in life. For example, research has demonstrated that the happier a person is at one point in his life, the higher income he will earn at a later point. In one of my favorite studies, researchers showed that those who were happy at age 21 had higher incomes 16 years later, when they were about 37! But before we find yet another reason to wish we were very happy, consider what the research on happiness and work suggests. The more successful we are at our jobs, the higher income we make, and the better work environment we have, the happier we will be. This increased happiness will contribute to greater success, more money, and an improved work environment, which will lead to greater happiness, and so on, and so on.</p>
 <p><span class="sp">Host:</span> So what you’re saying, Sonja, is that if we are happy, we are more likely to get a job we like, and if we have a job we like, we are likely to make more money. I wonder if our listeners find that to be true in their own lives? Let’s go to our first caller this evening and find out: Joanna in Chicago. Joanna, welcome to <i>Pause for Thought</i>.</p>`
 };
 
@@ -1535,7 +1591,7 @@ applyZoom();
 /* =====================================================================
    Active page-number highlighting while scrolling
    ===================================================================== */
-const pageAnchors = ['p150','p151','p152','p153','p154','p155','p156','p157','p158','p159','p160','p161','p162','p163','p164','p165'].map(id=>document.getElementById(id)).filter(Boolean);
+const pageAnchors = ['p150','p151','p152','practice152','p153','p154','p155','p156','p157','p158','p159','p160','p161','p162','p163','p164','p165'].map(id=>document.getElementById(id)).filter(Boolean);
 const pagenavLinks = {};
 document.querySelectorAll('#pagenav a').forEach(a=> pagenavLinks[a.getAttribute('data-p')] = a);
 function updateActivePage(){
@@ -1568,6 +1624,16 @@ setTimeout(updateActivePage, 300);
     box.innerHTML = html;
   });
 })();
+
+/* =====================================================================
+   Practice panels (Quiz / Sentence practice) — plain show/hide toggle,
+   never gated behind an answer-lock code.
+   ===================================================================== */
+function togglePanel(btn, boxId){
+  const box = document.getElementById(boxId);
+  const on = box.classList.toggle('shown');
+  btn.textContent = on ? 'Hide ' + btn.dataset.label : btn.dataset.label;
+}
 </script>
 </body>
 </html>
