@@ -292,6 +292,37 @@ ul.nolist{list-style:none;padding:8px 14px 8px 30px;}
 ul.nolist li{position:relative;min-height:1.8em;}
 ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;left:-14px;}
 
+
+/* ===== Vocabulary fill-in-the-gap quiz (p. 153 A) ===== */
+.subhead-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 4px;}
+.subhead-row .vocab-subhead{margin:0;}
+.revealbtn.quizbtn{background:#16807a;}
+.quiz-panel{display:none;background:#f3fbfa;border:1px solid #bfe3df;border-left:5px solid #16807a;border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0 14px;}
+.quiz-panel.shown{display:block;}
+.quiz-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+.quiz-title{font-weight:800;color:#0e5a55;font-size:15px;}
+.quiz-badge{display:inline-block;background:#16807a;color:#fff;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 9px;border-radius:10px;}
+.quiz-progress{margin-left:auto;font-size:12.5px;font-weight:700;color:#0e5a55;}
+.quiz-bar{height:6px;background:#d3ebe8;border-radius:3px;overflow:hidden;margin-bottom:12px;}
+.quiz-bar i{display:block;height:100%;background:#16807a;width:0;transition:width .25s;}
+.quiz-sentence{font-size:19px;line-height:2.1;margin:6px 0 12px;color:#1a1a1a;}
+.qgap{font:inherit;font-weight:700;min-width:120px;min-height:34px;padding:0 10px;margin:0 4px;border:none;border-bottom:3px solid #16807a;border-radius:4px 4px 0 0;background:#e3f3f1;color:#0e5a55;cursor:pointer;vertical-align:baseline;}
+.qgap.sel{outline:2px solid #16807a;background:#d3ebe8;}
+.qgap.ok{background:#d9f2dc;border-bottom-color:#2e8b3d;color:#1f6b2c;cursor:default;}
+.qgap.bad{background:#fbe0dd;border-bottom-color:var(--red);color:var(--red);}
+.quiz-bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;}
+.qchip{font:inherit;font-size:14px;font-weight:700;padding:5px 13px;border-radius:14px;border:1px solid #9fd3ce;background:#fff;color:#0e5a55;cursor:pointer;}
+.qchip:hover:not(:disabled){background:#d3ebe8;}
+.qchip:disabled{cursor:default;opacity:.4;text-decoration:line-through;background:#eef1f5;border-color:#ccd2da;color:#666;}
+.quiz-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.quiz-actions button{font:inherit;font-size:13px;font-weight:700;border:none;border-radius:16px;padding:7px 18px;cursor:pointer;background:#16807a;color:#fff;}
+.quiz-actions button:disabled{background:#9aa9a8;cursor:default;}
+.quiz-actions button.secondary{background:#e3f3f1;color:#0e5a55;border:1px solid #9fd3ce;}
+.quiz-msg{font-size:14px;font-weight:700;}
+.quiz-msg.good{color:#1f6b2c;}
+.quiz-msg.no{color:var(--red);}
+.quiz-done{text-align:center;padding:14px 0 6px;}
+.quiz-done .score{font-size:30px;font-weight:800;color:#0e5a55;margin:6px 0;}
 </style>
 </head>
 <body>
@@ -456,9 +487,10 @@ ul.nolist li:has(.model-ans.shown)::before{content:"\2022";position:absolute;lef
 <div class="exblock" id="slide153a">
 <div class="barhead dark">Work with the Listening</div>
 <h3 class="exline" style="margin-top:10px;"><span class="exlabel">A. Listen and Take Notes</span> Listen to the presentation about <span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="wterm" onclick="openWordModal('wealth')">wealth</span>. Take notes in the chart as you listen.</h3>
-<div class="vocab-subhead">Useful chunks from the listening</div>
+<div class="subhead-row"><div class="vocab-subhead">Useful chunks from the listening</div><button type="button" class="revealbtn quizbtn" id="quiz153Btn" onclick="toggleQuiz153(this)">&#9998; Vocabulary Quiz</button></div>
 <p class="vocab-subnote">These words and expressions aren&rsquo;t all in the printed word list, but they&rsquo;re useful for understanding the listening. Click any word to see its definition and an example.</p>
 <div class="vocabbox"><div class="vocabcols"><div><div><span class="wterm" onclick="openWordModal('acquire')">acquire</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('as-long-as')">as long as</span> <span class="pos">(conj. phr.)</span></div><div><span class="wterm" onclick="openWordModal('enormous')">enormous</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('sudden')">sudden</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('fortune')">fortune</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('effect')">effect</span> <span class="pos">(n.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('affect')">affect</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('immediate')">immediate</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('respond')">respond</span> <span class="pos">(v.)</span></div><div><span class="wterm" onclick="openWordModal('pleasure')">pleasure</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('similarly')">similarly</span> <span class="pos">(adv.)</span></div><div><span class="wterm" onclick="openWordModal('wear-off')">wear off</span> <span class="pos">(v. phr.)</span></div></div><div><div><span class="wterm" onclick="openWordModal('financial-picture')">financial picture</span> <span class="pos">(n. phr.)</span></div><div><span class="wterm" onclick="openWordModal('lead-to')">lead to</span> <span class="pos">(v. phr.)</span></div><div><span class="wterm" onclick="openWordModal('complicated')">complicated</span> <span class="pos">(adj.)</span></div><div><span class="wterm" onclick="openWordModal('guilt')">guilt</span> <span class="pos">(n.)</span></div><div><span class="wterm" onclick="openWordModal('get-along')">get along</span> <span class="pos">(v. phr.)</span></div></div></div></div>
+<div class="quiz-panel" id="quiz153"></div>
 <div class="audiorow">
 <audio controls id="audio-153a" src="media/Q3e_LS3_U07_02_Listening1_ActivitiesA_C.mp3"></audio>
 <button class="revealbtn script" data-group="p153" onclick="toggleScript(this,'script-audio-153a','p153')">Show Script</button>
@@ -1634,6 +1666,126 @@ function togglePanel(btn, boxId){
   const on = box.classList.toggle('shown');
   btn.textContent = on ? 'Hide ' + btn.dataset.label : btn.dataset.label;
 }
+
+/* =====================================================================
+   Vocabulary quiz (p. 153 A) — fill the gaps from the word bank, one
+   sentence at a time. Hidden behind a button; nothing is saved.
+   ===================================================================== */
+const QUIZ153_WORDS = ["acquire","as long as","enormous","sudden","fortune","effect","affect","immediate","respond","pleasure","similarly","wear off","lead to","complicated","guilt","get along","destructive","circumstances","get used to"];
+const QUIZ153 = [
+  { s:"It was a real {} to meet you.", a:["pleasure"] },
+  { s:"The elephant is an {} animal; it is the biggest animal on land.", a:["enormous"] },
+  { s:"People who suddenly {} a {} often find that life gets harder, not easier.", a:["acquire","fortune"] },
+  { s:"You can borrow my car {} you drive carefully, and please {} to my text when you get home.", a:["as long as","respond"] },
+  { s:"Without any warning, there was a {} change in the weather.", a:["sudden"] },
+  { s:"Fire is very {}: it can destroy a whole house in minutes.", a:["destructive"] },
+  { s:"Stress can {} your sleep, and lack of sleep has a bad {} on your work.", a:["affect","effect"] },
+  { s:"Mona loves to travel; {}, her brother enjoys visiting new cities.", a:["similarly"] },
+  { s:"She felt {} after the argument, and it took her a long time to {} with her sister again.", a:["guilt","get along"] },
+  { s:"Bad decisions can {} more problems later.", a:["lead to"] },
+  { s:"After moving to a smaller flat because of new {}, it took her months to {} living there.", a:["circumstances","get used to"] },
+  { s:"The medicine will {} in a few hours, and the doctor wants an {} answer, so please call right now.", a:["wear off","immediate"] },
+  { s:"The instructions were too {}, and nobody could understand them.", a:["complicated"] }
+];
+let quiz = null;
+function quiz153Reset(){
+  quiz = { i:0, gaps:[], sel:0, used:new Set(), firstTry:0, tried:false, done:false, status:"" };
+  quiz153Load();
+}
+function quiz153Load(){
+  const q = QUIZ153[quiz.i];
+  quiz.gaps = q.a.map(()=>({ v:null, st:"" }));
+  quiz.sel = 0; quiz.tried = false; quiz.status = "";
+}
+function quiz153Render(){
+  const box = document.getElementById('quiz153');
+  const total = QUIZ153.length;
+  if(quiz.done){
+    box.innerHTML = '<div class="quiz-head"><span class="quiz-title">Vocabulary Quiz</span><span class="quiz-badge">Fill in the gaps</span></div>'
+      + '<div class="quiz-done"><div>Quiz complete!</div><div class="score">'+quiz.firstTry+' / '+total+'</div>'
+      + '<div style="font-size:13.5px;color:#555;margin-bottom:10px;">sentences correct on the first try</div>'
+      + '<div class="quiz-actions" style="justify-content:center;"><button type="button" data-q="restart">Start again</button></div></div>';
+    return;
+  }
+  const q = QUIZ153[quiz.i];
+  let n = 0;
+  const sentence = q.s.replace(/\{\}/g, ()=>{
+    const g = quiz.gaps[n], k = n++;
+    const cls = 'qgap' + (g.st ? ' '+g.st : '') + (!g.st && k===quiz.sel ? ' sel' : '');
+    return '<button type="button" class="'+cls+'" data-gap="'+k+'">'+(g.v ? g.v : '&nbsp;')+'</button>';
+  });
+  const inGaps = new Set(quiz.gaps.map(g=>g.v).filter(Boolean));
+  const bank = QUIZ153_WORDS.map(w=>{
+    const off = quiz.used.has(w) || inGaps.has(w);
+    return '<button type="button" class="qchip" data-word="'+w+'"'+(off?' disabled':'')+'>'+w+'</button>';
+  }).join('');
+  const allFilled = quiz.gaps.every(g=>g.v);
+  const allOk = quiz.gaps.every(g=>g.st==='ok');
+  const anyBad = quiz.gaps.some(g=>g.st==='bad');
+  let actions;
+  if(allOk) actions = '<button type="button" data-q="next">'+(quiz.i===total-1 ? 'See my score' : 'Next sentence &#9654;')+'</button>';
+  else if(anyBad) actions = '<button type="button" data-q="retry">Try again</button>';
+  else actions = '<button type="button" data-q="check"'+(allFilled?'':' disabled')+'>Check</button>';
+  const msgCls = allOk ? 'good' : (anyBad ? 'no' : '');
+  box.innerHTML = '<div class="quiz-head"><span class="quiz-title">Vocabulary Quiz</span><span class="quiz-badge">Fill in the gaps</span>'
+    + '<span class="quiz-progress">Sentence '+(quiz.i+1)+' of '+total+'</span></div>'
+    + '<div class="quiz-bar"><i style="width:'+(quiz.i/total*100)+'%"></i></div>'
+    + '<div class="quiz-sentence">'+sentence+'</div>'
+    + '<div style="font-size:12px;font-weight:800;color:#0e5a55;text-transform:uppercase;letter-spacing:.4px;">Word bank</div>'
+    + '<div class="quiz-bank">'+bank+'</div>'
+    + '<div class="quiz-actions">'+actions+'<span class="quiz-msg '+msgCls+'">'+quiz.status+'</span></div>';
+}
+function quiz153Place(word){
+  const firstEmpty = quiz.gaps.findIndex(g=>!g.v);
+  let k = quiz.gaps[quiz.sel] && quiz.gaps[quiz.sel].st!=='ok' && !quiz.gaps[quiz.sel].v ? quiz.sel : firstEmpty;
+  if(k<0) return;
+  quiz.gaps[k].v = word; quiz.gaps[k].st = "";
+  const next = quiz.gaps.findIndex(g=>!g.v);
+  quiz.sel = next<0 ? k : next;
+  quiz.status = "";
+}
+function quiz153Click(e){
+  const t = e.target.closest('button'); if(!t || !quiz) return;
+  if(t.dataset.word){ quiz153Place(t.dataset.word); quiz153Render(); return; }
+  if(t.dataset.gap !== undefined){
+    const k = +t.dataset.gap, g = quiz.gaps[k];
+    if(g.st==='ok') return;
+    if(g.v){ g.v = null; g.st = ""; quiz.status = ""; }
+    quiz.sel = k; quiz153Render(); return;
+  }
+  const act = t.dataset.q;
+  if(act==='check'){
+    const q = QUIZ153[quiz.i];
+    quiz.gaps.forEach((g,k)=>{ g.st = (g.v===q.a[k]) ? 'ok' : 'bad'; });
+    const allOk = quiz.gaps.every(g=>g.st==='ok');
+    if(allOk){
+      if(!quiz.tried) quiz.firstTry++;
+      q.a.forEach(w=>quiz.used.add(w));
+      quiz.status = '\u2713 Correct!';
+    } else {
+      quiz.tried = true;
+      const bad = quiz.gaps.filter(g=>g.st==='bad').length;
+      quiz.status = (bad===1 ? 'That word doesn\u2019t fit. ' : 'Some words don\u2019t fit. ') + 'Try again.';
+    }
+    quiz153Render();
+  } else if(act==='retry'){
+    quiz.gaps.forEach(g=>{ if(g.st==='bad'){ g.v = null; g.st = ""; } });
+    quiz.sel = Math.max(0, quiz.gaps.findIndex(g=>!g.v));
+    quiz.status = ""; quiz153Render();
+  } else if(act==='next'){
+    if(quiz.i < QUIZ153.length-1){ quiz.i++; quiz153Load(); } else { quiz.done = true; }
+    quiz153Render();
+  } else if(act==='restart'){
+    quiz153Reset(); quiz153Render();
+  }
+}
+function toggleQuiz153(btn){
+  const box = document.getElementById('quiz153');
+  const on = box.classList.toggle('shown');
+  btn.innerHTML = on ? '&#9998; Hide Quiz' : '&#9998; Vocabulary Quiz';
+  if(on && !quiz){ quiz153Reset(); quiz153Render(); }
+}
+document.getElementById('quiz153').addEventListener('click', quiz153Click);
 </script>
 </body>
 </html>
